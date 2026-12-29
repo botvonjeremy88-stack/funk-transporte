@@ -523,15 +523,16 @@ const lkw=hero.querySelector('.truck');
  .forEach(([n,l,t,b])=>lkw.insertAdjacentHTML('beforeend',`<img class="rad-lkw" src="${n}.webp" alt="" style="left:${l}%;top:${t}%;width:${b}%">`));
 const h1=hero.querySelector('h1');
 h1.innerHTML=['Funk Transporte'].map((z,j)=>z.split(' ').map((w,k)=>'<b style="white-space:nowrap" aria-hidden="true">'+[...w].map((c,i)=>`<span style="animation-delay:${(j*14+k*5+i)*.06}s">${c}</span>`).join('')+'</b>').join(' ')).join('<br>');
-// Kolonne: Scania, Volvo, Mercedes und DAF hintereinander. f = Breite im Vergleich zum Scania, v = Seitenverhältnis,
+// Kolonne: Scania, Volvo, Mercedes und DAF hintereinander. f = Breite (so gewählt, dass alle gleich hoch sind), v = Seitenverhältnis,
 // raeder = Bild, Abstand links, Abstand oben, Breite (in Prozent vom LKW)
 const KOLONNE=[
- {bild:'lkw-volvo.webp',name:'Volvo von Funk Transporte',f:1.477,v:'2020/509',raeder:[["rad-reifen",12.52,70.92,4.95],["rad-reifen",19.48,71.32,4.95],["rad-reifen",26.53,72.02,4.95],["rad-nabe",14.5,76.62,1.98],["rad-nabe",21.36,76.78,1.98],["rad-nabe",28.29,77.35,1.98],["rad-volvo-hinten",59.08,73.87,5.4],["rad-volvo-hinten",67.28,73.87,5.4],["rad-volvo-vorn",87.56,75.64,5.94]]},
- {bild:'lkw-mercedes.webp',name:'Mercedes von Funk Transporte',f:1.475,v:'2152/516',raeder:[["rad-reifen",12.76,75.34,4.96],["rad-reifen",19.85,75.75,4.96],["rad-reifen",27.03,76.48,4.96],["rad-nabe",14.75,81.34,1.98],["rad-nabe",21.74,81.5,1.98],["rad-nabe",28.79,82.09,1.98],["rad-mercedes-hinten",62.36,76.16,5.2],["rad-mercedes-hinten",70.21,76.94,5.11],["rad-mercedes-vorn",90.06,75.78,5.39]]},
- {bild:'lkw-daf.webp',name:'DAF von Funk Transporte',f:1.004,v:'2064/581',raeder:[["rad-reifen",6.89,73.23,7.26],["rad-reifen",16.55,73.23,7.26],["rad-reifen",26.16,73.39,7.26],["rad-nabe",9.84,80.1,2.94],["rad-nabe",19.44,80.26,2.94],["rad-nabe",29.05,80.42,2.94],["rad-daf-hinten",58.77,74.53,6.59],["rad-daf-vorn",86.68,75.73,6.4]]}
+ {bild:'lkw-volvo.webp',name:'Volvo von Funk Transporte',f:1.323,v:'2020/509',raeder:[["rad-reifen",12.52,70.92,4.95],["rad-reifen",19.48,71.32,4.95],["rad-reifen",26.53,72.02,4.95],["rad-nabe",14.5,76.62,1.98],["rad-nabe",21.36,76.78,1.98],["rad-nabe",28.29,77.35,1.98],["rad-volvo-hinten",59.08,73.87,5.4],["rad-volvo-hinten",67.28,73.87,5.4],["rad-volvo-vorn",87.56,75.64,5.94]]},
+ {bild:'lkw-mercedes.webp',name:'Mercedes von Funk Transporte',f:1.39,v:'2152/516',raeder:[["rad-reifen",12.76,75.34,4.96],["rad-reifen",19.85,75.75,4.96],["rad-reifen",27.03,76.48,4.96],["rad-nabe",14.75,81.34,1.98],["rad-nabe",21.74,81.5,1.98],["rad-nabe",28.79,82.09,1.98],["rad-mercedes-hinten",62.36,76.16,5.2],["rad-mercedes-hinten",70.21,76.94,5.11],["rad-mercedes-vorn",90.06,75.78,5.39]]},
+ {bild:'lkw-daf.webp',name:'DAF von Funk Transporte',f:1.184,v:'2064/581',raeder:[["rad-reifen",6.89,73.23,7.26],["rad-reifen",16.55,73.23,7.26],["rad-reifen",26.16,73.39,7.26],["rad-nabe",9.84,80.1,2.94],["rad-nabe",19.44,80.26,2.94],["rad-nabe",29.05,80.42,2.94],["rad-daf-hinten",58.77,74.53,6.59],["rad-daf-vorn",86.68,75.73,6.4]]}
 ];
 function kolonne(feld,start){
- const wagen=[lkw.cloneNode(true),...KOLONNE.map(w=>{const d=document.createElement('div');d.className='truck';d.style.cssText=`--f:${w.f};aspect-ratio:${w.v}`;
+ const scania=lkw.cloneNode(true);scania.style.setProperty('--f',1600/486/3);
+ const wagen=[scania,...KOLONNE.map(w=>{const d=document.createElement('div');d.className='truck';d.style.cssText=`--f:${w.f};aspect-ratio:${w.v}`;
   d.innerHTML=`<img src="${w.bild}" alt="${w.name}">`+w.raeder.map(([n,l,t,b])=>`<img class="rad-lkw" src="${n}.webp" alt="" style="left:${l}%;top:${t}%;width:${b}%">`).join('');return d})];
  const zug=document.createElement('div'),n=innerWidth>1700?3:2;zug.className='zug';zug.style.cssText=`--n:${n}`;
  for(let k=0;k<n;k++)for(let i=0;i<4;i++){const c=wagen[(i+start)%4].cloneNode(true);if(k)c.setAttribute('aria-hidden','true');zug.append(c)}
