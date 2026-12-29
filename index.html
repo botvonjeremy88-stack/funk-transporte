@@ -64,7 +64,7 @@ nav{background:#fff;border-bottom:3px solid #89cff0}nav a{color:#000}
 #fahren .cols{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
 .wanne{transform-origin:35px 104px;animation:abkipp 5s ease-in-out infinite}@keyframes abkipp{40%,70%{rotate:-24deg}}
 .sand{opacity:0;animation:rieselt 5s linear infinite}@keyframes rieselt{35%{opacity:0;translate:10px -20px}50%,70%{opacity:1;translate:0 8px}80%{opacity:0}}
-#map{background:#9bd8f5;z-index:1}.leaflet-container{font-family:Barlow,sans-serif}.leaflet-tooltip.city-label{border:0;background:rgba(255,255,255,.9);box-shadow:0 1px 5px #0004;font-weight:600;color:#101820;padding:2px 5px}.map-note{position:absolute;z-index:500;bottom:2vh;left:2vw;background:#fff;padding:.45rem .8rem;border-radius:5px;font-size:.85rem;box-shadow:0 2px 12px #0003}
+#map{background:#4a90c9;z-index:1}.leaflet-container{font-family:Barlow,sans-serif}.leaflet-tooltip.city-label{border:0;background:none;box-shadow:none;font-weight:600;color:#101820;padding:1px 3px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,1px 1px 1px #fff,-1px -1px 1px #fff}.leaflet-tooltip.city-label::before{display:none}.map-note{position:absolute;z-index:500;bottom:2vh;left:2vw;background:#fff;padding:.45rem .8rem;border-radius:5px;font-size:.85rem;box-shadow:0 2px 12px #0003}
 .leaflet-bottom.leaflet-left{bottom:3rem}
 .ziel{animation:ziel 1.6s ease-out infinite}@keyframes ziel{from{stroke-width:20px;opacity:.9}to{stroke-width:80px;opacity:0}}
 #galerie:has(.klein){grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:1.25rem}#galerie figure{grid-column:1/-1;margin:0;animation:rein .6s}#galerie img{width:100%;height:auto;display:block}figcaption{font:800 2rem 'Barlow Condensed',sans-serif;padding-top:.5rem}
@@ -471,16 +471,61 @@ const tabs=document.getElementById('tabs'),gal=document.getElementById('galerie'
 });
 
 
-// Interaktive Deutschlandkarte: Umrisse und Orte kommen aus karte.js, es werden keine fremden Server abgefragt.
-const map=L.map('map',{scrollWheelZoom:false,zoomSnap:0,preferCanvas:true}).setView([51.1,10.45],6);
+// Interaktive Deutschlandkarte: Orte kommen aus karte.js, Gelände und Grenzen aus gelaende.js, es werden keine fremden Server abgefragt.
+const map=L.map('map',{scrollWheelZoom:false,zoomSnap:0,zoomAnimation:false,minZoom:5,maxBounds:[[36,-26],[64,46]],preferCanvas:true}).setView([51.6,10.45],6);
 map.zoomControl.setPosition('bottomleft');
-map.createPane('umriss').style.zIndex=150;
-const umriss=L.canvas({pane:'umriss',padding:.5});
-LAENDER.forEach(l=>L.polygon(l.p,{pane:'umriss',renderer:umriss,interactive:false,color:l.de?'#000':'#b5c3ca',weight:l.de?2:1,fillColor:l.de?'#b9e3a1':'#eef2ee',fillOpacity:1}).addTo(map));
+map.createPane('gelaende').style.zIndex=150;
+// Gelände: Relief als Bild, darüber Länder, Flüsse, Städte, Autobahnen und Grenzen aus gelaende.js, alles auf einer Zeichenfläche
+{const flaeche=document.createElement('canvas');flaeche.setAttribute('aria-hidden','true');map.getPane('gelaende').append(flaeche);
+ const c=flaeche.getContext('2d'),W=-20,O=40,NORD=-79.590,SUED=-43.711; // Bildausschnitt in Mercator-Grad
+ const bild=n=>{const i=new Image();i.onload=()=>malen();i.src=n;return i},landBild=bild('relief-land.webp'),meerBild=bild('relief-meer.webp');
+ let K=null;
+ const pfad=(l,zu)=>{const p=new Path2D();for(const r of l){let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];i?p.lineTo(x/1e3,y/1e3):p.moveTo(x/1e3,y/1e3)}if(zu)p.closePath()}return p};
+ const FARBEN=['#f0a030','#e0604f','#a77bd8','#e8c52e','#38a89d','#e676b4','#7fb53c'];
+ const MEERE=[['NORDSEE',3.4,56.1,5,1.5],['OSTSEE',18.9,56.1,5,1.4],['Deutsche Bucht',7.55,54.25,6.9,1],['Kieler Bucht',10.42,54.56,8.6,1.1],['Mecklenburger Bucht',11.75,54.27,8.3,1],['ÄRMELKANAL',-1.6,50.25,5,1],['BISKAYA',-4.6,45.4,5,1.2],['ADRIA',14.6,43.3,5,1],['MITTELMEER',5.6,41.9,5,1.3],['Skagerrak',9.0,57.9,6.3,1],['Kattegat',11.4,56.9,6.3,1]];
+ const KURZ={GBR:'Großbritannien',CZE:'Tschechien',BIH:'Bosnien-Herzegowina',NLD:'Niederlande'},PLATZ={NLD:[6.15,52.98],BEL:[5.0,50.42],CHE:[8.35,46.62],GBR:[-1.9,52.9],AUT:[14.4,47.45]};
+ const merc=b=>-Math.log(Math.tan(Math.PI/4+b*Math.PI/360))*180/Math.PI;
+ const s=document.createElement('script');s.src='gelaende.js';s.onload=()=>{
+  K={alle:pfad(KARTE.laender.flatMap(l=>l.p),1),laender:KARTE.laender.map(l=>({...l,w:pfad(l.p,1)})),seen:pfad(KARTE.seen,1),staedte:pfad(KARTE.staedte,1),bahn:pfad(KARTE.autobahn),bund:pfad(KARTE.bund),
+   fluss:[3,5,7,9].map((m,i)=>pfad(KARTE.fluesse.filter(f=>f[0]<=m&&f[0]>m-(i?2:9)).map(f=>f[1])))};malen()};document.head.append(s);
+ function malen(){
+  const g=map.getSize(),d=Math.min(2,devicePixelRatio||1),z=map.getZoom(),S=256*2**z/360,o=map.getPixelBounds().min;
+  if(flaeche.width!==Math.round(g.x*d)||flaeche.height!==Math.round(g.y*d)){flaeche.width=Math.round(g.x*d);flaeche.height=Math.round(g.y*d);flaeche.style.width=g.x+'px';flaeche.style.height=g.y+'px'}
+  L.DomUtil.setPosition(flaeche,map.containerPointToLayerPoint([0,0]));
+  const X=x=>(x+180)*S-o.x,Y=y=>(y+180)*S-o.y,karte=()=>c.setTransform(S*d,0,0,S*d,X(0)*d,Y(0)*d),px=n=>n/S;
+  const relief=b=>{if(b.complete&&b.naturalWidth)c.drawImage(b,W,NORD,O-W,SUED-NORD)};
+  c.setTransform(1,0,0,1,0,0);c.fillStyle='#4a90c9';c.fillRect(0,0,flaeche.width,flaeche.height);
+  karte();c.imageSmoothingQuality='high';c.lineJoin=c.lineCap='round';relief(meerBild);
+  if(!K)return relief(landBild);
+  const strich=(p,f,b)=>{c.strokeStyle=f;c.lineWidth=px(b);c.stroke(p)};
+  strich(K.alle,'rgba(196,232,250,.16)',22);strich(K.alle,'rgba(196,232,250,.22)',11);
+  c.save();c.clip(K.alle,'evenodd');c.fillStyle='#b9cf98';c.fillRect(W-6,NORD-6,O-W+12,SUED-NORD+12);relief(landBild);
+  c.globalCompositeOperation='multiply';c.globalAlpha=.24;for(const l of K.laender)if(l.a!=='DEU'){c.fillStyle=FARBEN[(l.c-1)%7];c.fill(l.w,'evenodd')}
+  c.globalCompositeOperation='source-over';c.globalAlpha=1;
+  if(z>6.7){c.globalAlpha=Math.min(.55,(z-6.7)*.6);c.fillStyle='#8d7b72';c.fill(K.staedte,'evenodd');c.globalAlpha=1}
+  K.fluss.forEach((p,i)=>{const ab=[0,5.4,6.5,7.6][i];if(z>ab)strich(p,'#2f7fc0',Math.max(.8,(2.1-i*.45)*(1+(z-6)*.22)))});
+  c.fillStyle='#4a90c9';c.fill(K.seen,'evenodd');strich(K.seen,'#2f7fc0',.7);
+  if(z>6.9){c.globalAlpha=Math.min(1,(z-6.9)*1.5);const b=1.3+(z-7)*.75;strich(K.bahn,'#8a4a10',b+1.4);strich(K.bahn,'#ffab3d',b);c.globalAlpha=1}
+  c.restore();
+  strich(K.alle,'#23628f',.9);
+  c.setLineDash([px(7),px(5)]);strich(K.bund,'rgba(255,255,255,.75)',2.6);strich(K.bund,'rgba(60,45,40,.75)',1.1);c.setLineDash([]);
+  c.save();c.clip(K.alle,'evenodd');for(const l of K.laender)strich(l.w,'rgba(255,255,255,.5)',4);for(const l of K.laender)strich(l.w,'#6d4a3c',1.8);c.restore();
+  const de=K.laender.find(l=>l.a==='DEU').w;strich(de,'rgba(255,255,255,.85)',5.5);strich(de,'#111',2.3);
+  // Beschriftung
+  c.setTransform(d,0,0,d,0,0);c.textAlign='center';c.textBaseline='middle';
+  const text=(t,x,y,gr,f,rand,schrift)=>{c.font=schrift.replace('#',gr);c.lineWidth=gr>15?4:3;c.strokeStyle=rand;c.strokeText(t,x,y);c.fillStyle=f;c.fillText(t,x,y)};
+  if('letterSpacing' in c)c.letterSpacing='2px';
+  for(const l of K.laender){const gr=Math.min(26,Math.sqrt(l.g)*S/14+4);if(l.a==='DEU'||l.a==='LUX'||gr<(l.g<1.2?9:11))continue;const n=(KURZ[l.a]||l.n).toUpperCase(),[u,v]=PLATZ[l.a]?[PLATZ[l.a][0],merc(PLATZ[l.a][1])]:[l.x,l.y],x=X(u),y=Y(v);if(x>-80&&y>-20&&x<g.x+80&&y<g.y+20)text(n,x,y,Math.round(gr),'#4a2f25','rgba(255,255,255,.75)',"700 #px 'Barlow Condensed',sans-serif")}
+  if(z>6.55&&z<9.4){c.globalAlpha=Math.min(1,(z-6.55)*3,(9.4-z)*2);for(const [n,x,y] of KARTE.bundnamen)text(n.toUpperCase(),X(x),Y(y),z>7.4?17:13,'rgba(70,50,42,.8)','rgba(255,255,255,.55)',"700 #px 'Barlow Condensed',sans-serif");c.globalAlpha=1}
+  for(const [n,x,b,ab,gr] of MEERE)if(z>=ab)text(n,X(x),Y(merc(b)),Math.round(gr*Math.min(22,13+(z-5)*2.4)),'#e9f6ff','rgba(20,70,115,.55)',"italic 600 #px Barlow,sans-serif");
+ }
+ map.on('move resize',malen);document.fonts?.ready.then(malen);malen();
+}
 let strassen=false;
-map.attributionControl.addAttribution('Orte: <a href="https://www.geonames.org">GeoNames</a>');
+map.attributionControl.addAttribution('Karte: <a href="https://www.naturalearthdata.com">Natural Earth</a>, Orte: <a href="https://www.geonames.org">GeoNames</a>');
 const punkte=L.canvas({padding:.1}),ortLayer=L.layerGroup().addTo(map);
-const orte=[...ORTE].sort((a,b)=>(b[0]==='Kiel')-(a[0]==='Kiel')); // Kiel wird immer beschriftet
+const AUSLAND=[['Kopenhagen',55.676,12.568,6e5],['Amsterdam',52.37,4.89,8e5],['Brüssel',50.85,4.35,1e6],['Paris',48.857,2.352,2e6],['London',51.507,-.128,8e6],['Prag',50.088,14.42,1e6],['Wien',48.208,16.373,2e6],['Warschau',52.23,21.01,2e6],['Bern',46.948,7.447,1e5],['Luxemburg',49.612,6.13,1e5],['Oslo',59.913,10.74,7e5],['Stockholm',59.33,18.06,1e6],['Göteborg',57.707,11.967,6e5],['Danzig',54.352,18.646,5e5],['Breslau',51.11,17.03,6e5],['Stettin',53.43,14.55,4e5],['Mailand',45.464,9.19,1e6],['Zürich',47.377,8.54,4e5],['Rotterdam',51.92,4.48,6e5],['Lyon',45.76,4.84,5e5],['Budapest',47.498,19.04,2e6],['Aarhus',56.157,10.21,3e5],['Straßburg',48.573,7.752,3e5],['Edinburgh',55.95,-3.19,5e5]];
+const orte=[...ORTE,...AUSLAND].sort((a,b)=>(b[0]==='Kiel')-(a[0]==='Kiel')); // Kiel wird immer beschriftet
 function zeigeOrte(){
  ortLayer.clearLayers();
  const zoom=map.getZoom(),b=map.getBounds(),min=zoom<6.6?20000:zoom<8?5000:0,belegt=[];
@@ -512,7 +557,7 @@ function draw(){
   lastProgress=p;
   cap.textContent=p<.4?'Deutschland im Überblick …':p<.85?'… weiter in den Norden …':'… willkommen in Kiel.';
   const targetZoom=6+e*(strassen?7:4.5); // ohne Straßenkarte nicht ganz so nah heran
-  map.setView([51.1+(kiel[0]-51.1)*e,10.45+(kiel[1]-10.45)*e],targetZoom,{animate:false});
+  map.setView([51.6+(kiel[0]-51.6)*e,10.45+(kiel[1]-10.45)*e],targetZoom,{animate:false});
   map.invalidateSize({pan:false});
 }
 const hero=document.querySelector('.hero');
