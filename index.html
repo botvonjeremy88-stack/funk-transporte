@@ -122,11 +122,11 @@ details p{padding:1rem 1.1rem 1.2rem}details p+ol,details ol+p{padding-top:0}det
 .faq-ende{background:#000;color:#fff;text-align:center;padding:10vh 6vw}.faq-ende p{font-size:1.2rem;margin-bottom:1.6rem}
 /* Startbild: unsere LKWs bei Nacht, steht direkt auf der Straße */
 .hero{padding-top:4vh}
-.hero::before{content:"";position:absolute;left:0;right:0;bottom:17%;aspect-ratio:1600/671;max-height:83%;width:100%;background:url(startbild-gross.webp) center bottom/cover;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.hero::before,.hero .aus{--bild:url(startbild-gross.webp);content:"";position:absolute;left:0;right:0;bottom:17%;aspect-ratio:1600/671;max-height:83%;width:100%;background:var(--bild) center bottom/cover;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
 .hero h1{font-size:clamp(2.7rem,min(8.5vw,13vh),7rem)}.hero p{max-width:none;margin:.5rem 0 .9rem;font-weight:600}
-@media(max-width:900px){.hero::before{aspect-ratio:auto;height:47%;background-position:36% bottom}.hero p{max-width:36ch}}
+@media(max-width:900px){.hero::before,.hero .aus{aspect-ratio:auto;height:47%;background-position:36% bottom}.hero p{max-width:36ch}}
 @media(max-height:760px) and (min-width:901px){.hero{padding-top:3vh}.hero h1{font-size:4rem}.hero p{margin:.2rem 0 .6rem}
-.hero::before{aspect-ratio:auto;height:78%;--b:calc((100svh - 3.36rem)*1.86);background:linear-gradient(90deg,#05070f calc(100% - var(--b)),transparent calc(100% - var(--b) + 170px)),url(startbild-gross.webp) right bottom/auto 100% no-repeat}}
+.hero::before,.hero .aus{aspect-ratio:auto;height:78%;--b:calc((100svh - 3.36rem)*1.86);background:linear-gradient(90deg,#05070f calc(100% - var(--b)),transparent calc(100% - var(--b) + 170px)),var(--bild) right bottom/auto 100% no-repeat}}
 @media(min-width:901px) and (min-height:761px){.hero p{max-width:37ch;line-height:1.4}}
 /* Partnerspeditionen */
 .p-bild{display:block;width:100%;height:auto;max-height:calc(100svh - 3.36rem);object-fit:cover}.p-kopf{background:#000;color:#fff;padding:7vh 6vw}.p-kopf>div{width:100%;max-width:1000px;margin:0 auto}.p-kopf h1{font-size:clamp(2.9rem,9vw,7rem);text-shadow:0 3px 18px #000}.p-kopf p{font-size:1.35rem;line-height:1.5;margin-top:.8rem;text-shadow:0 2px 8px #000}
@@ -151,6 +151,10 @@ a.btn.gruen{background:#12833a;color:#fff}a.btn.gruen:hover{background:#0c6a2d}
 /* Marken-Laufband: läuft immer, ohne Lücke */
 .lauf span{white-space:pre;animation:lauf 60s linear infinite!important;will-change:translate}
 @media(prefers-reduced-motion:reduce){.lauf span{animation-duration:120s!important}}
+/* Lichtgruß: LKW-Lichter gehen beim Öffnen an, aus und wieder an (Bild darüber zeigt die LKWs ohne Licht) */
+.hero .aus{--bild:url(startbild-licht-aus.webp);pointer-events:none}.hero .aus.gruss{animation:gruss 3s linear both}
+@keyframes gruss{0%,30%{opacity:1}34%,52%{opacity:0}56%,70%{opacity:1}74%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero .aus.gruss{animation:licht-an 2.5s .8s ease-in-out both!important}}@keyframes licht-an{from{opacity:1}to{opacity:0}}
 /* Impressum und Datenschutz */
 .recht{max-width:880px}.recht h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:2.6rem 0 .6rem}.recht h2:first-child{margin-top:0}.recht p+p{margin-top:.8rem}.recht a{color:inherit;font-weight:600;overflow-wrap:anywhere}.recht ul{padding-left:1.3rem}.recht li{margin:.3rem 0}
 .fuss{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-bottom:1.2rem!important}.fuss a{color:#fff;font-weight:600;font-size:1.15rem;padding:.4rem 0}
@@ -509,6 +513,10 @@ function draw(){
 }
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const hero=document.querySelector('.hero');
+// Lichtgruß beim Öffnen: erst starten, wenn beide Bilder geladen sind
+{const aus=document.createElement('div');aus.className='aus';hero.prepend(aus);
+ const da=b=>{const i=new Image();i.src=b;return i.decode()};
+ Promise.all([da('startbild-gross.webp'),da('startbild-licht-aus.webp')]).then(()=>{aus.onanimationend=()=>aus.remove();aus.classList.add('gruss')},()=>aus.remove())}
 
 const lkw=hero.querySelector('.truck');
 // Räder: Bild, Abstand links, Abstand oben, Breite (alles in Prozent vom LKW)
