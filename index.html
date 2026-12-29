@@ -151,10 +151,8 @@ a.btn.gruen{background:#12833a;color:#fff}a.btn.gruen:hover{background:#0c6a2d}
 /* Marken-Laufband: läuft immer, ohne Lücke */
 .lauf span{white-space:pre;animation:lauf 60s linear infinite!important;will-change:translate}
 @media(prefers-reduced-motion:reduce){.lauf span{animation-duration:120s!important}}
-/* Lichtgruß: LKW-Lichter gehen beim Öffnen an, aus und wieder an (Bild darüber zeigt die LKWs ohne Licht) */
-.hero .aus{--bild:url(startbild-licht-aus.webp);pointer-events:none}.hero .aus.gruss{animation:gruss 3s linear both}
-@keyframes gruss{0%,30%{opacity:1}34%,52%{opacity:0}56%,70%{opacity:1}74%,100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.hero .aus.gruss{animation:licht-an 2.5s .8s ease-in-out both!important}}@keyframes licht-an{from{opacity:1}to{opacity:0}}
+/* Lichtgruß: LKW-Lichter gehen beim Öffnen langsam von aus auf an (Bild darüber zeigt die LKWs ohne Licht) */
+.hero .aus{--bild:url(startbild-licht-aus.webp);pointer-events:none}.hero .aus.gruss{animation:licht-an 5.5s .6s cubic-bezier(.45,.05,.6,.95) both!important}@keyframes licht-an{from{opacity:1}to{opacity:0}}
 /* Impressum und Datenschutz */
 .recht{max-width:880px}.recht h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:2.6rem 0 .6rem}.recht h2:first-child{margin-top:0}.recht p+p{margin-top:.8rem}.recht a{color:inherit;font-weight:600;overflow-wrap:anywhere}.recht ul{padding-left:1.3rem}.recht li{margin:.3rem 0}
 .fuss{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-bottom:1.2rem!important}.fuss a{color:#fff;font-weight:600;font-size:1.15rem;padding:.4rem 0}
