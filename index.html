@@ -78,7 +78,7 @@ nav{background:#fff;border-bottom:3px solid #89cff0}nav a{color:#000}
 .truck img{position:absolute;height:auto}.truck>img:first-child{position:static;width:100%;display:block}
 .konvoi .truck{width:min(300px,50vw);bottom:4px}.konvoi .rad-lkw{animation:spin .9s linear infinite}
 .fort .truck{width:150px}.fort .rad-lkw{rotate:var(--drehmini,0deg)}
-footer{background:#06142b;color:#fff;padding:2.5rem 6vw 7rem}footer p{max-width:90ch;margin:auto}
+footer{background:#000;color:#fff;padding:2.5rem 6vw 7rem}footer p{max-width:90ch;margin:auto}
 /* Unterseite Verantwortung */
 main[hidden]{display:none}main{scroll-margin-top:4rem}nav a[aria-current]{box-shadow:0 4px 0 #000}
 .v-kopf{background:#000;color:#fff;padding:11vh 6vw 9vh}.v-kopf>*{max-width:1000px;margin-inline:auto}.v-kopf h1{color:#89cff0;font-size:clamp(2.9rem,10vw,7rem)}.v-kopf p{font-size:1.35rem;line-height:1.5;margin-top:1.2rem}
@@ -148,9 +148,12 @@ a.btn.gruen{background:#12833a;color:#fff}a.btn.gruen:hover{background:#0c6a2d}
 @media(max-width:700px){#live-liste>div{grid-template-columns:1fr;gap:.7rem}}
 /* Live-Schrift: Überschrift weiß und etwas dicker, alles darunter schwarz */
 #live summary,#live[open] summary,#live summary:hover{color:#fff}#live-titel{-webkit-text-stroke:.5px #fff}#live-liste b,#live-liste span,#live-liste p{color:#000}
+/* Marken-Laufband: läuft immer, ohne Lücke */
+.lauf span{white-space:pre;animation:lauf 60s linear infinite!important;will-change:translate}
+@media(prefers-reduced-motion:reduce){.lauf span{animation-duration:120s!important}}
 /* Impressum und Datenschutz */
 .recht{max-width:880px}.recht h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:2.6rem 0 .6rem}.recht h2:first-child{margin-top:0}.recht p+p{margin-top:.8rem}.recht a{color:inherit;font-weight:600;overflow-wrap:anywhere}.recht ul{padding-left:1.3rem}.recht li{margin:.3rem 0}
-.fuss{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-bottom:1.2rem!important}.fuss a{color:#89cff0;font-weight:600;font-size:1.15rem;padding:.4rem 0}
+.fuss{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-bottom:1.2rem!important}.fuss a{color:#fff;font-weight:600;font-size:1.15rem;padding:.4rem 0}
 /* Fenster „Jetzt bewerben“ */
 #bewerben-auf{background:#12833a;color:#fff}#bewerben-auf:hover{background:#0c6a2d}
 #wahl{margin:auto;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:0;border-top:8px solid #89cff0;background:#fff;color:#000;box-shadow:0 30px 80px #000a}#wahl::backdrop{background:#000b}
@@ -517,7 +520,7 @@ document.querySelectorAll('#start section.text').forEach((s,i)=>{
  if(i%2)return;const k=document.createElement('div');k.className='konvoi';
  [0,-3,-6].forEach(d=>{const c=lkw.cloneNode(true);c.style.animationDelay=d+'s';k.append(c)});s.before(k);
 });
-const marken='VOLVO • SCANIA • DAF • MERCEDES • ';
+const marken='VOLVO • SCANIA • DAF • MERCEDES • '.repeat(4); // wird unten verdoppelt und läuft endlos
 document.getElementById('flotte').insertAdjacentHTML('beforebegin',`<div class="lauf"><span>${marken}${marken}</span></div>`);
 
 const zeig=new IntersectionObserver(es=>es.forEach(e=>{
