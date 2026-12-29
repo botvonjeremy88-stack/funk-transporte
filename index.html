@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funk Transporte – virtuelle Spedition aus Kiel</title>
+<meta name="description" content="Funk Transporte ist eine virtuelle Spedition aus Kiel für den Euro Truck Simulator 2. Lern unser Team, unsere LKWs und unsere Touren kennen und fahr mit.">
+<link rel="stylesheet" href="lib/schriften.css">
+<link rel="stylesheet" href="lib/leaflet.css">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f2faff;--ink:#000;--land:#b9e3a1;--sun:#89cff0;--card:#fff}
+
+
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:1.1rem/1.6 Barlow,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1}
+h1{font-size:clamp(3rem,10vw,7.5rem)}h2{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:1rem}
+.hero{height:92vh;min-height:520px;position:relative;overflow:hidden;background:#05070f;color:#fff;padding:8vh 6vw}
+.hero p{max-width:34ch;margin:1rem 0 1.5rem}
+a.btn{background:#000;color:#fff;padding:.8rem 1.6rem;font-weight:600;text-decoration:none;display:inline-block}
+.road{position:absolute;left:0;right:0;bottom:7%;height:6px;background:repeating-linear-gradient(90deg,#fff 0 60px,transparent 60px 140px);animation:road .5s linear infinite}
+@keyframes road{to{background-position:-140px 0}}
+.truck{position:absolute;bottom:9%;width:min(620px,88vw);left:45%;translate:-50%;animation:in 2.2s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{left:-40%}}
+.body{animation:bob .45s ease-in-out infinite alternate}@keyframes bob{to{translate:0 3px}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}@keyframes spin{to{rotate:360deg}}
+.zoom{height:320vh}
+.stick{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow:hidden}
+#map{width:100%;height:100%;display:block}
+.stick h2{position:absolute;left:6vw;top:5vh;text-shadow:0 0 12px var(--bg)}
+section.text{padding:12vh 6vw;max-width:1100px;margin:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+.cols div{border-top:4px solid var(--sun);padding-top:1rem}
+.foto{aspect-ratio:4/3;background:var(--card);display:grid;place-items:center;margin-bottom:1rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:1.5rem;overflow-x:auto;white-space:nowrap;background:#000;padding:.7rem 6vw}nav a{color:#fff;text-decoration:none;font-weight:600}
+html{scroll-behavior:smooth}section{scroll-margin-top:3rem}
+.stick h2{top:10vh!important;z-index:600}.stick h2{background:rgba(242,250,255,.78);padding:.35rem .65rem;border-radius:6px}
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:#000;color:#fff;text-align:center;padding:8vh 6vw;gap:2rem}
+.zahlen b{display:block;font:800 clamp(3.5rem,9vw,6.5rem)/1 'Barlow Condensed',sans-serif;color:#89cff0}
+.art{width:100%;height:auto;display:block;margin-bottom:1rem}
+.snow{animation:snow 2.5s linear infinite}@keyframes snow{from{translate:0 -10px}to{translate:0 25px;opacity:0}}
+.mulde{transform-origin:165px 88px;animation:kipp 4s ease-in-out infinite}@keyframes kipp{40%,70%{rotate:28deg}}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.tabs button{font:600 1rem Barlow,sans-serif;padding:.5rem 1.1rem;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:#89cff0;color:#000}
+#galerie .foto{animation:rein .6s cubic-bezier(.2,.8,.2,1)}@keyframes rein{from{translate:60px 0;opacity:0}}
+nav{background:#fff;border-bottom:3px solid #89cff0}nav a{color:#000}
+.zahlen{background:#89cff0;color:#000}.zahlen b{color:#fff;text-shadow:3px 3px 0 #000}
+.hero h1,.hero p,.hero .btn{position:relative;z-index:2}.hero h1{color:#fff;text-shadow:0 3px 18px #0009}.hero p{color:#fff;text-shadow:0 2px 8px #000}
+.hero h1{animation:rein .9s both}a.btn{animation:puls 1.8s ease-in-out infinite}@keyframes puls{50%{scale:1.07}}
+.sonne{position:absolute;right:10%;top:8%;width:120px;height:120px;border-radius:50%;background:#fff;animation:glanz 3s ease-in-out infinite}@keyframes glanz{50%{box-shadow:0 0 90px 40px #fff}}
+.wolke{position:absolute;width:160px;height:44px;border-radius:44px;background:#fff;left:-200px;animation:zieh 22s linear infinite}@keyframes zieh{to{left:110%}}
+.rad{position:absolute;bottom:22%;width:90px}.rad g{transform-origin:50px 50px;animation:spin 4s linear infinite}
+.konvoi{position:relative;height:130px;overflow:hidden;background:#fff;border-bottom:6px dashed #000}
+.konvoi .truck{translate:none;left:-310px;animation:zieh 9s linear infinite}
+.lauf{overflow:hidden;white-space:nowrap;background:#89cff0;color:#000;font:800 clamp(3rem,9vw,6rem)/1.3 'Barlow Condensed',sans-serif}.lauf span{display:inline-block;animation:lauf 18s linear infinite}@keyframes lauf{to{translate:-50% 0}}
+.fort{position:fixed;left:0;bottom:env(safe-area-inset-bottom,0px);z-index:9;font-size:2rem;scale:-1 1;pointer-events:none}
+.cols>div{transition:transform .2s}
+.hero{height:100vh;min-height:640px}.hero .truck{left:0;translate:0;animation:drive 22s linear infinite;filter:drop-shadow(0 12px 10px #0008)}@keyframes drive{from{transform:translateX(-680px)}to{transform:translateX(calc(100vw + 30px))}}
+.kiel{position:absolute;left:0;bottom:22%;width:100%;height:34%}
+.schiff{animation:schiff 30s linear infinite alternate}@keyframes schiff{from{translate:-160px 0}to{translate:260px 0}}
+.welle{animation:welle 3s linear infinite}@keyframes welle{to{translate:-80px 0}}
+.moewe{animation:moewe 6s ease-in-out infinite alternate}@keyframes moewe{to{translate:90px -30px}}
+.hero h1 span{display:inline-block;white-space:pre;animation:fall .8s cubic-bezier(.2,1.6,.4,1) both}@keyframes fall{from{translate:0 -60vh;rotate:-30deg;opacity:0}}
+#fahren .cols{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
+.wanne{transform-origin:35px 104px;animation:abkipp 5s ease-in-out infinite}@keyframes abkipp{40%,70%{rotate:-24deg}}
+.sand{opacity:0;animation:rieselt 5s linear infinite}@keyframes rieselt{35%{opacity:0;translate:10px -20px}50%,70%{opacity:1;translate:0 8px}80%{opacity:0}}
+#map{background:#9bd8f5;z-index:1}.leaflet-container{font-family:Barlow,sans-serif}.leaflet-tooltip.city-label{border:0;background:rgba(255,255,255,.9);box-shadow:0 1px 5px #0004;font-weight:600;color:#101820;padding:2px 5px}.map-note{position:absolute;z-index:500;bottom:2vh;left:2vw;background:#fff;padding:.45rem .8rem;border-radius:5px;font-size:.85rem;box-shadow:0 2px 12px #0003}
+.leaflet-bottom.leaflet-left{bottom:3rem}
+.ziel{animation:ziel 1.6s ease-out infinite}@keyframes ziel{from{stroke-width:20px;opacity:.9}to{stroke-width:80px;opacity:0}}
+#galerie:has(.klein){grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:1.25rem}#galerie figure{grid-column:1/-1;margin:0;animation:rein .6s}#galerie img{width:100%;height:auto;display:block}figcaption{font:800 2rem 'Barlow Condensed',sans-serif;padding-top:.5rem}
+.kontakt{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.kontakt h3{font-size:1.6rem;margin-bottom:.3rem}.kontakt a{color:inherit;font-weight:600;overflow-wrap:anywhere}.kontakt>div{scroll-margin-top:6rem}
+.lesen p{max-width:66ch}.lesen p+p{margin-top:1rem}.lesen .gross{font-size:1.35rem;line-height:1.45;font-weight:600}
+.cols>.lesen{border-top-color:transparent}
+.werte{margin-top:3rem}.werte h3,#touren h3{font-size:1.6rem;margin-bottom:.35rem}#touren .cols{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.werte{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}@media(max-width:700px){.sonne,.wolke{display:none}}
+.motto{background:#000;color:#fff;padding:9vh 6vw;text-align:center}.motto p{font:800 clamp(2.2rem,6vw,4.5rem)/1.08 'Barlow Condensed',sans-serif;max-width:18ch;margin:auto;text-wrap:balance}
+.einladung{background:#89cff0;color:#000;padding:10vh 6vw;text-align:center}.einladung p{max-width:60ch;margin:0 auto 1rem;font-size:1.2rem}.einladung .btn{margin:1rem .5rem 0}a.btn.hell{background:#fff;color:#000;animation:none}
+/* Echter LKW: lkw.webp, darüber liegen die Räder als eigene Bilder */
+.truck img{position:absolute;height:auto}.truck>img:first-child{position:static;width:100%;display:block}
+.konvoi .truck{width:min(300px,50vw);bottom:4px}.konvoi .rad-lkw{animation:spin .9s linear infinite}
+.fort .truck{width:150px}.fort .rad-lkw{rotate:var(--drehmini,0deg)}
+footer{background:#06142b;color:#fff;padding:2.5rem 6vw 7rem}footer p{max-width:90ch;margin:auto}
+/* Unterseite Verantwortung */
+main[hidden]{display:none}main{scroll-margin-top:4rem}nav a[aria-current]{box-shadow:0 4px 0 #000}
+.v-kopf{background:#000;color:#fff;padding:11vh 6vw 9vh}.v-kopf>*{max-width:1000px;margin-inline:auto}.v-kopf h1{color:#89cff0;font-size:clamp(2.9rem,10vw,7rem)}.v-kopf p{font-size:1.35rem;line-height:1.5;margin-top:1.2rem}
+.v-teil{padding:10vh 6vw}.v-teil>div{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:2rem 4rem;align-items:center}
+.v-teil img{width:100%;height:auto;display:block}.v-teil:nth-of-type(even){background:#89cff0}
+.v-teil h2{font-size:clamp(2.2rem,5vw,3.4rem)}.v-teil ul{list-style:none;padding:0;margin-top:1.4rem}.v-teil li{border-top:2px solid #0003;padding:.7rem 0 .7rem 2.1rem;position:relative;font-weight:600}.v-teil li:last-child{border-bottom:2px solid #0003}
+.v-teil li::before{content:"";position:absolute;left:.35rem;top:1.05rem;width:.45rem;height:.85rem;border:solid #000;border-width:0 3px 3px 0;rotate:42deg}
+@media(min-width:850px){.v-teil:nth-of-type(even) img{order:-1}}
+/* Menü zum Aufklappen */
+nav{overflow:visible;gap:2rem}
+nav button{font:inherit;font-weight:600;color:#000;background:none;border:0;padding:0;cursor:pointer}nav button::after{content:"";display:inline-block;width:.42em;height:.42em;border:solid;border-width:0 2px 2px 0;rotate:45deg;margin:0 0 .2em .5em}
+nav button[aria-expanded=true]::after{rotate:225deg;margin-bottom:0}nav button.aktiv{box-shadow:0 4px 0 #000}
+.menue{position:relative}.unter{position:absolute;top:calc(100% + .7rem + 3px);left:-1.2rem;min-width:220px;background:#fff;border-bottom:4px solid #89cff0;box-shadow:0 14px 24px #0004}.unter[hidden]{display:none}
+.unter a{display:block;padding:.75rem 1.2rem}.unter a+a{border-top:1px solid #0002}.unter a:hover,.unter a:focus-visible{background:#89cff0}.unter a[aria-current]{box-shadow:inset 5px 0 0 #000}
+@media(max-width:960px){nav{gap:1.15rem;overflow-x:auto;scrollbar-width:none;padding-inline:4vw;font-size:1rem;line-height:1.76rem}nav::-webkit-scrollbar{display:none}nav>*{flex:none}nav button::after{margin-left:.3em}.menue{position:static}.unter{position:fixed;left:0;right:0;top:calc(54px + env(safe-area-inset-top,0px))}.unter a{padding:.95rem 6vw;font-size:1.15rem}}
+/* News, Events, Auszeichnungen */
+.seite{max-width:1100px;margin:auto;padding:10vh 6vw}.abstand{margin-top:4rem}.seite .cols h3,.meldung h2{margin-bottom:.4rem}.seite .cols h3{font-size:1.6rem}
+.v-kopf h1.lang{font-size:clamp(2.5rem,9.5vw,7rem)}
+.meldung{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1.5rem 3rem;align-items:center}.meldung+.meldung{margin-top:4rem;padding-top:4rem;border-top:4px solid #89cff0}
+.meldung img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.meldung h2{font-size:clamp(2rem,4.5vw,3rem)}time{font-weight:600}
+.termin{border-top:4px solid #89cff0;padding:1.4rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.6rem 2rem}.termin b{font:800 2rem/1.1 'Barlow Condensed',sans-serif;display:block}
+.leer{background:#fff;border:3px dashed #89cff0;padding:2rem}.leer b{font:800 1.8rem/1.1 'Barlow Condensed',sans-serif;display:block;margin-bottom:.4rem}
+.ziel-zeile{margin-top:1.6rem}.ziel-zeile p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;font-weight:600}.balken{height:22px;background:#fff;border:2px solid #000;margin-top:.4rem}.balken i{display:block;height:100%;background:#89cff0}.stand{margin-top:1.5rem;font-size:1rem}
+/* Häufige Fragen */
+.faq>div{align-items:start}.faq img{aspect-ratio:16/10;object-fit:cover}
+.faq img[src="kuehler.jpg"]{aspect-ratio:auto}
+details{background:#fff;border:2px solid #000;margin-top:.8rem}summary{list-style:none;cursor:pointer;padding:1rem 3.4rem 1rem 1.1rem;font-weight:600;font-size:1.15rem;line-height:1.35;position:relative}summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:1.2rem;top:50%;width:18px;height:4px;margin-top:-2px;background:#000;transition:rotate .25s}summary::after{rotate:90deg}details[open] summary::after{rotate:0deg}
+summary:hover,details[open] summary{background:#000;color:#fff}summary:hover::before,summary:hover::after,details[open] summary::before,details[open] summary::after{background:#89cff0}summary:focus-visible{outline:4px solid #000;outline-offset:3px}
+details p{padding:1rem 1.1rem 1.2rem}details p+ol,details ol+p{padding-top:0}details ol{padding:0 1.1rem 1rem 2.4rem}details li+li{margin-top:.5rem}.seite .cols a{color:inherit;font-weight:600}details a{color:inherit;font-weight:600}
+.faq-ende{background:#000;color:#fff;text-align:center;padding:10vh 6vw}.faq-ende p{font-size:1.2rem;margin-bottom:1.6rem}
+/* Startbild: unsere LKWs bei Nacht, steht direkt auf der Straße */
+.hero{padding-top:4vh}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:17%;aspect-ratio:1600/671;max-height:83%;width:100%;background:url(startbild-gross.webp) center bottom/cover;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.hero h1{font-size:clamp(2.7rem,min(8.5vw,13vh),7rem)}.hero p{max-width:none;margin:.5rem 0 .9rem;font-weight:600}
+@media(max-width:900px){.hero::before{aspect-ratio:auto;height:47%;background-position:36% bottom}.hero p{max-width:36ch}}
+@media(max-height:760px) and (min-width:901px){.hero{padding-top:3vh}.hero h1{font-size:4rem}.hero p{margin:.2rem 0 .6rem}
+.hero::before{aspect-ratio:auto;height:78%;--b:calc((100svh - 3.36rem)*1.86);background:linear-gradient(90deg,#05070f calc(100% - var(--b)),transparent calc(100% - var(--b) + 170px)),url(startbild-gross.webp) right bottom/auto 100% no-repeat}}
+@media(min-width:901px) and (min-height:761px){.hero p{max-width:37ch;line-height:1.4}}
+/* Partnerspeditionen */
+.p-bild{display:block;width:100%;height:auto;max-height:calc(100svh - 3.36rem);object-fit:cover}.p-kopf{background:#000;color:#fff;padding:7vh 6vw}.p-kopf>div{width:100%;max-width:1000px;margin:0 auto}.p-kopf h1{font-size:clamp(2.9rem,9vw,7rem);text-shadow:0 3px 18px #000}.p-kopf p{font-size:1.35rem;line-height:1.5;margin-top:.8rem;text-shadow:0 2px 8px #000}
+.partner{display:block;position:relative;background:#000;color:#fff;text-decoration:none;padding:2rem 5rem 2rem 2rem}.partner b{display:block;font:800 clamp(2rem,5vw,3.4rem)/1.05 'Barlow Condensed',sans-serif;color:#89cff0;margin-bottom:.4rem}.partner::after{content:"";position:absolute;right:2.4rem;top:50%;width:1rem;height:1rem;margin-top:-.5rem;border:solid #89cff0;border-width:5px 5px 0 0;rotate:45deg}
+.partner:hover{background:#89cff0;color:#000}.partner:hover b{color:#000}.partner:hover::after{border-color:#000}.partner:focus-visible{outline:4px solid #2d8fc4;outline-offset:3px}
+a.btn.gruen{background:#12833a;color:#fff}a.btn.gruen:hover{background:#0c6a2d}
+/* Musikknopf */
+#musik{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:.5rem;height:46px;padding:0 1rem 0 .8rem;border:2px solid #000;border-radius:23px;background:#fff;color:#000;font:600 1rem Barlow,sans-serif;cursor:pointer;box-shadow:0 4px 14px #0005}
+#musik svg{width:24px;height:24px;fill:currentColor}#musik[aria-pressed=true]{background:#89cff0}#musik[aria-pressed=true] .aus{display:none}#musik:focus-visible{outline:4px solid #2d8fc4;outline-offset:3px}
+@media(max-width:700px){#musik{right:10px;bottom:calc(152px + env(safe-area-inset-bottom,0px));padding:0;width:46px;justify-content:center}#musik span{display:none}}
+/* Impressum und Datenschutz */
+.recht{max-width:880px}.recht h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:2.6rem 0 .6rem}.recht h2:first-child{margin-top:0}.recht p+p{margin-top:.8rem}.recht a{color:inherit;font-weight:600;overflow-wrap:anywhere}.recht ul{padding-left:1.3rem}.recht li{margin:.3rem 0}
+.fuss{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-bottom:1.2rem!important}.fuss a{color:#89cff0;font-weight:600;font-size:1.15rem;padding:.4rem 0}
+/* Fenster „Jetzt bewerben“ */
+#bewerben-auf{background:#12833a;color:#fff}#bewerben-auf:hover{background:#0c6a2d}
+#wahl{margin:auto;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:0;border-top:8px solid #89cff0;background:#fff;color:#000;box-shadow:0 30px 80px #000a}#wahl::backdrop{background:#000b}
+.wahl-innen{position:relative;padding:1.8rem 1.6rem}.wahl-innen h2{font-size:2.6rem;margin:0 3rem .6rem 0}.wahl-innen p{margin-bottom:1.3rem}
+.wahl-zu{position:absolute;top:1.1rem;right:1rem;width:46px;height:46px;border:0;border-radius:50%;background:#89cff0;color:#000;font:700 1.2rem/1 Barlow,sans-serif;cursor:pointer}
+.wahl-weg{display:block;position:relative;background:#000;color:#fff;text-decoration:none;padding:1.1rem 3.2rem 1.1rem 1.2rem}.wahl-weg+.wahl-weg{margin-top:.8rem}.wahl-weg b{display:block;font:800 1.75rem/1.1 'Barlow Condensed',sans-serif;color:#89cff0}.wahl-weg span{font-size:1rem}
+.wahl-weg::after{content:"";position:absolute;right:1.5rem;top:50%;width:.7rem;height:.7rem;margin-top:-.35rem;border:solid #89cff0;border-width:4px 4px 0 0;rotate:45deg}
+.wahl-weg:hover{background:#89cff0;color:#000}.wahl-weg:hover b{color:#000}.wahl-weg:hover::after{border-color:#000}#wahl :focus-visible{outline:4px solid #2d8fc4;outline-offset:3px}
+/* Großansicht der Fotos */
+img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus-visible{outline:4px solid #89cff0;outline-offset:3px}
+#gross{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000e;color:#fff}
+#gross[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#gross::backdrop{background:#000}
+#gross img{width:100%;height:100%;object-fit:contain;cursor:zoom-out}
+#gross p{text-align:center;padding:.6rem 1rem calc(.9rem + env(safe-area-inset-bottom,0px));font:800 1.6rem/1.15 'Barlow Condensed',sans-serif}
+#gross button{position:absolute;width:52px;height:52px;border:0;border-radius:50%;background:#89cff0;color:#000;font:700 1.7rem/1 Barlow,sans-serif;cursor:pointer}
+#gross .zu{top:calc(14px + env(safe-area-inset-top,0px));right:14px}#gross .vor,#gross .rueck{top:50%;translate:0 -50%}#gross .vor{right:14px}#gross .rueck{left:14px}
+@media(max-width:700px){#gross p{padding:1rem 76px calc(1.4rem + env(safe-area-inset-bottom,0px));min-height:76px}#gross .vor,#gross .rueck{top:auto;translate:none;bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+/* Straße im Titelbild; der LKW fährt beim Scrollen (Werte --x und --dreh setzt das Skript unten) */
+.fahrt{height:calc(100svh + 120vh)} /* solange bleibt das Titelbild beim Scrollen stehen */
+.hero{height:calc(100svh - 3.36rem);min-height:min(560px,calc(100svh - 3.36rem));position:sticky;top:calc(3.36rem + env(safe-area-inset-top,0px))}
+.hero .road{bottom:0;height:17%;animation:none;border-top:5px solid #cfd6da;background:repeating-linear-gradient(90deg,#fff 0 60px,transparent 60px 140px) 0 58%/140px 7px repeat-x,linear-gradient(#4a5056,#24282c)}
+.hero .truck{z-index:1;width:min(900px,96vw,105vh);bottom:4.5%;animation:none;filter:drop-shadow(0 12px 8px #000a);transform:translateX(var(--x,-1000px))}.hero .rad-lkw{rotate:var(--dreh,0deg)}
+#galerie .klein{grid-column:auto}#galerie .klein img{aspect-ratio:4/3;object-fit:cover}#galerie .breit img{aspect-ratio:16/9}#galerie .klein figcaption{font-size:1.6rem;line-height:1.1}
+.fort{right:0;height:12px;scale:none;background:repeating-linear-gradient(90deg,#fff 0 24px,transparent 24px 56px) 0 50%/56px 2px repeat-x,#30353a;translate:0 90px;transition:translate .4s}.fort.da{translate:0 0}
+.fort .truck{bottom:3px;left:0;translate:none;animation:none;transform:translateX(var(--mini,0))}
+.stick .leaflet-bottom{margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<nav aria-label="Hauptmenü"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#touren">Touren</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a></div></div><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div><a href="#partner">Partnerspeditionen</a></nav>
+<main id="start">
+<div class="fahrt"><header class="hero">
+<h1 aria-label="Funk Transporte">Funk Transporte</h1>
+<p>Fahrspaß, Zusammenhalt und jede Menge Kilometer: Wir sind eure virtuelle Spedition aus Kiel. Schön, dass du da bist!</p>
+<a class="btn" id="bewerben-auf" href="#kontakt" role="button" aria-haspopup="dialog">Jetzt bewerben</a>
+<div class="truck" role="img" aria-label="LKW mit Kipper von Funk Transporte"><img src="lkw.webp" width="1600" height="486" alt=""></div>
+<div class="road"></div>
+</header></div>
+
+<div class="zoom" id="zoom"><div class="stick">
+<h2 id="cap">Von Deutschland …</h2>
+<div id="map" role="img" aria-label="Interaktive Deutschlandkarte mit Städten und Ortschaften"></div>
+</div></div>
+
+<div class="zahlen">
+<div><b data-z="km">–</b>Kilometer gefahren</div>
+<div><b data-z="touren">–</b>Touren</div>
+<div><b data-z="mitarbeiter">–</b>Mitarbeiter</div>
+</div>
+
+<section class="text" id="team"><h2>Ein Team, das zusammenhält</h2>
+<div class="lesen">
+<p class="gross">Moin und herzlich willkommen bei Funk Transporte! Bei uns bist du nicht einfach eine Nummer auf dem Dienstplan, sondern Teil einer Truppe, die gern zusammen unterwegs ist.</p>
+<p>Natürlich lieben wir große Maschinen, schöne Lackierungen und lange Strecken. Aber das Wichtigste sind für uns die Menschen hinterm Lenkrad. Wir lachen zusammen, wir fahren zusammen, und wenn es mal nicht rund läuft, stehen wir das auch zusammen durch.</p>
+<p>Die meisten von uns sind richtig aktiv am Fahren. Deshalb findest du bei uns fast immer jemanden zum Reden: über die nächste Tour, den neuen LKW oder einfach darüber, wie dein Tag war. So wird auch die längste Autobahn nicht langweilig.</p>
+</div>
+<div class="cols werte">
+<div><h3>Zusammenhalt</h3><p>Wir sind ein Team und bleiben ein Team. Keiner wird auf der Strecke stehen gelassen, egal ob alter Hase oder ganz neu dabei.</p></div>
+<div><h3>Ehrlichkeit</h3><p>Wir reden offen und fair miteinander. Wenn etwas nicht passt, sagen wir es und finden gemeinsam eine Lösung.</p></div>
+<div><h3>Hilfe, wenn du sie brauchst</h3><p>Eine Frage, ein Problem, eine Panne? Sag einfach Bescheid. Wir helfen gern, und das nicht nur in den eigenen Reihen.</p></div>
+<div><h3>Immer jemand zum Reden</h3><p>Allein im Fahrerhaus, aber nie allein unterwegs. Irgendwer ist fast immer da und freut sich über einen Schnack.</p></div>
+</div></section>
+
+<div class="motto"><p>Jeder Kilometer ist für uns eine Meile nach vorn.</p></div>
+
+<section class="text" id="touren"><h2>Von Island bis Griechenland</h2>
+<div class="cols">
+<div><img class="art" src="scania.jpg" width="1600" height="900" alt="Scania von Funk Transporte auf einer verschneiten Straße"><h3>Bei jedem Wetter unterwegs</h3><p>Ob Schnee, Regen oder strahlende Sonne: Wenn die Ladung wartet, rollen wir los.</p></div>
+<div class="lesen"><p class="gross">Zu Hause sind wir in Kiel, unterwegs sind wir überall.</p>
+<p>Besonders oft zieht es uns nach Island. Einsame Straßen, raue Landschaft und dieses Gefühl, dass hinter der nächsten Kurve schon wieder etwas Neues wartet: Davon bekommen wir nicht genug.</p>
+<p>Und wenn uns nach Wärme ist, geht es runter nach Griechenland. Sonne auf der Scheibe, das Meer neben der Straße und gute Laune im Funk, so darf eine Tour gern aussehen.</p>
+<p>Dazwischen liegt ganz Europa, und auch da kennen wir so manche Straße. Am schönsten ist es aber, wenn man die Strecke nicht allein fährt.</p></div>
+</div></section>
+
+<section class="text" id="fahren"><h2>Was wir fahren</h2>
+<div class="cols">
+<div><img class="art" src="kuehler.jpg" width="1400" height="612" alt="Kühlauflieger von Funk Transporte mit Kieler Skyline und blauen Blitzen"><h3>Kühler</h3><p>Im Kühler fahren wir hauptsächlich medizinische Impfstoffe, Lebensmittel und andere Waren, die gekühlt werden müssen, und vieles mehr.</p></div>
+<div><img class="art" src="kipper.jpg" width="1400" height="612" alt="Kippauflieger von Funk Transporte mit Kieler Skyline und blauen Blitzen"><h3>Kipper</h3><p>Mit dem Kipper fahren wir sämtliche Baustoffe, unter anderem Sand, Kies, Schotter und Erze.</p></div>
+</div></section>
+
+<section class="text" id="flotte"><h2>Unsere LKWs</h2>
+<div class="tabs" id="tabs"></div>
+<div class="cols" id="galerie" aria-live="polite"></div></section>
+
+<section class="text" id="chefs"><h2>Die zwei Chefs</h2>
+<div class="cols">
+<div><img class="art" src="chef-jeremy.jpg" width="1200" height="900" alt="Scania von Jeremy bei Nacht im Schnee mit roter Unterbodenbeleuchtung"><h3>Jeremy</h3><p>Inhaber und Gründer der Firma</p></div>
+<div><img class="art" src="chef-kevin.jpg" width="1000" height="750" alt="Sattelzug von Kevin im Funk-Transporte-Design vor blauem Abendhimmel"><h3>Kevin</h3><p>Stellvertretender Inhaber und Gründer der Firma</p></div>
+</div></section>
+
+<section class="text"><h2>Darauf sind wir stolz</h2>
+<div class="cols">
+<div><h3>2026</h3><p>Im Gründungsjahr der Funk Transporte haben wir unseren Fuhrpark auf 13 Fahrzeuge ausgebaut. Heute sind wir in drei eigenen Lackierungen unterwegs, verfügen über eigene Kipper und zählen 11 glückliche Mitarbeiter zu unserem Team.</p></div>
+<div><h3>Unser Ziel für 2027</h3><p>Wir wollen die Firma noch größer machen und mehr LKWs ins Team holen. Wir wünschen uns weiterhin ein gutes und angenehmes Miteinander. Erfolge wollen wir nicht planen, sondern einfach erleben.</p></div>
+</div></section>
+
+<div class="einladung"><h2>Komm, fahr mit uns!</h2>
+<p>Du hast Lust auf lange Touren, nette Leute und ein Team, auf das du dich verlassen kannst? Dann schau bei uns vorbei. Ob du schon tausende Kilometer auf dem Tacho hast oder gerade erst anfängst, ist uns egal. Hauptsache, du bist ehrlich, freundlich und hast Spaß am Fahren.</p>
+<p>Komm einfach auf unseren Discord, sag Moin und lern uns kennen. Wir freuen uns auf dich!</p>
+<p><strong>So wirst du Fahrer bei uns:</strong> Bewirb dich bei SpedHub und bei HaulMP, wir brauchen beides. SpedHub zählt deine Touren und Kilometer, HaulMP ist der Server, auf dem wir zusammen fahren.</p>
+<a class="btn" href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Auf Discord Moin sagen</a> <a class="btn hell" href="https://sped-hub.com/#/firmen/funk-transporte" target="_blank" rel="noopener">Bei SpedHub bewerben</a> <a class="btn hell" href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">Bei HaulMP bewerben</a></div>
+
+<section class="text" id="kontakt"><h2>Kontakt</h2>
+<div class="cols kontakt">
+<div><h3>Telefon</h3><p><a href="tel:+491716912828">0171 69 12828</a></p></div>
+<div><h3>E-Mail</h3><p><a href="mailto:vtc-funk-transporte@gmx.de">vtc-funk-transporte@gmx.de</a></p></div>
+<div id="discord"><h3>Discord</h3><p><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Unserem Discord beitreten</a></p></div>
+<div id="tiktok"><h3>TikTok</h3><p><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">@jerxmy.ph</a></p></div>
+<div><h3>HaulMP</h3><p><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">Unsere Firmenseite</a></p></div>
+<div><h3>Unsere Partnerspedition</h3><p><a href="https://ptg.sped-hub.com/" target="_blank" rel="noopener">Pacific Transport Group</a></p></div>
+</div>
+</section>
+</main>
+
+<!-- Eigene Unterseite: nur sichtbar über den Reiter „Verantwortung“ -->
+<main id="verantwortung" hidden>
+<header class="v-kopf"><h1>Verantwortung</h1>
+<p>Kilometer sind schön, aber nicht alles. Wie wir miteinander umgehen, wie wir fahren und wie ehrlich wir nach außen auftreten, ist uns mindestens genauso wichtig.</p></header>
+<div class="konvoi" id="v-konvoi"></div>
+<section class="v-teil"><div>
+<div class="v-text"><h2>Verantwortung für unsere Leute</h2><p>Bei uns fährt jeder freiwillig und in seiner Freizeit mit. Deshalb kommen Familie, Job und Gesundheit immer zuerst.</p>
+<ul><li>Kein Kilometerzwang und keine Pflichtzeiten</li><li>Hilfe beim Start, egal wie viel Erfahrung du mitbringst</li><li>Bei Streit reden wir ruhig und fair miteinander</li></ul></div>
+<img src="mercedes.jpg" width="1600" height="900" alt="Mercedes Actros von Funk Transporte mit blauem Blitz-Design">
+</div></section>
+<section class="v-teil"><div>
+<div class="v-text"><h2>Verantwortung auf der Straße</h2><p>Zu einer realistischen Fahrt gehört für uns auch gutes Benehmen am Steuer. Wir denken mit, rasen nicht und nehmen Rücksicht, egal ob solo oder im Konvoi.</p>
+<ul><li>Unsere LKWs werden gepflegt und kommen regelmäßig in die Werkstatt</li><li>Schwere Transporte planen wir vorher und fahren sie mit Begleitung</li><li>Sicher ankommen ist uns wichtiger als schnell ankommen</li></ul></div>
+<img src="volvo-unfall.jpg" width="1600" height="900" alt="Volvo von Funk Transporte mit eingedrückter Front am Straßenrand">
+</div></section>
+<section class="v-teil"><div>
+<div class="v-text"><h2>Ehrlichkeit und Datenschutz</h2><p>Zahlen zeigen wir nur, wenn sie stimmen, und wir sagen auch, woher sie kommen. Persönliches bleibt unter uns, außer du erlaubst uns, es zu zeigen.</p>
+<ul><li>Unsere Zahlen kommen von SpedHub und werden regelmäßig aktualisiert</li><li>Wo unsere Fahrer gerade unterwegs sind, veröffentlichen wir hier nicht</li><li>Wir sagen klar, dass wir eine virtuelle Spedition sind</li></ul></div>
+<img src="volvo-fh16.jpg" width="1600" height="900" alt="Volvo FH16 von Funk Transporte in Blau, Weiß und Schwarz">
+</div></section>
+<div class="einladung"><h2>Klingt nach dir?</h2><p>Dann komm auf unseren Discord und lern uns kennen. Wir freuen uns auf dich!</p>
+<a class="btn" href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Auf Discord Moin sagen</a> <a class="btn hell" href="#start">Zurück zur Startseite</a></div>
+</main>
+
+<main id="news" hidden>
+<header class="v-kopf"><h1>News</h1><p>Was gibt es Neues bei Funk Transporte? Hier erzählen wir, was bei uns auf dem Hof und auf der Straße los ist.</p></header>
+<section class="seite" id="news-liste"></section>
+</main>
+
+<main id="events" hidden>
+<header class="v-kopf"><h1>Konvois und Events</h1><p>Allein fahren ist schön, zusammen fahren ist schöner. Hier stehen unsere nächsten Konvois und Treffen.</p></header>
+<section class="seite"><h2>Nächste Termine</h2><div id="event-liste"></div>
+<h2 class="abstand">So bist du dabei</h2>
+<div class="cols"><div><h3>Komm auf Discord</h3><p>Dort sprechen wir alles ab und du lernst gleich die anderen kennen.</p></div><div><h3>Merk dir den Termin</h3><p>Datum, Uhrzeit und Strecke findest du hier auf der Seite.</p></div><div><h3>Roll einfach mit</h3><p>Wir treffen uns auf dem Server von <a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a>. Ob erster Konvoi oder hundertster: Wir warten aufeinander.</p></div></div>
+<p class="abstand"><a class="btn" href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Zu unserem Discord</a></p></section>
+</main>
+
+<main id="auszeichnungen" hidden>
+<header class="v-kopf"><h1 class="lang">Auszeichnungen</h1><p>Darauf sind wir stolz: Das haben wir als Team bei SpedHub schon zusammen erreicht.</p></header>
+<div class="zahlen"><div><b id="a-anzahl"></b>Auszeichnungen</div><div><b id="a-punkte"></b>Punkte</div></div>
+<section class="seite"><h2>Eine Auswahl</h2><div class="cols" id="a-liste"></div>
+<h2 class="abstand">Als Nächstes dran</h2><div id="a-ziele"></div>
+<p class="abstand"><a class="btn" href="https://sped-hub.com/#/firmen/funk-transporte/errungenschaften" target="_blank" rel="noopener">Alle bei SpedHub ansehen</a></p>
+<p class="stand" id="a-stand"></p></section>
+</main>
+
+<main id="fragen" hidden>
+<header class="v-kopf"><h1 class="lang">Häufige Fragen</h1><p>Hier bekommst du Antworten rund um uns, das Mitmachen und das Fahren. Tipp einfach auf eine Frage.</p></header>
+<section class="v-teil faq"><div>
+<div class="v-text"><h2>Allgemein</h2>
+<details><summary>Was ist Funk Transporte?</summary><p>Wir sind eine virtuelle Spedition mit Sitz in Kiel. Alles, was wir fahren, findet im Spiel statt. Echte Transporte bieten wir nicht an.</p></details>
+<details><summary>Welche Spiele nutzt ihr?</summary><p>Wir sind im Euro Truck Simulator 2 und im American Truck Simulator unterwegs. Die meisten Kilometer sammeln wir im Euro Truck Simulator 2.</p></details>
+<details><summary>Auf welchem Server fahrt ihr?</summary><p>Wir fahren über HaulMP. Das ist ein kostenloser Mehrspieler-Server für den Euro Truck Simulator 2, auf dem wir uns alle auf derselben Karte treffen. Du brauchst dafür das Spiel bei Steam und Windows 10 oder 11. Hier geht es zu <a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">unserer Firmenseite bei HaulMP</a>.</p></details></div>
+<img src="chef-kevin.jpg" alt="Sattelzug von Kevin vor blauem Abendhimmel">
+</div></section>
+<section class="v-teil faq"><div>
+<div class="v-text"><h2>Mitmachen</h2>
+<details><summary>Muss ich schon Erfahrung haben?</summary><p>Nein, überhaupt nicht. Wir helfen dir beim Einrichten und lassen dich auch bei deinen ersten Touren nicht allein.</p></details>
+<details><summary>Wie kann ich mich bewerben?</summary><p>Du bewirbst dich an zwei Stellen, denn wir brauchen beide:</p><ol><li><a href="https://sped-hub.com/#/firmen/funk-transporte" target="_blank" rel="noopener">Bewerbung bei SpedHub</a>: Darüber werden deine Touren und Kilometer erfasst.</li><li><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">Bewerbung bei HaulMP</a>: Das ist der Server, auf dem wir zusammen fahren.</li></ol><p>Komm am besten auch gleich auf <a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">unseren Discord</a>, dann lernen wir uns direkt kennen.</p></details></div>
+<img src="daf.jpg" alt="DAF von Funk Transporte in Blau, Weiß und Schwarz">
+</div></section>
+<section class="v-teil faq"><div>
+<div class="v-text"><h2>Fahren</h2>
+<details><summary>Muss ich eine bestimmte Zahl an Kilometern schaffen?</summary><p>Nein. Bei uns gibt es keine Pflicht, weder bei den Kilometern noch bei den Touren.</p></details>
+<details><summary>Muss ich zu festen Zeiten fahren?</summary><p>Nein, du fährst, wann es dir passt. Auch bei Konvois und Events entscheidest du selbst, ob du dabei bist.</p></details>
+<details><summary>Wie werden meine Touren erfasst?</summary><p>Das läuft bei uns über SpedHub. Das Programm kostet nichts und trägt deine Fahrten automatisch ein. Damit deine Kilometer für uns zählen, brauchst du es.</p></details>
+<details><summary>Bekomme ich eure Lackierungen?</summary><p>Wir haben eigene Lackierungen für unsere LKWs und Auflieger. Wenn du bei uns fährst, frag einfach auf <a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a> danach.</p></details>
+<details><summary>Was sind Divisionen?</summary><p>Das sind Gruppen bei SpedHub, die sich um eine bestimmte Art von Fracht kümmern und dafür gemeinsam Aufgaben erledigen. Wir sind zurzeit mit allgemeiner Fracht dabei. Ob du mitmachst, bleibt dir überlassen.</p></details></div>
+<img src="chef-jeremy.jpg" alt="Scania von Jeremy bei Nacht im Schnee">
+</div></section>
+<section class="v-teil faq"><div>
+<div class="v-text"><h2>Partner</h2>
+<details><summary>Können wir mit unserer Spedition euer Partner werden?</summary><p>Klar, meldet euch gern. Schreibt uns auf <a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a> oder per E-Mail an <a href="mailto:vtc-funk-transporte@gmx.de">vtc-funk-transporte@gmx.de</a> und erzählt kurz, wer ihr seid und was ihr euch vorstellt.</p></details></div>
+<img src="kuehler.jpg" alt="Kühlauflieger von Funk Transporte mit Kieler Skyline">
+</div></section>
+<div class="faq-ende"><h2>Deine Frage war nicht dabei?</h2><p>Kein Problem, frag uns einfach direkt. Irgendwer ist fast immer da.</p>
+<a class="btn hell" href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Nimm Kontakt mit uns auf</a></div>
+</main>
+
+<main id="partner" hidden>
+<img class="p-bild" src="partner-titel.webp" width="3200" height="1340" alt="Pacific Transport Group und Funk Transporte: ein Hai und ein Leopard geben sich vor den LKWs beider Speditionen die Hand">
+<header class="p-kopf"><div><h1>Unsere Partner</h1><p>Gemeinsam rollt es sich besser. Diese Speditionen gehören zu unserem Netzwerk.</p></div></header>
+<section class="seite"><a class="partner" href="https://ptg.sped-hub.com/" target="_blank" rel="noopener"><b>Pacific Transport Group</b><span>Zur Website unseres Partners</span></a></section>
+<div class="einladung"><h2>Wollt ihr auch Partner werden?</h2>
+<p>Ihr habt eine eigene virtuelle Spedition und Lust, gemeinsam etwas auf die Straße zu bringen? Dann werdet ein Teil von uns! Ob gemeinsame Konvois, gegenseitige Hilfe oder einfach nette Kontakte: Zusammen macht es mehr Spaß.</p>
+<p>Kommt auf unseren Discord und erzählt uns kurz, wer ihr seid. Wir freuen uns auf euch!</p>
+<a class="btn gruen" href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Jetzt Partner werden</a></div>
+</main>
+
+<main id="impressum" hidden>
+<header class="v-kopf"><h1>Impressum</h1></header>
+<section class="seite recht">
+<h2>Verantwortlich für diese Website</h2>
+<p>Jeremy Luca Philippus<br>Funk Transporte, virtuelle Spedition<br>Hauptstraße 59<br>35708 Haiger</p>
+<h2>Kontakt</h2><p>Telefon: <a href="tel:+491716912828">0171 69 12828</a><br>E-Mail: <a href="mailto:vtc-funk-transporte@gmx.de">vtc-funk-transporte@gmx.de</a></p>
+<h2>Unsere Seiten im Netz</h2>
+<ul><li>HaulMP: <a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">Funk Transporte bei HaulMP</a></li><li>SpedHub: <a href="https://sped-hub.com/#/firmen/funk-transporte" target="_blank" rel="noopener">Funk Transporte bei SpedHub</a></li><li>Discord: <a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">discord.gg/hbgTc9BNfx</a></li><li>TikTok: <a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">@jerxmy.ph</a></li><li>Partnerspedition: <a href="https://ptg.sped-hub.com/" target="_blank" rel="noopener">Pacific Transport Group</a></li></ul>
+<h2>Virtuelle Spedition</h2>
+<p>Funk Transporte ist ein Hobbyprojekt. Alle Transporte finden nur in Computersimulationen statt. Wir bieten keine echten Transporte an und verkaufen nichts über diese Website.</p>
+<h2>Links zu anderen Seiten</h2>
+<p>Wir verlinken auf Seiten, die wir nicht selbst betreiben. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich. Fällt dir bei einem Link etwas Unzulässiges auf, schreib uns bitte, dann entfernen wir ihn.</p>
+<h2>Bilder und Marken</h2>
+<p>Die LKW-Bilder stammen aus Computersimulationen oder wurden am Computer erstellt. Genannte Marken und Logos gehören ihren jeweiligen Inhabern. Eine geschäftliche Verbindung zu den LKW-Herstellern oder Spieleentwicklern besteht nicht.</p>
+</section></main>
+
+<main id="datenschutz" hidden>
+<header class="v-kopf"><h1 class="lang">Datenschutz&shy;erklärung</h1><p>Kurz gesagt: Wir sammeln so wenig wie möglich. Es gibt hier keine Werbung, keine Besucherstatistik und keine Cookies von uns.</p></header>
+<section class="seite recht">
+<h2>Wer ist verantwortlich?</h2>
+<p>Verantwortlich ist Jeremy Luca Philippus, Funk Transporte, Hauptstraße 59, 35708 Haiger. Mehr dazu steht im <a href="#impressum">Impressum</a>.</p><p>Telefon: <a href="tel:+491716912828">0171 69 12828</a><br>E-Mail: <a href="mailto:vtc-funk-transporte@gmx.de">vtc-funk-transporte@gmx.de</a></p>
+<h2>Was passiert beim Besuch dieser Website?</h2>
+<p>Damit die Seite angezeigt werden kann, schickt dein Browser technische Daten an den Anbieter, bei dem unsere Website liegt. Das sind zum Beispiel deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei sowie Angaben zu Browser und Betriebssystem. Der Anbieter kann diese Daten für kurze Zeit in Protokollen speichern, um die Seite sicher und zuverlässig zu betreiben. Wir werten sie nicht aus.</p>
+<p>Unsere Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc. aus den USA. Deine Daten können deshalb auch dort verarbeitet werden. GitHub speichert dabei deine IP-Adresse aus Sicherheitsgründen. Rufst du uns über unsere eigene Internetadresse auf, die wir bei Webador eingerichtet haben, bekommt auch Webador aus den Niederlanden diese technischen Daten.</p>
+<p>Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden und sicheren Website (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+<h2>Schriften, Karte und Musik</h2>
+<p>Schriften, Landkarte, Bilder und Musik liegen zusammen mit dieser Website. Beim Ansehen wird dafür keine Verbindung zu anderen Diensten wie Google aufgebaut.</p>
+<h2>Speicherung in deinem Browser</h2>
+<p>Wenn du die Musik an- oder ausschaltest, merkt sich dein Browser diese Auswahl auf deinem Gerät. Sie wird nicht an uns geschickt. Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser entfernst. Die Speicherung ist nötig, damit deine Einstellung beim nächsten Besuch noch gilt (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+<h2>Wenn du uns anrufst oder schreibst</h2>
+<p>Dann nutzen wir deine Angaben nur, um deine Anfrage zu beantworten. Danach löschen wir sie, sobald wir sie nicht mehr brauchen. Rechtsgrundlage ist unser berechtigtes Interesse, dir zu antworten (Art. 6 Abs. 1 Buchst. f DSGVO). Unser Postfach liegt bei GMX.</p>
+<h2>Links zu Discord, TikTok, SpedHub, HaulMP und Partnern</h2>
+<p>Das sind einfache Links. Erst wenn du darauf klickst, bekommt der jeweilige Anbieter Daten von dir, zum Beispiel deine IP-Adresse. Discord und TikTok können Daten auch außerhalb der EU verarbeiten. Was dort passiert, steht in den Datenschutzhinweisen dieser Anbieter. Das gilt auch, wenn du dich bei SpedHub oder HaulMP bewirbst.</p>
+<h2>Namen unserer Fahrer</h2>
+<p>Wir zeigen auf dieser Seite Vornamen oder Spitznamen aus unserem Team. Das machen wir nur mit Einverständnis (Art. 6 Abs. 1 Buchst. a DSGVO). Wer das nicht mehr möchte, sagt uns kurz Bescheid, dann nehmen wir den Namen heraus.</p>
+<h2>Deine Rechte</h2>
+<p>Du kannst von uns Auskunft über deine Daten verlangen und sie berichtigen, löschen oder ihre Verarbeitung einschränken lassen. Du kannst der Verarbeitung widersprechen, eine Einwilligung jederzeit für die Zukunft zurücknehmen und deine Daten in einem gängigen Format bekommen, soweit das Gesetz es vorsieht. Schreib uns dafür einfach eine E-Mail.</p>
+<p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel an deinem Wohnort.</p>
+<p class="stand">Stand: 29. Dezember 2026</p>
+</section></main>
+
+<footer><p class="fuss"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutzerklärung</a><a href="#kontakt">Kontakt</a></p><p><strong>Wichtiger Hinweis:</strong> Funk Transporte ist eine virtuelle Spedition. Alle Transporte und Touren finden ausschließlich in Computersimulationen wie dem Euro Truck Simulator 2 und dem American Truck Simulator statt. Wir erbringen keine realen Transport- oder Beförderungsleistungen und nehmen keine echten Frachtaufträge an.</p></footer>
+
+<button type="button" id="musik" aria-pressed="false" aria-label="Musik einschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="6.2" cy="18" r="3"/><circle cx="17.2" cy="16" r="3"/><path class="aus" d="M3 3l18 18" stroke="currentColor" stroke-width="2.8"/></svg><span>Musik aus</span></button>
+
+<dialog id="wahl" aria-labelledby="wahl-titel"><div class="wahl-innen">
+<button type="button" class="wahl-zu" aria-label="Schließen">✕</button>
+<h2 id="wahl-titel">Jetzt bewerben</h2>
+<p>Schön, dass du mitfahren möchtest! Wir brauchen von dir beide Bewerbungen. Such dir aus, womit du anfängst.</p>
+<a class="wahl-weg" href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener"><b>Bei HaulMP bewerben</b><span>Der Server, auf dem wir zusammen fahren</span></a>
+<a class="wahl-weg" href="https://sped-hub.com/#/firmen/funk-transporte" target="_blank" rel="noopener"><b>Bei SpedHub bewerben</b><span>Zählt deine Touren und Kilometer</span></a>
+</div></dialog>
+
+<dialog id="gross" aria-label="Foto in groß"><img alt=""><p></p><button class="rueck" aria-label="Voriges Foto">‹</button><button class="vor" aria-label="Nächstes Foto">›</button><button class="zu" aria-label="Schließen">✕</button></dialog>
+
+<script src="lib/leaflet.js"></script>
+<script src="karte.js"></script>
+<script src="zahlen.js"></script>
+<script src="inhalte.js"></script>
+<script>
+
+// Die Zahlen stehen in zahlen.js und kommen von SpedHub
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;io.unobserve(e.target);
+ const ziel=ZAHLEN[e.target.dataset.z];if(!ziel)return;
+ let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1800);e.target.textContent=Math.round(ziel*(1-(1-p)**3)).toLocaleString('de-DE');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+}));
+document.querySelectorAll('[data-z]').forEach(b=>io.observe(b));
+
+// Fotos je Reiter: Datei, Bildunterschrift, Beschreibung. Bei mehreren Fotos je Reiter eine Liste (siehe Scania).
+const FOTOS={
+ Volvo:['volvo-fh16.jpg','Volvo FH16','Volvo FH16 von Funk Transporte in Blau, Weiß und Schwarz'],
+ Scania:[
+  ['scania.jpg','Scania S 2016','Scania S von Funk Transporte im Schnee mit roter Unterbodenbeleuchtung'],
+  ['scania-r.jpg','Scania R 2009','Scania R von Funk Transporte im Abendlicht']
+ ],
+ DAF:['daf.jpg','DAF','DAF von Funk Transporte in Blau, Weiß und Schwarz'],
+ Mercedes:['mercedes.jpg','Mercedes Actros','Mercedes Actros von Funk Transporte mit blauem Blitz-Design']
+};
+// Mitarbeiter-LKWs: [Bildunterschrift, Beschreibung] zu mitarbeiter-1.jpg, mitarbeiter-2.jpg usw.
+const MITARBEITER=[
+ ['Volvo von Jeremy','Volvo von hinten'],
+ ['Stefan, unser Opa','DAF „Opa on Tour“ von hinten'],
+ ['Patte','Mercedes mit Schriftzug Patte von hinten'],
+ ['Geschäftsführer Philipp','Mercedes mit Schriftzug Philipp von hinten'],
+ ['Inhaber Jeremy','Scania V8 von hinten'],
+ ['Inhaber Kevin','LKW mit Schriftzug Kevin von hinten im Schnee']
+];
+const tabs=document.getElementById('tabs'),gal=document.getElementById('galerie');
+['Mitarbeiter-LKWs','Volvo','Scania','DAF','Mercedes'].forEach((n,i)=>{
+ const b=document.createElement('button');b.textContent=n;
+ b.onclick=()=>{[...tabs.children].forEach(c=>c.setAttribute('aria-pressed',c===b));const f=FOTOS[n];gal.innerHTML=n==='Mitarbeiter-LKWs'?MITARBEITER.map((t,x)=>`<figure class="klein"><img src="mitarbeiter-${x+1}.jpg" width="1200" height="900" alt="${t[1]}"><figcaption>${t[0]}</figcaption></figure>`).join(''):Array.isArray(f?.[0])?f.map(x=>`<figure class="klein breit"><img src="${x[0]}" width="1600" height="900" alt="${x[2]}"><figcaption>${x[1]}</figcaption></figure>`).join(''):f?`<figure><img src="${f[0]}" width="1600" height="900" alt="${f[2]}"><figcaption>${f[1]}</figcaption></figure>`:[1,2,3].map(x=>`<div class="foto">[${n}: Foto ${x}]</div>`).join('')};
+ tabs.append(b);if(n==='Volvo')b.click();
+});
+
+
+// Interaktive Deutschlandkarte: Umrisse und Orte kommen aus karte.js, es werden keine fremden Server abgefragt.
+const map=L.map('map',{scrollWheelZoom:false,zoomSnap:0,preferCanvas:true}).setView([51.1,10.45],6);
+map.zoomControl.setPosition('bottomleft');
+map.createPane('umriss').style.zIndex=150;
+const umriss=L.canvas({pane:'umriss',padding:.5});
+LAENDER.forEach(l=>L.polygon(l.p,{pane:'umriss',renderer:umriss,interactive:false,color:l.de?'#000':'#b5c3ca',weight:l.de?2:1,fillColor:l.de?'#b9e3a1':'#eef2ee',fillOpacity:1}).addTo(map));
+let strassen=false;
+map.attributionControl.addAttribution('Orte: <a href="https://www.geonames.org">GeoNames</a>');
+const punkte=L.canvas({padding:.1}),ortLayer=L.layerGroup().addTo(map);
+const orte=[...ORTE].sort((a,b)=>(b[0]==='Kiel')-(a[0]==='Kiel')); // Kiel wird immer beschriftet
+function zeigeOrte(){
+ ortLayer.clearLayers();
+ const zoom=map.getZoom(),b=map.getBounds(),min=zoom<6.6?20000:zoom<8?5000:0,belegt=[];
+ orte.forEach(([name,lat,lon,ew])=>{
+  const kiel=name==='Kiel';
+  if(ew<min||!b.contains([lat,lon]))return;
+  const m=L.circleMarker([lat,lon],{renderer:punkte,radius:kiel?9:ew>=100000?6:ew>=20000?4.5:3,weight:kiel?2:1,color:'#fff',fillColor:kiel?'#e03131':ew>=20000?'#0879b9':'#263746',fillOpacity:.95}).addTo(ortLayer);
+  const p=map.latLngToContainerPoint([lat,lon]),k=[p.x,p.y-13,p.x+name.length*8+24,p.y+13];
+  if(belegt.length<60&&!belegt.some(r=>k[0]<r[2]&&k[2]>r[0]&&k[1]<r[3]&&k[3]>r[1])){
+   belegt.push(k);m.bindTooltip(name,{permanent:true,direction:'right',className:'city-label',offset:[5,0]});
+  }else m.bindTooltip(name,{direction:'top',className:'city-label'});
+ });
+}
+let ortTimer;map.on('moveend',()=>{clearTimeout(ortTimer);ortTimer=setTimeout(zeigeOrte,60)});zeigeOrte();
+
+const z=document.getElementById('zoom'),cap=document.getElementById('cap');
+const kiel=[54.3233,10.1228];
+let lastProgress=-1;
+function draw(){
+  if(document.getElementById('start').hidden)return;
+  const p=Math.min(1,Math.max(0,-z.getBoundingClientRect().top/(z.offsetHeight-innerHeight)));
+  const e=p*p*(3-2*p);
+  if(Math.abs(p-lastProgress)<.008)return;
+  lastProgress=p;
+  cap.textContent=p<.4?'Deutschland im Überblick …':p<.85?'… weiter in den Norden …':'… willkommen in Kiel.';
+  const targetZoom=6+e*(strassen?7:4.5); // ohne Straßenkarte nicht ganz so nah heran
+  map.setView([51.1+(kiel[0]-51.1)*e,10.45+(kiel[1]-10.45)*e],targetZoom,{animate:false});
+  map.invalidateSize({pan:false});
+}
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hero=document.querySelector('.hero');
+
+const lkw=hero.querySelector('.truck');
+// Räder: Bild, Abstand links, Abstand oben, Breite (alles in Prozent vom LKW)
+[["rad-reifen",6.92,73.25,7.29],["rad-reifen",16.61,73.25,7.29],["rad-reifen",26.26,73.40,7.29],["rad-nabe",9.88,79.64,2.95],["rad-nabe",19.52,79.79,2.95],["rad-nabe",29.16,79.94,2.95],["rad-hinten",57.87,75.68,7.11],["rad-hinten-nabe",58.93,78.88,4.61],["rad-vorn",86.16,75.68,7.29]]
+ .forEach(([n,l,t,b])=>lkw.insertAdjacentHTML('beforeend',`<img class="rad-lkw" src="${n}.webp" alt="" style="left:${l}%;top:${t}%;width:${b}%">`));
+const h1=hero.querySelector('h1');
+h1.innerHTML=['Funk Transporte'].map((z,j)=>z.split(' ').map((w,k)=>'<b style="white-space:nowrap" aria-hidden="true">'+[...w].map((c,i)=>`<span style="animation-delay:${(j*14+k*5+i)*.06}s">${c}</span>`).join('')+'</b>').join(' ')).join('<br>');
+document.querySelectorAll('#start section.text').forEach((s,i)=>{
+ if(i%2)return;const k=document.createElement('div');k.className='konvoi';
+ [0,-3,-6].forEach(d=>{const c=lkw.cloneNode(true);c.style.animationDelay=d+'s';k.append(c)});s.before(k);
+});
+const marken='VOLVO • SCANIA • DAF • MERCEDES • ';
+document.getElementById('flotte').insertAdjacentHTML('beforebegin',`<div class="lauf"><span>${marken}${marken}</span></div>`);
+
+const zeig=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;zeig.unobserve(e.target);
+ if(!ruhig)e.target.animate([{opacity:0,transform:'translateX(-120px) rotate(-4deg)'},{opacity:1,transform:'none'}],{duration:900,easing:'cubic-bezier(.2,1.4,.4,1)'});
+}));
+document.querySelectorAll('section h2,.cols>div').forEach(el=>zeig.observe(el));
+document.querySelectorAll('.cols>div').forEach(c=>{
+ c.onpointermove=e=>{if(ruhig)return;const r=c.getBoundingClientRect();c.style.transform=`perspective(600px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*14}deg)`};
+ c.onpointerleave=()=>c.style.transform='';
+});
+
+// Großansicht: Klick auf ein Foto öffnet es über die ganze Seite, Pfeile blättern im selben Abschnitt.
+const wurzel=document.documentElement,gross=document.getElementById('gross'),grossBild=gross.querySelector('img');
+let reihe=[],nr=0;
+const markiere=()=>document.querySelectorAll('section img').forEach(b=>{b.dataset.gross='';b.tabIndex=0;b.setAttribute('role','button')});
+function zeige(i){
+ nr=(i+reihe.length)%reihe.length;const b=reihe[nr],titel=b.parentElement.querySelector('figcaption,h3');
+ grossBild.src=b.src;grossBild.alt=b.alt;gross.querySelector('p').textContent=titel?titel.textContent:'';
+ gross.querySelectorAll('.vor,.rueck').forEach(k=>k.hidden=reihe.length<2);
+}
+function oeffne(b){reihe=[...b.closest('section').querySelectorAll('img')];zeige(reihe.indexOf(b));gross.showModal();wurzel.style.overflow='hidden'}
+document.addEventListener('click',e=>{if(e.target.matches('img[data-gross]'))oeffne(e.target)});
+document.addEventListener('keydown',e=>{
+ if(gross.open){if(reihe.length>1&&e.key==='ArrowRight')zeige(nr+1);if(reihe.length>1&&e.key==='ArrowLeft')zeige(nr-1)}
+ else if((e.key==='Enter'||e.key===' ')&&e.target.matches('img[data-gross]')){e.preventDefault();oeffne(e.target)}
+});
+gross.addEventListener('click',e=>{const k=e.target.className;if(k==='vor')zeige(nr+1);else if(k==='rueck')zeige(nr-1);else gross.close()});
+gross.addEventListener('close',()=>wurzel.style.overflow='');
+tabs.addEventListener('click',markiere);markiere();
+
+// Der große LKW fährt beim Scrollen über die Straße im Titelbild, danach fährt der kleine am unteren Rand weiter.
+const fort=document.createElement('div');fort.className='fort';fort.setAttribute('aria-hidden','true');
+fort.append(lkw.cloneNode(true));document.body.append(fort);
+const fahrt=document.querySelector('.fahrt'),start=document.getElementById('start'),seiten=['impressum','datenschutz','partner','fragen','verantwortung','news','events','auszeichnungen'];
+[0,-3,-6].forEach(d=>{const c=lkw.cloneNode(true);c.style.animationDelay=d+'s';document.getElementById('v-konvoi').append(c)});
+let ort=ruhig?0:-1,weg=0,laeuft=false; // ort: 0 = ganz links, 1 = rechts aus dem Bild gefahren
+function fahre(){
+ const strecke=start.hidden?0:fahrt.offsetHeight-hero.offsetHeight;
+ const ziel=strecke?Math.min(1,scrollY/strecke):0,gesamt=scrollY/Math.max(1,wurzel.scrollHeight-innerHeight);
+ ort=ruhig?ziel:ort+(ziel-ort)*.09;weg=ruhig?gesamt:weg+(gesamt-weg)*.14;
+ const x=innerWidth*ort,mini=weg*(innerWidth-150),grad=1500/(lkw.offsetWidth||900); // Grad je Pixel, passend zum Reifenumfang
+ wurzel.style.setProperty('--x',x+'px');wurzel.style.setProperty('--mini',mini+'px');
+ wurzel.style.setProperty('--dreh',x*grad+'deg');wurzel.style.setProperty('--drehmini',mini*10+'deg');
+ fort.classList.toggle('da',start.hidden||scrollY>strecke+hero.offsetHeight*.6);
+ laeuft=Math.abs(ziel-ort)>.0005||Math.abs(gesamt-weg)>.0002;
+ if(laeuft)requestAnimationFrame(fahre);
+}
+const los=()=>{if(!laeuft){laeuft=true;requestAnimationFrame(fahre)}};
+addEventListener('scroll',los,{passive:true});addEventListener('resize',los);los();
+
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+
+// News, Events und Auszeichnungen aus inhalte.js
+const sauber=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tag=(d,o)=>new Date(d+'T12:00').toLocaleDateString('de-DE',o||{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('news-liste').innerHTML=NEWS.map(n=>`<article class="meldung"><div><time datetime="${sauber(n.datum)}">${tag(n.datum)}</time><h2>${sauber(n.titel)}</h2><p>${sauber(n.text)}</p></div>${n.bild?`<img src="${sauber(n.bild)}" alt="${sauber(n.alt)}">`:''}</article>`).join('');
+const heute=new Date().toLocaleDateString('sv-SE'),termine=EVENTS.filter(e=>e.datum>=heute).sort((a,b)=>a.datum<b.datum?-1:1);
+document.getElementById('event-liste').innerHTML=termine.map(e=>`<article class="termin"><div><b>${tag(e.datum,{weekday:'short',day:'numeric',month:'long'})}</b>${e.zeit?sauber(e.zeit)+' Uhr':''}</div><div><b>${sauber(e.titel)}</b>${e.start?`<strong>${sauber(e.start)} → ${sauber(e.ziel)}</strong>`:''}<p>${sauber(e.text)}</p></div></article>`).join('')||'<div class="leer"><b>Gerade steht kein Termin fest</b><p>Sobald der nächste Konvoi geplant ist, findest du ihn hier. Am schnellsten erfährst du es auf unserem Discord.</p></div>';
+document.getElementById('a-anzahl').textContent=AUSZEICHNUNGEN.anzahl;document.getElementById('a-punkte').textContent=AUSZEICHNUNGEN.punkte;
+document.getElementById('a-stand').textContent='Auszeichnungen von SpedHub, Stand '+tag(AUSZEICHNUNGEN.stand);
+document.getElementById('a-liste').innerHTML=AUSZEICHNUNGEN.liste.map(([t,x,d])=>`<div><h3>${sauber(t)}</h3><p>${sauber(x)}</p><time datetime="${d}">${tag(d)}</time></div>`).join('');
+// Nächstes Ziel rechnet sich aus den aktuellen Zahlen in zahlen.js
+document.getElementById('a-ziele').innerHTML=[['Kilometer',ZAHLEN.km,[1e5,25e4,5e5,1e6,25e5,5e6,1e7]],['Touren',ZAHLEN.touren,[100,250,500,1000,2500,5000,1e4]]].map(([n,w,z])=>{const ziel=z.find(x=>x>w)??w,f=x=>x.toLocaleString('de-DE');return `<div class="ziel-zeile"><p><span>${f(ziel)} ${n}</span><span>${f(w)} geschafft</span></p><div class="balken"><i style="width:${Math.min(100,w/ziel*100)}%"></i></div></div>`}).join('');
+markiere();
+
+// Fenster „Jetzt bewerben“ mit HaulMP und SpedHub
+const wahl=document.getElementById('wahl'),wahlAuf=document.getElementById('bewerben-auf');
+wahlAuf.addEventListener('click',e=>{e.preventDefault();wahl.showModal()});
+wahlAuf.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();wahl.showModal()}});
+wahl.addEventListener('click',e=>{if(e.target===wahl||e.target.closest('.wahl-zu'))wahl.close()});
+
+// Leise Hintergrundmusik. Browser erlauben Ton erst nach dem ersten Klick, deshalb startet sie dann.
+const LAUTSTAERKE=.6; // 0 = stumm, 1 = volle Lautstärke
+const lied=new Audio('musik-retro.mp3'),mKnopf=document.getElementById('musik');lied.loop=true;lied.preload='none';lied.volume=LAUTSTAERKE;
+const merke=w=>{try{if(w===undefined)return localStorage.getItem('funk-musik');localStorage.setItem('funk-musik',w)}catch{return null}};
+let musikAn=false,pausiert=false;
+function musik(an){
+ musikAn=an;mKnopf.setAttribute('aria-pressed',an);mKnopf.setAttribute('aria-label',an?'Musik ausschalten':'Musik einschalten');mKnopf.querySelector('span').textContent=an?'Musik an':'Musik aus';
+ if(an)lied.play().catch(()=>{if(musikAn)musik(false)});else lied.pause();
+}
+const ersterKlick=e=>{if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;removeEventListener('click',ersterKlick);removeEventListener('keydown',ersterKlick);if(!e.target.closest?.('#musik')&&merke()!=='aus')musik(true)};
+addEventListener('click',ersterKlick);addEventListener('keydown',ersterKlick);
+mKnopf.onclick=()=>{musik(!musikAn);merke(musikAn?'an':'aus')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pausiert=musikAn;lied.pause()}else if(pausiert&&musikAn)lied.play().catch(()=>{})});
+
+// Menüs auf- und zuklappen
+const knoepfe=[...document.querySelectorAll('.menue button')];
+const klappe=k=>knoepfe.forEach(b=>{const auf=b===k&&b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',auf);b.nextElementSibling.hidden=!auf});
+knoepfe.forEach(b=>b.onclick=()=>klappe(b));
+document.addEventListener('click',e=>{if(!e.target.closest('.menue')||e.target.closest('.unter a'))klappe()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=knoepfe.find(b=>b.getAttribute('aria-expanded')==='true');if(b){klappe();b.focus()}}});
+
+// Unterseiten: Startseite ausblenden und die gewählte Seite zeigen
+let offen='start';
+function ansicht(){
+ const h=location.hash.slice(1),neu=seiten.includes(h)?h:'start',wechsel=neu!==offen;offen=neu;
+ start.hidden=neu!=='start';seiten.forEach(x=>document.getElementById(x).hidden=x!==neu);
+ document.querySelectorAll('nav a').forEach(a=>{if(neu!=='start'&&a.hash==='#'+neu)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelector('nav>[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});
+ knoepfe.forEach(b=>b.classList.toggle('aktiv',!!b.nextElementSibling.querySelector('[aria-current]')));
+ if(wechsel){
+  if(neu==='start'){map.invalidateSize({pan:false});lastProgress=-1;draw()}
+  const z=neu==='start'&&h&&h!=='start'&&document.getElementById(h);
+  if(z)z.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'});
+ }else if(h==='start'||neu!=='start')scrollTo({top:0});
+ los();
+}
+addEventListener('hashchange',ansicht);ansicht();
+</script>
+</body></html>
