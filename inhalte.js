@@ -1,7 +1,8 @@
-// Hier stehen News, Termine und Auszeichnungen. Neue Einträge einfach oben einfügen.
+// Eigene News und Termine einfach oben einfügen. Auszeichnungen und die News dazu kommen automatisch von SpedHub;
+// die Liste unten ist nur der Ersatz, falls SpedHub nicht erreichbar ist.
 const NEWS=[
  {datum:'2026-12-29',titel:'Unsere Website ist da',text:'Moin zusammen! Ab sofort findet ihr uns auch im Netz: mit unseren LKWs, unserem Team und den aktuellen Zahlen von SpedHub. Schaut euch in Ruhe um und sagt uns auf Discord, wie es euch gefällt.',bild:'mercedes.jpg',alt:'Mercedes Actros von Funk Transporte'},
- {datum:'2026-12-27',titel:'Vier Auszeichnungen an einem Tag',text:'Was für ein Tag! „Pünktlichkeit garantiert“, „Hochbetrieb“, „Sichere Flotte“ und „Volles Auftragsbuch“ sind bei SpedHub freigeschaltet. Danke an alle, die dafür Kilometer gemacht haben.',bild:'chef-jeremy.jpg',alt:'Scania von Jeremy bei Nacht im Schnee'},
+ {datum:'2026-12-27',titel:'Vier Auszeichnungen an einem Tag',text:'Was für ein Tag! „Pünktlichkeitsgarantie“, „Rushhour“, „Sichere Flotte“ und „Auftragsbuch voll“ sind bei SpedHub freigeschaltet. Danke an alle, die dafür Kilometer gemacht haben.',bild:'chef-jeremy.jpg',alt:'Scania von Jeremy bei Nacht im Schnee'},
  {datum:'2026-12-26',titel:'50.000 Kilometer geknackt',text:'Nur wenige Tage nach dem Start haben wir zusammen die ersten 50.000 Kilometer geschafft. Dazu stehen jetzt schon zehn eigene LKWs auf dem Hof.',bild:'volvo-fh16.jpg',alt:'Volvo FH16 von Funk Transporte'},
  {datum:'2026-12-23',titel:'Funk Transporte geht an den Start',text:'Heute haben wir unsere virtuelle Spedition bei SpedHub gegründet. Sitz ist Kiel, das Ziel ist klar: gemeinsam fahren und Spaß haben.',bild:'chef-kevin.jpg',alt:'Sattelzug von Kevin vor blauem Abendhimmel'}
 ];
@@ -13,10 +14,10 @@ const EVENTS=[
 
 // Auszeichnungen von SpedHub, Stand 29.12.2026
 const AUSZEICHNUNGEN={anzahl:30,punkte:555,stand:'2026-12-29',liste:[
- ['Pünktlichkeit garantiert','Mindestens 95 Prozent unserer Termin-Lieferungen kamen in einem Monat rechtzeitig an.','2026-12-27'],
- ['Hochbetrieb','Zehn Fahrer haben in derselben Woche geliefert.','2026-12-27'],
+ ['Pünktlichkeitsgarantie','Mindestens 95 Prozent unserer Termin-Lieferungen kamen in einem Monat rechtzeitig an.','2026-12-27'],
+ ['Rushhour','Zehn Fahrer haben in derselben Woche geliefert.','2026-12-27'],
  ['Sichere Flotte','50 Touren mit dem Bonus für sicheres Fahren.','2026-12-27'],
- ['Volles Auftragsbuch','50 Lieferungen als Firma geschafft.','2026-12-27'],
+ ['Auftragsbuch voll','50 Lieferungen als Firma geschafft.','2026-12-27'],
  ['Zehn Zugmaschinen','Zehn eigene LKWs stehen auf dem Hof.','2026-12-26'],
  ['Auf dem Weg nach oben','Zusammen 50.000 Kilometer gefahren.','2026-12-26'],
  ['Gefragter Arbeitgeber','Zehn Bewerbungen sind bei uns eingegangen.','2026-12-26'],

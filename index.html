@@ -295,7 +295,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <main id="auszeichnungen" hidden>
 <header class="v-kopf"><h1 class="lang">Auszeichnungen</h1><p>Darauf sind wir stolz: Das haben wir als Team bei SpedHub schon zusammen erreicht.</p></header>
 <div class="zahlen"><div><b id="a-anzahl"></b>Auszeichnungen</div><div><b id="a-punkte"></b>Punkte</div></div>
-<section class="seite"><h2>Eine Auswahl</h2><div class="cols" id="a-liste"></div>
+<section class="seite"><h2 id="a-titel">Eine Auswahl</h2><div class="cols" id="a-liste"></div>
 <h2 class="abstand">Als Nächstes dran</h2><div id="a-ziele"></div>
 <p class="abstand"><a class="btn" href="https://sped-hub.com/#/firmen/funk-transporte/errungenschaften" target="_blank" rel="noopener">Alle bei SpedHub ansehen</a></p>
 <p class="stand" id="a-stand"></p></section>
@@ -420,6 +420,7 @@ const LIVE='https://raw.githubusercontent.com/botvonjeremy88-stack/funk-transpor
 const liveEl=(t,x,...k)=>{const e=document.createElement(t);if(x)e.textContent=x;e.append(...k.filter(Boolean));return e};
 function liveZeigen(d){
  if(d.zahlen&&Object.keys(ZAHLEN).some(k=>d.zahlen[k]&&d.zahlen[k]!==ZAHLEN[k])){Object.assign(ZAHLEN,d.zahlen);document.querySelectorAll('[data-z]').forEach(b=>{if(b.textContent!=='–')b.textContent=ZAHLEN[b.dataset.z].toLocaleString('de-DE')});ziele()}
+ if(d.auszeichnungen)preiseLive(d.auszeichnungen);
  const box=document.getElementById('live'),liste=document.getElementById('live-liste'),titel=document.getElementById('live-titel');
  const alt=Date.now()-new Date(d.stand)>6e6,f=alt?[]:d.fahrer,uhr=s=>new Date(s).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr',n=x=>x.toLocaleString('de-DE',{maximumFractionDigits:1});
  box.classList.toggle('an',f.length>0);
@@ -571,12 +572,33 @@ addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);d
 // News, Events und Auszeichnungen aus inhalte.js
 const sauber=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const tag=(d,o)=>new Date(d+'T12:00').toLocaleDateString('de-DE',o||{day:'numeric',month:'long',year:'numeric'});
-document.getElementById('news-liste').innerHTML=NEWS.map(n=>`<article class="meldung"><div><time datetime="${sauber(n.datum)}">${tag(n.datum)}</time><h2>${sauber(n.titel)}</h2><p>${sauber(n.text)}</p></div>${n.bild?`<img src="${sauber(n.bild)}" alt="${sauber(n.alt)}">`:''}</article>`).join('');
+const newsZeigen=()=>document.getElementById('news-liste').innerHTML=NEWS.map(n=>`<article class="meldung"><div><time datetime="${sauber(n.datum)}">${tag(n.datum)}</time><h2>${sauber(n.titel)}</h2><p>${sauber(n.text)}</p></div>${n.bild?`<img src="${sauber(n.bild)}" alt="${sauber(n.alt)}">`:''}</article>`).join('');
+newsZeigen();
 const heute=new Date().toLocaleDateString('sv-SE'),termine=EVENTS.filter(e=>e.datum>=heute).sort((a,b)=>a.datum<b.datum?-1:1);
 document.getElementById('event-liste').innerHTML=termine.map(e=>`<article class="termin"><div><b>${tag(e.datum,{weekday:'short',day:'numeric',month:'long'})}</b>${e.zeit?sauber(e.zeit)+' Uhr':''}</div><div><b>${sauber(e.titel)}</b>${e.start?`<strong>${sauber(e.start)} → ${sauber(e.ziel)}</strong>`:''}<p>${sauber(e.text)}</p></div></article>`).join('')||'<div class="leer"><b>Gerade steht kein Termin fest</b><p>Sobald der nächste Konvoi geplant ist, findest du ihn hier. Am schnellsten erfährst du es auf unserem Discord.</p></div>';
-document.getElementById('a-anzahl').textContent=AUSZEICHNUNGEN.anzahl;document.getElementById('a-punkte').textContent=AUSZEICHNUNGEN.punkte;
+const preiseZeigen=()=>{document.getElementById('a-anzahl').textContent=AUSZEICHNUNGEN.anzahl;document.getElementById('a-punkte').textContent=AUSZEICHNUNGEN.punkte;
 document.getElementById('a-stand').textContent='Auszeichnungen von SpedHub, Stand '+tag(AUSZEICHNUNGEN.stand);
-document.getElementById('a-liste').innerHTML=AUSZEICHNUNGEN.liste.map(([t,x,d])=>`<div><h3>${sauber(t)}</h3><p>${sauber(x)}</p><time datetime="${d}">${tag(d)}</time></div>`).join('');
+document.getElementById('a-liste').innerHTML=AUSZEICHNUNGEN.liste.map(([t,x,d])=>`<div><h3>${sauber(t)}</h3><p>${sauber(x)}</p><time datetime="${d}">${tag(d)}</time></div>`).join('');};
+preiseZeigen();
+// Auszeichnungen von SpedHub übernehmen und zu neuen (ab 29.12.2026 abends) automatisch News schreiben
+const EIGENE_NEWS=[...NEWS];
+function preiseLive(a){
+ const berlin=z=>new Date(z).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'}),k=JSON.stringify(a);
+ if(preiseLive.alt===k)return;preiseLive.alt=k;
+ Object.assign(AUSZEICHNUNGEN,{anzahl:a.anzahl,punkte:a.punkte,stand:berlin(Date.now()),liste:a.liste.slice(0,12).map(x=>[x.name,'Die Aufgabe: '+x.aufgabe,berlin(x.datum)])});
+ document.getElementById('a-titel').textContent='Zuletzt freigeschaltet';preiseZeigen();
+ const bilder=[['scania.jpg','Scania von Funk Transporte'],['daf.jpg','DAF von Funk Transporte'],['kipper.jpg','Kipper von Funk Transporte'],['kuehler.jpg','Kühlauflieger von Funk Transporte'],['volvo-fh16.jpg','Volvo FH16 von Funk Transporte']];
+ const neu=[],rest={};
+ for(const x of a.liste.filter(x=>x.datum>'2026-12-29T19:00')){
+  const n=x.n?.toLocaleString('de-DE'),datum=berlin(x.datum);
+  if(/^s_km_\d+$/.test(x.id))neu.push({datum,titel:n+' Kilometer geknackt',text:`Zusammen haben wir als Team die ${n} Kilometer geschafft! Dafür gab es bei SpedHub die Auszeichnung „${x.name}“. Danke an alle, die dafür gefahren sind.`});
+  else if(/^s_trips_\d+$/.test(x.id))neu.push({datum,titel:n+' Touren geschafft',text:`Wir haben zusammen ${n} Lieferungen abgegeben. Dafür gab es bei SpedHub die Auszeichnung „${x.name}“. Danke an alle, die dafür gefahren sind.`});
+  else(rest[datum]??=[]).push(x);
+ }
+ for(const [datum,l] of Object.entries(rest))neu.push(l.length===1?{datum,titel:`Neue Auszeichnung: „${l[0].name}“`,text:`Bei SpedHub haben wir eine neue Auszeichnung bekommen. Die Aufgabe dafür: ${l[0].aufgabe}`}:{datum,titel:l.length+' neue Auszeichnungen',text:`Bei SpedHub haben wir an einem Tag gleich ${l.length} Auszeichnungen bekommen: ${new Intl.ListFormat('de').format(l.map(x=>`„${x.name}“`))}.`});
+ neu.sort((x,y)=>x.datum<y.datum?-1:1).forEach((x,i)=>[x.bild,x.alt]=bilder[i%bilder.length]);
+ NEWS.splice(0,NEWS.length,...[...neu.reverse(),...EIGENE_NEWS].sort((x,y)=>x.datum<y.datum?1:x.datum>y.datum?-1:0));newsZeigen();
+}
 // Nächstes Ziel rechnet sich aus den aktuellen Zahlen in zahlen.js
 const ziele=()=>document.getElementById('a-ziele').innerHTML=[['Kilometer',ZAHLEN.km,[1e5,25e4,5e5,1e6,25e5,5e6,1e7]],['Touren',ZAHLEN.touren,[100,250,500,1000,2500,5000,1e4]]].map(([n,w,z])=>{const ziel=z.find(x=>x>w)??w,f=x=>x.toLocaleString('de-DE');return `<div class="ziel-zeile"><p><span>${f(ziel)} ${n}</span><span>${f(w)} geschafft</span></p><div class="balken"><i style="width:${Math.min(100,w/ziel*100)}%"></i></div></div>`}).join('');
 ziele();
