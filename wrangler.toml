@@ -1,0 +1,5 @@
+# Cloudflare: Programm für die Live-Daten (siehe cloudflare/index.js). Die Website selbst läuft über GitHub Pages.
+name = "funk-transporte"
+main = "cloudflare/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
