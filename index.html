@@ -93,7 +93,17 @@ nav button{font:inherit;font-weight:600;color:#000;background:none;border:0;padd
 nav button[aria-expanded=true]::after{rotate:225deg;margin-bottom:0}nav button.aktiv{box-shadow:0 4px 0 #000}
 .menue{position:relative}.unter{position:absolute;top:calc(100% + .7rem + 3px);left:-1.2rem;min-width:220px;background:#fff;border-bottom:4px solid #89cff0;box-shadow:0 14px 24px #0004}.unter[hidden]{display:none}
 .unter a{display:block;padding:.75rem 1.2rem}.unter a+a{border-top:1px solid #0002}.unter a:hover,.unter a:focus-visible{background:#89cff0}.unter a[aria-current]{box-shadow:inset 5px 0 0 #000}
-@media(max-width:960px){nav{gap:1.15rem;overflow-x:auto;scrollbar-width:none;padding-inline:4vw;font-size:1rem;line-height:1.76rem}nav::-webkit-scrollbar{display:none}nav>*{flex:none}nav button::after{margin-left:.3em}.menue{position:static}.unter{position:fixed;left:0;right:0;top:calc(54px + env(safe-area-inset-top,0px))}.unter a{padding:.95rem 6vw;font-size:1.15rem}}
+.liste{display:contents}nav .marke,nav .auf{display:none}
+@media(max-width:960px){nav{gap:0;padding:0 5vw;height:51px;align-items:center;justify-content:space-between}
+nav .marke{display:block;font:800 1.45rem/1 "Barlow Condensed",sans-serif}
+nav .auf{display:flex;align-items:center;gap:.6rem;height:51px;padding:0 5vw;margin-right:-5vw;font-size:1.1rem;touch-action:manipulation}
+nav .auf::after{display:none}nav .auf i{width:24px;height:16px;border-block:3px solid;position:relative}nav .auf i::after{content:"";position:absolute;inset:3.5px 0 auto;height:3px;background:currentColor}
+nav .auf[aria-expanded=true] i{border-color:transparent}nav .auf[aria-expanded=true] i::before,nav .auf[aria-expanded=true] i::after{content:"";position:absolute;inset:3.5px 0 auto;height:3px;background:#000;rotate:45deg}nav .auf[aria-expanded=true] i::before{rotate:-45deg}
+.liste{display:none;position:absolute;left:0;right:0;top:calc(100% + 3px);background:#fff;border-bottom:4px solid #89cff0;box-shadow:0 14px 24px #0006;max-height:calc(100vh - 54px);max-height:calc(100dvh - 54px);overflow-y:auto;overscroll-behavior:contain}
+.liste.offen{display:block}.liste>*+*{border-top:1px solid #0003}
+.liste>a,.menue>button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:.4rem 5vw;font-size:1.2rem;text-align:left;touch-action:manipulation}
+nav .menue>button::after{margin:0 .3rem .2rem 0}nav button.aktiv,.liste>a[aria-current]{box-shadow:inset 5px 0 0 #000}
+.menue{position:static}.unter{position:static;box-shadow:none;border:0;background:#eaf6fd}.unter a{padding:.9rem 5vw .9rem 10vw;font-size:1.1rem;touch-action:manipulation}}
 /* News, Events, Auszeichnungen */
 .seite{max-width:1100px;margin:auto;padding:10vh 6vw}.abstand{margin-top:4rem}.seite .cols h3,.meldung h2{margin-bottom:.4rem}.seite .cols h3{font-size:1.6rem}
 .v-kopf h1.lang{font-size:clamp(2.5rem,9.5vw,7rem)}
@@ -159,7 +169,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 
-<nav aria-label="Hauptmenü"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#touren">Touren</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a></div></div><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div><a href="#partner">Partnerspeditionen</a></nav>
+<nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#touren">Touren</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a></div></div><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div><a href="#partner">Partnerspeditionen</a></div></nav>
 <main id="start">
 <div class="fahrt"><header class="hero">
 <h1 aria-label="Funk Transporte">Funk Transporte</h1>
@@ -572,8 +582,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pausiert=m
 const knoepfe=[...document.querySelectorAll('.menue button')];
 const klappe=k=>knoepfe.forEach(b=>{const auf=b===k&&b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',auf);b.nextElementSibling.hidden=!auf});
 knoepfe.forEach(b=>b.onclick=()=>klappe(b));
-document.addEventListener('click',e=>{if(!e.target.closest('.menue')||e.target.closest('.unter a'))klappe()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=knoepfe.find(b=>b.getAttribute('aria-expanded')==='true');if(b){klappe();b.focus()}}});
+const menueKnopf=document.querySelector('nav .auf'),liste=document.getElementById('liste');
+const menue=an=>{menueKnopf.setAttribute('aria-expanded',an);liste.classList.toggle('offen',an);liste.parentNode.style.zIndex=an?9:'';if(!an)klappe()};
+menueKnopf.onclick=()=>menue(menueKnopf.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!e.target.closest('nav')||e.target.closest('nav a'))menue(false);else if(!e.target.closest('.menue'))klappe()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=knoepfe.find(b=>b.getAttribute('aria-expanded')==='true');if(b){klappe();b.focus()}else if(liste.classList.contains('offen')){menue(false);menueKnopf.focus()}}});
 
 // Unterseiten: Startseite ausblenden und die gewählte Seite zeigen
 let offen='start';
@@ -581,7 +594,6 @@ function ansicht(){
  const h=location.hash.slice(1),neu=seiten.includes(h)?h:'start',wechsel=neu!==offen;offen=neu;
  start.hidden=neu!=='start';seiten.forEach(x=>document.getElementById(x).hidden=x!==neu);
  document.querySelectorAll('nav a').forEach(a=>{if(neu!=='start'&&a.hash==='#'+neu)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.querySelector('nav>[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});
  knoepfe.forEach(b=>b.classList.toggle('aktiv',!!b.nextElementSibling.querySelector('[aria-current]')));
  if(wechsel){
   if(neu==='start'){map.invalidateSize({pan:false});lastProgress=-1;draw()}
