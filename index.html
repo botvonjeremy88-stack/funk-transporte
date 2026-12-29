@@ -186,10 +186,10 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 .feuerwerk{position:absolute;left:0;top:0;width:100%;height:83%;pointer-events:none}
 /* größere Bereiche auf der Startseite */
-#fahren,#flotte,#chefs{max-width:1560px;padding-inline:4vw}#fahren h2,#flotte h2,#chefs h2{font-size:clamp(2.6rem,7vw,5.2rem)}
-#fahren h3,#chefs h3{font-size:clamp(1.9rem,3vw,2.6rem);margin-top:.6rem}#fahren p,#chefs p{font-size:1.3rem;line-height:1.5}
-#chefs .cols{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr))}#flotte .tabs button{font-size:1.2rem;padding:.65rem 1.4rem}
-#flotte figcaption{font-size:2.5rem}#flotte #galerie:has(.klein){grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr))}#flotte .klein figcaption{font-size:2rem}
+#fahren,#flotte,#chefs{max-width:1280px;padding-inline:5vw}#fahren h2,#flotte h2,#chefs h2{font-size:clamp(2.4rem,6.5vw,4.5rem)}
+#fahren h3,#chefs h3{font-size:clamp(1.8rem,2.6vw,2.2rem);margin-top:.5rem}#fahren p,#chefs p{font-size:1.2rem;line-height:1.5}
+#chefs .cols{grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}#flotte .tabs button{font-size:1.1rem;padding:.55rem 1.2rem}
+#flotte figcaption{font-size:2.2rem}#flotte #galerie:has(.klein){grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}#flotte .klein figcaption{font-size:1.8rem}
 #team{max-width:1240px}#team h2{font-size:clamp(2.4rem,6.5vw,4.5rem)}#team p{font-size:1.22rem;line-height:1.55}#team .gross{font-size:1.5rem}#team h3{font-size:1.8rem}
 @media(max-width:700px){#fahren p,#chefs p{font-size:1.2rem}#team p{font-size:1.15rem}#team .gross{font-size:1.4rem}#flotte .tabs button{font-size:1.1rem;padding:.6rem 1.1rem}}
 </style></head><body>
@@ -488,12 +488,12 @@ map.attributionControl.addAttribution('<a href="https://s2maps.eu">Sentinel-2 cl
  map.createPane('gelaende').style.zIndex=150;map.getPane('gelaende').append(flaeche);
  const merc=b=>-Math.log(Math.tan(Math.PI/4+b*Math.PI/360))*180/Math.PI;
  // Bild, West, Ost, Nord, Süd (Nord/Süd schon in Kartengrad), einblenden von Zoom bis Zoom
- const STUFEN=[['flug-0',-20,40,-75.8,-44.6,0,0],['flug-1',5.2,15.8,-66.92176,-50.38576,0,0],['flug-2',6.28885,13.98115,-66.62771,-60.62771,6.9,7.4],['flug-3',8.635,11.635,-65.75771,-64.19771,8.6,9.1],['flug-4',9.535,10.735,-65.28971,-64.66571,9.9,10.4],['flug-5',9.885,10.385,-65.10771,-64.84771,11.2,11.7]]
+ const STUFEN=[['flug-1',5.2,15.8,-66.92176,-50.38576,0,0],['flug-2',6.28885,13.98115,-66.62771,-60.62771,6.9,7.4],['flug-3',8.635,11.635,-65.75771,-64.19771,8.6,9.1],['flug-4',9.535,10.735,-65.28971,-64.66571,9.9,10.4],['flug-5',9.885,10.385,-65.10771,-64.84771,11.2,11.7]]
   .map(([n,w,o,no,s,a,b])=>({n,w,o,no,s,a,b,i:null}));
- // die ersten beiden Bilder sofort, die Nahaufnahmen erst, wenn die Seite fertig geladen ist
+ // das Deutschlandbild sofort, die Nahaufnahmen erst, wenn die Seite fertig geladen ist
  const lade=async t=>{try{const i=new Image();i.decoding='async';i.src=t.n+'.webp';await i.decode();t.i=window.createImageBitmap?await createImageBitmap(i).catch(()=>i):i;malen()}catch{}};
- lade(STUFEN[0]);lade(STUFEN[1]);
- const nah=async()=>{for(const t of STUFEN.slice(2))await lade(t)};document.readyState==='complete'?nah():addEventListener('load',nah);
+ lade(STUFEN[0]);
+ const nah=async()=>{for(const t of STUFEN.slice(1))await lade(t)};document.readyState==='complete'?nah():addEventListener('load',nah);
  const rand=new Path2D();for(const r of UMRISS){let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];i?rand.lineTo(x/1e3,y/1e3):rand.moveTo(x/1e3,y/1e3)}rand.closePath()}
  // Orte: ab welchem Zoom Punkt und Name erscheinen, wird einmal vorher ausgerechnet
  const orte=[...ORTE].sort((a,b)=>(b[0]==='Kiel')-(a[0]==='Kiel')).map(([n,la,lo,ew])=>({n,x:lo,y:merc(la),kiel:n==='Kiel',r:n==='Kiel'?9:ew>=1e5?5:ew>=2e4?4:2.6,f:n==='Kiel'?'#e03131':'#fff',ab:n==='Kiel'?0:ew>=1e5?0:ew>=5e4?6.4:ew>=2e4?7.4:ew>=5e3?9.4:12.6,name:99,b:n.length*7+18}));
@@ -568,7 +568,7 @@ const hero=document.querySelector('.hero');
   if(!ruhig)funken.push({x,y,licht:g*1.1,t:0,d:.55,f:fa})};
  const bild=jetzt=>{if(!sichtbar||document.hidden){an=false;return}
   const dt=Math.min(.05,(jetzt-letzte)/1000);letzte=jetzt;
-  if(jetzt>naechste){naechste=jetzt+(ruhig?2600:zufall(600,1300));const x=W*(Math.random()<.7?zufall(.45,.95):zufall(.06,.45)),y=H*zufall(.07,W<=900?.42:.22),fa=FARBEN[Math.random()*FARBEN.length|0];
+  if(jetzt>naechste){naechste=jetzt+(ruhig?1500:zufall(280,850));const x=W*(Math.random()<.7?zufall(.45,.95):zufall(.06,.45)),y=H*zufall(.07,W<=900?.42:.22),fa=FARBEN[Math.random()*FARBEN.length|0];
    if(ruhig)knall(x,y,fa);else raketen.push({x:x+zufall(-40,40),y:H*.6,zx:x,zy:y,t:0,sx:0,f:fa})}
   c.clearRect(0,0,W,H);c.save();c.clip(dach);c.globalCompositeOperation='lighter';c.lineCap='round';
   raketen=raketen.filter(r=>{r.t+=dt/.8;if(r.t>=1){knall(r.zx,r.zy,r.f);return false}
@@ -581,7 +581,7 @@ const hero=document.querySelector('.hero');
  const los=()=>{if(an||!sichtbar||document.hidden)return;an=true;letzte=performance.now();requestAnimationFrame(bild)};
  masse();addEventListener('resize',masse);document.addEventListener('visibilitychange',los);
  new IntersectionObserver(e=>{sichtbar=e[0].isIntersecting;los()}).observe(hero.parentElement);
- naechste=performance.now()+2200;los();
+ naechste=performance.now()+300;los();
 }}
 
 const lkw=hero.querySelector('.truck');
