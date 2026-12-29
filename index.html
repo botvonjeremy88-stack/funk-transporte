@@ -395,7 +395,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <h2>Links zu Discord, TikTok, SpedHub, HaulMP und Partnern</h2>
 <p>Das sind einfache Links. Erst wenn du darauf klickst, bekommt der jeweilige Anbieter Daten von dir, zum Beispiel deine IP-Adresse. Discord und TikTok können Daten auch außerhalb der EU verarbeiten. Was dort passiert, steht in den Datenschutzhinweisen dieser Anbieter. Das gilt auch, wenn du dich bei SpedHub oder HaulMP bewirbst.</p>
 <h2>Live-Anzeige auf der Startseite</h2>
-<p>Dort zeigen wir laufende Touren aus dem Spiel: Strecke, Ladung und Fortschritt. Die Angaben kommen von SpedHub und liegen bei GitHub. Dein Browser lädt sie direkt von dort (raw.githubusercontent.com). Den Namen eines Fahrers zeigen wir nur mit seinem Einverständnis.</p>
+<p>Dort zeigen wir laufende Touren aus dem Spiel: Strecke, Ladung und Fortschritt. Die Angaben kommen von SpedHub. Dein Browser lädt sie über ein kleines Programm von uns bei Cloudflare, einem Dienst der Cloudflare, Inc. aus den USA (Adresse mit workers.dev am Ende). Ist es nicht erreichbar, lädt dein Browser die Angaben von GitHub (raw.githubusercontent.com). Cloudflare oder GitHub bekommt dabei technische Daten wie deine IP-Adresse, auch in den USA. Rechtsgrundlage ist unser berechtigtes Interesse an einer aktuellen Anzeige (Art. 6 Abs. 1 Buchst. f DSGVO). Den Namen eines Fahrers zeigen wir nur mit seinem Einverständnis.</p>
 <h2>Namen unserer Fahrer</h2>
 <p>Wir zeigen auf dieser Seite Vornamen oder Spitznamen aus unserem Team. Das machen wir nur mit Einverständnis (Art. 6 Abs. 1 Buchst. a DSGVO). Wer das nicht mehr möchte, sagt uns kurz Bescheid, dann nehmen wir den Namen heraus.</p>
 <h2>Deine Rechte</h2>
@@ -432,12 +432,14 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 }));
 document.querySelectorAll('[data-z]').forEach(b=>io.observe(b));
 
-// Live unterwegs: live.json kommt alle paar Minuten automatisch von SpedHub (siehe .github/live.mjs)
-const LIVE='https://raw.githubusercontent.com/botvonjeremy88-stack/funk-transporte/live/live.json';
+// Live unterwegs: kommt etwa alle 20 Sekunden über Cloudflare von SpedHub (siehe cloudflare/index.js).
+// Fällt Cloudflare aus, nimmt die Seite die Reserve bei GitHub (siehe .github/live.mjs).
+const LIVE='https://funk-transporte.botvonjeremy88.workers.dev/',RESERVE='https://raw.githubusercontent.com/botvonjeremy88-stack/funk-transporte/live/live.json';
+let liveStand='',livePreise='',livePause=0;
 const liveEl=(t,x,...k)=>{const e=document.createElement(t);if(x)e.textContent=x;e.append(...k.filter(Boolean));return e};
 function liveZeigen(d){
  if(d.zahlen&&Object.keys(ZAHLEN).some(k=>d.zahlen[k]&&d.zahlen[k]!==ZAHLEN[k])){Object.assign(ZAHLEN,d.zahlen);document.querySelectorAll('[data-z]').forEach(b=>{if(b.textContent!=='–')b.textContent=ZAHLEN[b.dataset.z].toLocaleString('de-DE')});ziele()}
- if(d.auszeichnungen)preiseLive(d.auszeichnungen);
+ const pr=JSON.stringify(d.auszeichnungen);if(d.auszeichnungen&&pr!==livePreise){livePreise=pr;preiseLive(d.auszeichnungen)}
  const box=document.getElementById('live'),liste=document.getElementById('live-liste'),titel=document.getElementById('live-titel');
  const alt=Date.now()-new Date(d.stand)>6e6,f=alt?[]:d.fahrer,uhr=s=>new Date(s).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr',n=x=>x.toLocaleString('de-DE',{maximumFractionDigits:1});
  box.classList.toggle('an',f.length>0);
@@ -450,8 +452,14 @@ function liveZeigen(d){
   if(x.prozent!=null||teile){const u=liveEl('div');u.style.gridColumn='1/-1';if(x.prozent!=null){const i=liveEl('i');i.style.width=Math.max(0,Math.min(100,x.prozent))+'%';const b=liveEl('div','',i);b.className='fahrt';u.append(b)}if(teile)u.append(liveEl('span',teile));z.append(u)}
   return z}),liveEl('p',alt?'Gerade kommen keine neuen Daten von SpedHub.':(f.length?'':'Zurzeit fährt niemand. ')+`Stand: ${uhr(d.stand)}, Daten von SpedHub`));
 }
-async function liveHolen(){if(document.hidden)return;try{const r=await fetch(LIVE+'?t='+Math.floor(Date.now()/6e4));if(r.ok)liveZeigen(await r.json())}catch{}}
-liveHolen();setInterval(liveHolen,6e4);document.addEventListener('visibilitychange',liveHolen);
+async function liveHolen(){
+ if(document.hidden||Date.now()<livePause)return;
+ const hol=async u=>{try{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});const d=r.ok&&await r.json();return d&&d.stand&&Array.isArray(d.fahrer)?d:null}catch{return null}};
+ let d=await hol(LIVE);
+ if(!d){livePause=Date.now()+55e3;d=await hol(RESERVE+'?t='+Math.floor(Date.now()/6e4))}
+ if(d&&d.stand>=liveStand){liveStand=d.stand;liveZeigen(d)}
+}
+liveHolen();setInterval(liveHolen,2e4);document.addEventListener('visibilitychange',liveHolen);
 
 // Fotos je Reiter: Datei, Bildunterschrift, Beschreibung. Bei mehreren Fotos je Reiter eine Liste (siehe Scania).
 const FOTOS={

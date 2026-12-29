@@ -3,3 +3,4 @@ name = "funk-transporte"
 main = "cloudflare/index.js"
 compatibility_date = "2026-10-01"
 workers_dev = true
+preview_urls = false
