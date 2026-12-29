@@ -64,7 +64,7 @@ nav{background:#fff;border-bottom:3px solid #89cff0}nav a{color:#000}
 #fahren .cols{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
 .wanne{transform-origin:35px 104px;animation:abkipp 5s ease-in-out infinite}@keyframes abkipp{40%,70%{rotate:-24deg}}
 .sand{opacity:0;animation:rieselt 5s linear infinite}@keyframes rieselt{35%{opacity:0;translate:10px -20px}50%,70%{opacity:1;translate:0 8px}80%{opacity:0}}
-#map{background:#4a90c9;z-index:1}.leaflet-container{font-family:Barlow,sans-serif}.leaflet-tooltip.city-label{border:0;background:none;box-shadow:none;font-weight:600;color:#101820;padding:1px 3px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,1px 1px 1px #fff,-1px -1px 1px #fff}.leaflet-tooltip.city-label::before{display:none}.map-note{position:absolute;z-index:500;bottom:2vh;left:2vw;background:#fff;padding:.45rem .8rem;border-radius:5px;font-size:.85rem;box-shadow:0 2px 12px #0003}
+#map{background:#185482;z-index:1}.leaflet-container{font-family:Barlow,sans-serif}.leaflet-tooltip.city-label{border:0;background:none;box-shadow:none;font-weight:600;color:#101820;padding:1px 3px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,1px 1px 1px #fff,-1px -1px 1px #fff}.leaflet-tooltip.city-label::before{display:none}.map-note{position:absolute;z-index:500;bottom:2vh;left:2vw;background:#fff;padding:.45rem .8rem;border-radius:5px;font-size:.85rem;box-shadow:0 2px 12px #0003}
 .leaflet-bottom.leaflet-left{bottom:3rem}
 .ziel{animation:ziel 1.6s ease-out infinite}@keyframes ziel{from{stroke-width:20px;opacity:.9}to{stroke-width:80px;opacity:0}}
 #galerie:has(.klein){grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:1.25rem}#galerie figure{grid-column:1/-1;margin:0;animation:rein .6s}#galerie img{width:100%;height:auto;display:block}figcaption{font:800 2rem 'Barlow Condensed',sans-serif;padding-top:.5rem}
@@ -184,6 +184,13 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 .fort .truck{bottom:3px;left:0;translate:none;animation:none;transform:translateX(var(--mini,0))}
 .stick .leaflet-bottom{margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+/* größere Bereiche auf der Startseite */
+#fahren,#flotte,#chefs{max-width:1560px;padding-inline:4vw}#fahren h2,#flotte h2,#chefs h2{font-size:clamp(2.6rem,7vw,5.2rem)}
+#fahren h3,#chefs h3{font-size:clamp(1.9rem,3vw,2.6rem);margin-top:.6rem}#fahren p,#chefs p{font-size:1.3rem;line-height:1.5}
+#chefs .cols{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr))}#flotte .tabs button{font-size:1.2rem;padding:.65rem 1.4rem}
+#flotte figcaption{font-size:2.5rem}#flotte #galerie:has(.klein){grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr))}#flotte .klein figcaption{font-size:2rem}
+#team{max-width:1240px}#team h2{font-size:clamp(2.4rem,6.5vw,4.5rem)}#team p{font-size:1.22rem;line-height:1.55}#team .gross{font-size:1.5rem}#team h3{font-size:1.8rem}
+@media(max-width:700px){#fahren p,#chefs p{font-size:1.2rem}#team p{font-size:1.15rem}#team .gross{font-size:1.4rem}#flotte .tabs button{font-size:1.1rem;padding:.6rem 1.1rem}}
 </style></head><body>
 
 <nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a></div></div><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div><a href="#partner">Partnerspeditionen</a></div></nav>
@@ -365,7 +372,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <h2>Links zu anderen Seiten</h2>
 <p>Wir verlinken auf Seiten, die wir nicht selbst betreiben. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich. Fällt dir bei einem Link etwas Unzulässiges auf, schreib uns bitte, dann entfernen wir ihn.</p>
 <h2>Bilder und Marken</h2>
-<p>Die LKW-Bilder stammen aus Computersimulationen oder wurden am Computer erstellt. Genannte Marken und Logos gehören ihren jeweiligen Inhabern. Eine geschäftliche Verbindung zu den LKW-Herstellern oder Spieleentwicklern besteht nicht.</p>
+<p>Die LKW-Bilder stammen aus Computersimulationen oder wurden am Computer erstellt. Die Satellitenbilder der Karte: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017), Lizenz <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, von uns farblich bearbeitet. Genannte Marken und Logos gehören ihren jeweiligen Inhabern. Eine geschäftliche Verbindung zu den LKW-Herstellern oder Spieleentwicklern besteht nicht.</p>
 </section></main>
 
 <main id="datenschutz" hidden>
@@ -471,21 +478,25 @@ const tabs=document.getElementById('tabs'),gal=document.getElementById('galerie'
 });
 
 
-// Interaktive Deutschlandkarte: Orte kommen aus karte.js, die Landschaft aus den Bildern karte-….webp, es werden keine fremden Server abgefragt.
-const map=L.map('map',{scrollWheelZoom:false,zoomSnap:0,zoomAnimation:false,fadeAnimation:false,minZoom:5,maxZoom:11.5,maxBounds:[[42,-12],[60,32]]}).setView([51.6,10.45],6);
+// Interaktive Deutschlandkarte: Orte kommen aus karte.js, die Satellitenbilder aus flug-….webp, es werden keine fremden Server abgefragt.
+const map=L.map('map',{scrollWheelZoom:false,zoomSnap:0,zoomAnimation:false,fadeAnimation:false,minZoom:5,maxZoom:13,maxBounds:[[42,-12],[60,32]]}).setView([51.6,10.45],6);
 map.zoomControl.setPosition('bottomleft');
-map.attributionControl.addAttribution('Karte: <a href="https://www.naturalearthdata.com">Natural Earth</a>, Orte: <a href="https://www.geonames.org">GeoNames</a>');
+map.attributionControl.addAttribution('<a href="https://s2maps.eu">Sentinel-2 cloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017), bearbeitet, Grenzen: <a href="https://www.naturalearthdata.com">Natural Earth</a>, Orte: <a href="https://www.geonames.org">GeoNames</a>');
 // Die Karte besteht aus fertigen Bildern in mehreren Zoomstufen (schnell). Nur Rand, Punkte und Ortsnamen werden live gezeichnet.
 {const flaeche=document.createElement('canvas'),c=flaeche.getContext('2d',{alpha:false});flaeche.setAttribute('aria-hidden','true');
  map.createPane('gelaende').style.zIndex=150;map.getPane('gelaende').append(flaeche);
  const merc=b=>-Math.log(Math.tan(Math.PI/4+b*Math.PI/360))*180/Math.PI;
- // Bild, West, Ost, Nord, Süd, einblenden von Zoom bis Zoom, wird ab diesem Zoom vom nächsten verdeckt
- const STUFEN=[['karte-umland',-20,40,62,40,0,0,99],['karte-6',5.3,15.6,55.4,46.9,0,0,7.25],['karte-7',5.3,15.6,55.4,46.9,6.7,7.2,99],['karte-9',6.6,14.2,55.3,51.7,8.1,8.6,99],['karte-kiel',8.4,12,54.95,53.55,9.4,9.9,99]]
-  .map(([n,w,o,no,s,a,b,e])=>{const i=new Image();i.decoding='async';i.src=n+'.webp';const t={i,w,o,n:merc(no),s:merc(s),a,b,e,da:0};i.decode().then(()=>{t.da=1;malen()},()=>{});return t});
+ // Bild, West, Ost, Nord, Süd (Nord/Süd schon in Kartengrad), einblenden von Zoom bis Zoom
+ const STUFEN=[['flug-0',-20,40,-75.8,-44.6,0,0],['flug-1',5.2,15.8,-66.92176,-50.38576,0,0],['flug-2',6.28885,13.98115,-66.62771,-60.62771,6.9,7.4],['flug-3',8.635,11.635,-65.75771,-64.19771,8.6,9.1],['flug-4',9.535,10.735,-65.28971,-64.66571,9.9,10.4],['flug-5',9.885,10.385,-65.10771,-64.84771,11.2,11.7]]
+  .map(([n,w,o,no,s,a,b])=>({n,w,o,no,s,a,b,i:null}));
+ // die ersten beiden Bilder sofort, die Nahaufnahmen erst, wenn die Seite fertig geladen ist
+ const lade=async t=>{try{const i=new Image();i.decoding='async';i.src=t.n+'.webp';await i.decode();t.i=window.createImageBitmap?await createImageBitmap(i).catch(()=>i):i;malen()}catch{}};
+ lade(STUFEN[0]);lade(STUFEN[1]);
+ const nah=async()=>{for(const t of STUFEN.slice(2))await lade(t)};document.readyState==='complete'?nah():addEventListener('load',nah);
  const rand=new Path2D();for(const r of UMRISS){let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];i?rand.lineTo(x/1e3,y/1e3):rand.moveTo(x/1e3,y/1e3)}rand.closePath()}
  // Orte: ab welchem Zoom Punkt und Name erscheinen, wird einmal vorher ausgerechnet
- const orte=[...ORTE].sort((a,b)=>(b[0]==='Kiel')-(a[0]==='Kiel')).map(([n,la,lo,ew])=>({n,x:lo,y:merc(la),kiel:n==='Kiel',r:n==='Kiel'?9:ew>=1e5?5:ew>=2e4?4:2.6,f:n==='Kiel'?'#e03131':ew>=2e4?'#0879b9':'#263746',ab:n==='Kiel'?0:ew>=1e5?0:ew>=5e4?6.4:ew>=2e4?7:ew>=5e3?8:8.8,name:99,b:n.length*7+18}));
- for(let z=5;z<=11.5;z+=.5){const S=256*2**z/360,feld=new Map(),
+ const orte=[...ORTE].sort((a,b)=>(b[0]==='Kiel')-(a[0]==='Kiel')).map(([n,la,lo,ew])=>({n,x:lo,y:merc(la),kiel:n==='Kiel',r:n==='Kiel'?9:ew>=1e5?5:ew>=2e4?4:2.6,f:n==='Kiel'?'#e03131':'#fff',ab:n==='Kiel'?0:ew>=1e5?0:ew>=5e4?6.4:ew>=2e4?7.4:ew>=5e3?9.4:12.6,name:99,b:n.length*7+18}));
+ for(let z=5;z<=13;z+=.5){const S=256*2**z/360,feld=new Map(),
   zellen=(k,tu)=>{for(let i=Math.floor(k[0]/90);i<=Math.floor(k[2]/90);i++)for(let j=Math.floor(k[1]/30);j<=Math.floor(k[3]/30);j++)if(tu(i+'|'+j))return true;return false},
   kasten=o=>[o.x*S-6,o.y*S-10,o.x*S+o.b,o.y*S+10],setzen=k=>zellen(k,q=>{(feld.get(q)||feld.set(q,[]).get(q)).push(k)});
   for(const o of orte)if(o.name<99)setzen(kasten(o));
@@ -494,27 +505,28 @@ map.attributionControl.addAttribution('Karte: <a href="https://www.naturalearthd
   const g=map.getSize(),d=Math.min(2,devicePixelRatio||1),z=map.getZoom(),S=256*2**z/360,o=map.getPixelBounds().min,bw=Math.round(g.x*d),bh=Math.round(g.y*d);
   if(flaeche.width!==bw||flaeche.height!==bh){flaeche.width=bw;flaeche.height=bh;flaeche.style.width=g.x+'px';flaeche.style.height=g.y+'px'}
   L.DomUtil.setPosition(flaeche,map.containerPointToLayerPoint([0,0]));
-  c.setTransform(d,0,0,d,0,0);c.fillStyle='#4a90c9';c.fillRect(0,0,g.x,g.y);
+  c.setTransform(d,0,0,d,0,0);c.fillStyle='#185482';c.fillRect(0,0,g.x,g.y);
   const X=x=>(x+180)*S-o.x,Y=y=>(y+180)*S-o.y;
-  for(const t of STUFEN){if(!t.da||z<=t.a&&t.a||z>t.e)continue;
-   // nur den sichtbaren Ausschnitt des Bildes zeichnen
-   const x0=X(t.w),y0=Y(t.n),k=t.i.naturalWidth/(X(t.o)-x0),l=Math.max(0,x0),r=Math.min(g.x,X(t.o)),u=Math.max(0,y0),v=Math.min(g.y,Y(t.s));if(r<=l||v<=u)continue;
+  // ganz verdeckte Bilder weglassen, vom Rest nur den sichtbaren Ausschnitt zeichnen
+  let ersteLage=0;STUFEN.forEach((t,q)=>{const m=(t.o-t.w)*S*.08;if(t.i&&z>=t.b&&X(t.w)<-m&&X(t.o)>g.x+m&&Y(t.no)<-m&&Y(t.s)>g.y+m)ersteLage=q});
+  for(const t of STUFEN.slice(ersteLage)){if(!t.i||t.a&&z<=t.a)continue;
+   const x0=X(t.w),y0=Y(t.no),k=t.i.width/(X(t.o)-x0),l=Math.max(0,x0),r=Math.min(g.x,X(t.o)),u=Math.max(0,y0),v=Math.min(g.y,Y(t.s));if(r<=l||v<=u)continue;
    c.globalAlpha=t.b?Math.min(1,(z-t.a)/(t.b-t.a)):1;c.drawImage(t.i,(l-x0)*k,(u-y0)*k,(r-l)*k,(v-u)*k,l,u,r-l,v-u)}
-  c.globalAlpha=1;c.setTransform(S*d,0,0,S*d,X(0)*d,Y(0)*d);c.lineJoin='round';
-  c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=5.5/S;c.stroke(rand);c.strokeStyle='#111';c.lineWidth=2.3/S;c.stroke(rand);
+  const rahmen=Math.max(0,Math.min(1,(9-z)/1.2));if(rahmen){c.globalAlpha=rahmen;c.setTransform(S*d,0,0,S*d,X(0)*d,Y(0)*d);c.lineJoin='round';
+  c.strokeStyle='rgba(0,20,30,.45)';c.lineWidth=5/S;c.stroke(rand);c.strokeStyle='#fff';c.lineWidth=2.2/S;c.stroke(rand)}c.globalAlpha=1;
   c.setTransform(d,0,0,d,0,0);c.strokeStyle='#fff';
   const sicht=orte.filter(p=>p.ab<=z&&(p.px=X(p.x))>-80&&p.px<g.x+10&&(p.py=Y(p.y))>-10&&p.py<g.y+10).reverse();
-  for(const p of sicht){c.beginPath();c.arc(p.px,p.py,p.r,0,7);c.fillStyle=p.f;c.fill();c.lineWidth=p.kiel?2.5:1.2;c.stroke()}
-  c.font="600 13px Barlow,sans-serif";c.textBaseline='middle';c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=3.2;c.fillStyle='#101820';
-  for(const p of sicht)if(p.name<=z){const x=p.px+p.r+4;if(p.kiel)c.font="600 16px Barlow,sans-serif";c.strokeText(p.n,x,p.py);c.fillText(p.n,x,p.py)}
+  for(const p of sicht){c.beginPath();c.arc(p.px,p.py,p.r,0,7);c.fillStyle=p.f;c.fill();c.strokeStyle=p.kiel?'#fff':'#0b2530';c.lineWidth=p.kiel?2.5:1.4;c.stroke()}
+  c.font="600 13px Barlow,sans-serif";c.textBaseline='middle';c.lineJoin='round';c.strokeStyle='rgba(4,24,34,.85)';c.lineWidth=3.6;c.fillStyle='#fff';
+  for(const p of sicht)if(p.name<=z){const x=p.px+p.r+4;if(p.kiel)c.font="600 21px Barlow,sans-serif";c.strokeText(p.n,x,p.py);c.fillText(p.n,x,p.py)}
  }
  map.on('move resize',malen);document.fonts?.ready.then(malen);malen();
 }
-const strassen=false;
 
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const z=document.getElementById('zoom'),cap=document.getElementById('cap');
-const kiel=[54.3233,10.1228];
+// Flug: Start über Deutschland, Ziel über der Kieler Förde. Gerechnet in Kartenpunkten, damit Kiel gleichmäßig in die Mitte wandert
+const flugVon=L.CRS.EPSG3857.latLngToPoint(L.latLng(51.6,10.45),0),flugNach=L.CRS.EPSG3857.latLngToPoint(L.latLng(54.334,10.14),0);
 let lastProgress=-1,karteStand=-1,karteLaeuft=0;
 function draw(){
   if(document.getElementById('start').hidden)return;
@@ -527,8 +539,8 @@ function draw(){
   if(Math.abs(p-lastProgress)<(p===ziel?1e-6:.003))return;
   lastProgress=p;
   cap.textContent=p<.4?'Deutschland im Überblick …':p<.85?'… weiter in den Norden …':'… willkommen in Kiel.';
-  const targetZoom=6+e*(strassen?7:4.5); // ohne Straßenkarte nicht ganz so nah heran
-  map.setView([51.6+(kiel[0]-51.6)*e,10.45+(kiel[1]-10.45)*e],targetZoom,{animate:false});
+  const hoehe=6+e*6.4,rest=(1-e)*2**(6-hoehe);
+  map.setView(L.CRS.EPSG3857.pointToLatLng(flugNach.add(flugVon.subtract(flugNach).multiplyBy(rest)),0),hoehe,{animate:false});
   map.invalidateSize({pan:false});
 }
 const hero=document.querySelector('.hero');
