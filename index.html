@@ -50,7 +50,8 @@ nav{background:#fff;border-bottom:3px solid #89cff0}nav a{color:#000}
 .wolke{position:absolute;width:160px;height:44px;border-radius:44px;background:#fff;left:-200px;animation:zieh 22s linear infinite}@keyframes zieh{to{left:110%}}
 .rad{position:absolute;bottom:22%;width:90px}.rad g{transform-origin:50px 50px;animation:spin 4s linear infinite}
 .konvoi{position:relative;height:130px;overflow:hidden;background:#fff;border-bottom:6px dashed #000}
-.konvoi .truck{translate:none;left:-310px;animation:zieh 15s linear infinite}
+.konvoi{content-visibility:auto;contain-intrinsic-size:auto 136px}
+.zug{--u:min(300px,50vw);position:absolute;left:0;bottom:4px;display:flex;align-items:flex-end;width:max-content;animation:zug 22s linear infinite;will-change:transform}@keyframes zug{from{transform:translateX(calc(-100%/var(--n)))}to{transform:none}}
 .lauf{overflow:hidden;white-space:nowrap;background:#89cff0;color:#000;font:800 clamp(3rem,9vw,6rem)/1.3 'Barlow Condensed',sans-serif}.lauf span{display:inline-block;animation:lauf 18s linear infinite}@keyframes lauf{to{translate:-50% 0}}
 .fort{position:fixed;left:0;bottom:env(safe-area-inset-bottom,0px);z-index:9;font-size:2rem;scale:-1 1;pointer-events:none}
 .cols>div{transition:transform .2s}
@@ -76,7 +77,7 @@ nav{background:#fff;border-bottom:3px solid #89cff0}nav a{color:#000}
 .einladung{background:#89cff0;color:#000;padding:10vh 6vw;text-align:center}.einladung p{max-width:60ch;margin:0 auto 1rem;font-size:1.2rem}.einladung .btn{margin:1rem .5rem 0}a.btn.hell{background:#fff;color:#000;animation:none}
 /* Echter LKW: lkw.webp, darüber liegen die Räder als eigene Bilder */
 .truck img{position:absolute;height:auto}.truck>img:first-child{position:static;width:100%;display:block}
-.konvoi .truck{width:min(300px,50vw);bottom:4px}.konvoi .rad-lkw{animation:spin 1.5s linear infinite}
+.konvoi .truck{position:relative;left:auto;bottom:auto;translate:none;animation:none;flex:none;width:calc(var(--u)*var(--f,1));margin-right:calc(var(--u)*.45)}.konvoi .rad-lkw{animation:spin 1.1s linear infinite}
 .fort .truck{width:150px}.fort .rad-lkw{rotate:var(--drehmini,0deg)}
 footer{background:#000;color:#fff;padding:2.5rem 6vw 7rem}footer p{max-width:90ch;margin:auto}
 /* Unterseite Verantwortung */
@@ -456,11 +457,11 @@ const FOTOS={
 // Mitarbeiter-LKWs: [Bildunterschrift, Beschreibung] zu mitarbeiter-1.jpg, mitarbeiter-2.jpg usw.
 const MITARBEITER=[
  ['Volvo von Jeremy','Volvo von hinten'],
- ['Stefan, unser Opa','DAF „Opa on Tour“ von hinten'],
- ['Patte','Mercedes mit Schriftzug Patte von hinten'],
- ['Geschäftsführer Philipp','Mercedes mit Schriftzug Philipp von hinten'],
- ['Inhaber Jeremy','Scania V8 von hinten'],
- ['Inhaber Kevin','LKW mit Schriftzug Kevin von hinten im Schnee']
+ ['DAF von Stefan, unserem Opa','DAF „Opa on Tour“ von hinten'],
+ ['Mercedes Actros von Patte','Mercedes mit Schriftzug Patte von hinten'],
+ ['Mercedes Actros von Geschäftsführer Philipp','Mercedes mit Schriftzug Philipp von hinten'],
+ ['Scania S 2016 von Inhaber Jeremy','Scania V8 von hinten'],
+ ['Scania R 2009 vom stellvertretenden Inhaber Kevin','Scania mit Schriftzug Kevin von hinten im Schnee']
 ];
 const tabs=document.getElementById('tabs'),gal=document.getElementById('galerie');
 ['Mitarbeiter-LKWs','Volvo','Scania','DAF','Mercedes'].forEach((n,i)=>{
@@ -522,9 +523,23 @@ const lkw=hero.querySelector('.truck');
  .forEach(([n,l,t,b])=>lkw.insertAdjacentHTML('beforeend',`<img class="rad-lkw" src="${n}.webp" alt="" style="left:${l}%;top:${t}%;width:${b}%">`));
 const h1=hero.querySelector('h1');
 h1.innerHTML=['Funk Transporte'].map((z,j)=>z.split(' ').map((w,k)=>'<b style="white-space:nowrap" aria-hidden="true">'+[...w].map((c,i)=>`<span style="animation-delay:${(j*14+k*5+i)*.06}s">${c}</span>`).join('')+'</b>').join(' ')).join('<br>');
+// Kolonne: Scania, Volvo, Mercedes und DAF hintereinander. f = Breite im Vergleich zum Scania, v = Seitenverhältnis,
+// raeder = Bild, Abstand links, Abstand oben, Breite (in Prozent vom LKW)
+const KOLONNE=[
+ {bild:'lkw-volvo.webp',name:'Volvo von Funk Transporte',f:1.477,v:'2020/509',raeder:[["rad-reifen",12.52,70.92,4.95],["rad-reifen",19.48,71.32,4.95],["rad-reifen",26.53,72.02,4.95],["rad-nabe",14.5,76.62,1.98],["rad-nabe",21.36,76.78,1.98],["rad-nabe",28.29,77.35,1.98],["rad-volvo-hinten",59.08,73.87,5.4],["rad-volvo-hinten",67.28,73.87,5.4],["rad-volvo-vorn",87.56,75.64,5.94]]},
+ {bild:'lkw-mercedes.webp',name:'Mercedes von Funk Transporte',f:1.475,v:'2152/516',raeder:[["rad-reifen",12.76,75.34,4.96],["rad-reifen",19.85,75.75,4.96],["rad-reifen",27.03,76.48,4.96],["rad-nabe",14.75,81.34,1.98],["rad-nabe",21.74,81.5,1.98],["rad-nabe",28.79,82.09,1.98],["rad-mercedes-hinten",62.36,76.16,5.2],["rad-mercedes-hinten",70.21,76.94,5.11],["rad-mercedes-vorn",90.06,75.78,5.39]]},
+ {bild:'lkw-daf.webp',name:'DAF von Funk Transporte',f:1.004,v:'2064/581',raeder:[["rad-reifen",6.89,73.23,7.26],["rad-reifen",16.55,73.23,7.26],["rad-reifen",26.16,73.39,7.26],["rad-nabe",9.84,80.1,2.94],["rad-nabe",19.44,80.26,2.94],["rad-nabe",29.05,80.42,2.94],["rad-daf-hinten",58.77,74.53,6.59],["rad-daf-vorn",86.68,75.73,6.4]]}
+];
+function kolonne(feld,start){
+ const wagen=[lkw.cloneNode(true),...KOLONNE.map(w=>{const d=document.createElement('div');d.className='truck';d.style.cssText=`--f:${w.f};aspect-ratio:${w.v}`;
+  d.innerHTML=`<img src="${w.bild}" alt="${w.name}">`+w.raeder.map(([n,l,t,b])=>`<img class="rad-lkw" src="${n}.webp" alt="" style="left:${l}%;top:${t}%;width:${b}%">`).join('');return d})];
+ const zug=document.createElement('div'),n=innerWidth>1700?3:2;zug.className='zug';zug.style.cssText=`--n:${n}`;
+ for(let k=0;k<n;k++)for(let i=0;i<4;i++){const c=wagen[(i+start)%4].cloneNode(true);if(k)c.setAttribute('aria-hidden','true');zug.append(c)}
+ feld.append(zug);
+}
 document.querySelectorAll('#start section.text').forEach((s,i)=>{
  if(i%2)return;const k=document.createElement('div');k.className='konvoi';
- [0,-5,-10].forEach(d=>{const c=lkw.cloneNode(true);c.style.animationDelay=d+'s';k.append(c)});s.before(k);
+ kolonne(k,i/2%4);s.before(k);
 });
 const marken='VOLVO • SCANIA • DAF • MERCEDES • '.repeat(4); // wird unten verdoppelt und läuft endlos
 document.getElementById('flotte').insertAdjacentHTML('beforebegin',`<div class="lauf"><span>${marken}${marken}</span></div>`);
@@ -562,7 +577,7 @@ tabs.addEventListener('click',markiere);markiere();
 const fort=document.createElement('div');fort.className='fort';fort.setAttribute('aria-hidden','true');
 fort.append(lkw.cloneNode(true));document.body.append(fort);
 const fahrt=document.querySelector('.fahrt'),start=document.getElementById('start'),seiten=['impressum','datenschutz','partner','fragen','verantwortung','news','events','auszeichnungen'];
-[0,-5,-10].forEach(d=>{const c=lkw.cloneNode(true);c.style.animationDelay=d+'s';document.getElementById('v-konvoi').append(c)});
+kolonne(document.getElementById('v-konvoi'),0);
 let ort=ruhig?0:-1,weg=0,laeuft=false; // ort: 0 = ganz links, 1 = rechts aus dem Bild gefahren
 function fahre(){
  const strecke=start.hidden?0:fahrt.offsetHeight-hero.offsetHeight;
