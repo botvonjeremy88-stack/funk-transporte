@@ -22,7 +22,7 @@ a.btn{background:#000;color:#fff;padding:.8rem 1.6rem;font-weight:600;text-decor
 @keyframes in{from{left:-40%}}
 .body{animation:bob .45s ease-in-out infinite alternate}@keyframes bob{to{translate:0 3px}}
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}@keyframes spin{to{rotate:360deg}}
-.zoom{height:300vh}
+.zoom{height:260vh}
 .stick{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow:hidden}
 #map{width:100%;height:100%;display:block}
 .stick h2{position:absolute;left:6vw;top:5vh;text-shadow:0 0 12px var(--bg)}
@@ -186,12 +186,13 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 .feuerwerk{position:absolute;left:0;top:0;width:100%;height:83%;pointer-events:none}
 /* größere Bereiche auf der Startseite */
-#fahren,#flotte,#chefs{max-width:1280px;padding-inline:5vw}#fahren h2,#flotte h2,#chefs h2{font-size:clamp(2.4rem,6.5vw,4.5rem)}
-#fahren h3,#chefs h3{font-size:clamp(1.8rem,2.6vw,2.2rem);margin-top:.5rem}#fahren p,#chefs p{font-size:1.2rem;line-height:1.5}
-#chefs .cols{grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}#flotte .tabs button{font-size:1.1rem;padding:.55rem 1.2rem}
-#flotte figcaption{font-size:2.2rem}#flotte #galerie:has(.klein){grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}#flotte .klein figcaption{font-size:1.8rem}
-#team{max-width:1240px}#team h2{font-size:clamp(2.4rem,6.5vw,4.5rem)}#team p{font-size:1.22rem;line-height:1.55}#team .gross{font-size:1.5rem}#team h3{font-size:1.8rem}
-@media(max-width:700px){#fahren p,#chefs p{font-size:1.2rem}#team p{font-size:1.15rem}#team .gross{font-size:1.4rem}#flotte .tabs button{font-size:1.1rem;padding:.6rem 1.1rem}}
+#fahren,#flotte,#chefs{max-width:1170px;padding-inline:5vw}#fahren h2,#flotte h2,#chefs h2{font-size:clamp(2.25rem,6vw,4.1rem)}
+#fahren h3,#chefs h3{font-size:clamp(1.7rem,2.4vw,2rem);margin-top:.5rem}#fahren p,#chefs p{font-size:1.12rem;line-height:1.5}
+#chefs .cols{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}#flotte .tabs button{font-size:1.05rem;padding:.5rem 1.15rem}
+#flotte figcaption{font-size:2rem}#flotte #galerie:has(.klein){grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}#flotte .klein figcaption{font-size:1.65rem}
+#team{max-width:1140px}#team h2{font-size:clamp(2.25rem,6vw,4.1rem)}#team p{font-size:1.13rem;line-height:1.55}#team .gross{font-size:1.38rem}#team h3{font-size:1.65rem}
+#stolz{max-width:1020px}#stolz h2{font-size:clamp(2.1rem,5.6vw,3.7rem)}#stolz p{font-size:.95em}
+@media(max-width:700px){#fahren p,#chefs p{font-size:1.1rem}#team p{font-size:1.08rem}#team .gross{font-size:1.3rem}#flotte .tabs button{font-size:1.05rem;padding:.6rem 1rem}}
 </style></head><body>
 
 <nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a></div></div><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div><a href="#partner">Partnerspeditionen</a></div></nav>
@@ -247,7 +248,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <div><img class="art" src="chef-kevin.jpg" width="1000" height="750" alt="Sattelzug von Kevin im Funk-Transporte-Design vor blauem Abendhimmel"><h3>Kevin</h3><p>Stellvertretender Inhaber und Gründer der Firma</p></div>
 </div></section>
 
-<section class="text"><h2>Darauf sind wir stolz</h2>
+<section class="text" id="stolz"><h2>Darauf sind wir stolz</h2>
 <div class="cols">
 <div><h3>2026</h3><p>Im Gründungsjahr der Funk Transporte haben wir unseren Fuhrpark auf 13 Fahrzeuge ausgebaut. Heute sind wir in drei eigenen Lackierungen unterwegs, verfügen über eigene Kipper und zählen 11 glückliche Mitarbeiter zu unserem Team.</p></div>
 <div><h3>Unser Ziel für 2027</h3><p>Wir wollen die Firma noch größer machen und mehr LKWs ins Team holen. Wir wünschen uns weiterhin ein gutes und angenehmes Miteinander. Erfolge wollen wir nicht planen, sondern einfach erleben.</p></div>
