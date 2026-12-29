@@ -1,0 +1,26 @@
+// Holt die laufenden Fahrten von SpedHub. Nur das, was auf der Website steht, wird gespeichert.
+import { appendFileSync, writeFileSync } from 'node:fs';
+// Mit Namen erscheint nur, wer zugestimmt hat (so steht es in der Datenschutzerklärung). Alle anderen: "Fahrer von Funk Transporte".
+// Namen wie bei SpedHub eintragen. Haben alle zugestimmt: const NAMEN = 'alle';
+const NAMEN = ['jerxmy03'];
+const darf = name => NAMEN === 'alle' || NAMEN.includes(name);
+
+const key = (process.env.SPEDHUB_KEY || '').trim();
+const ende = text => { console.log(text); process.exit(0); };
+if (!key) ende('SPEDHUB_KEY fehlt noch.');
+let r;
+try { r = await fetch('https://sped-hub.com/api/company/on-road', { headers: { 'X-Api-Key': key }, signal: AbortSignal.timeout(20000) }); }
+catch (e) { ende('::warning::SpedHub nicht erreichbar: ' + e.name); }
+if (!r.ok) ende('::warning::SpedHub antwortet mit ' + r.status);
+const d = await r.json().catch(() => null);
+if (!Array.isArray(d?.rows)) ende('::warning::Unerwartete Antwort von SpedHub');
+const zahl = x => (typeof x === 'number' && isFinite(x) ? x : null);
+const text = x => (typeof x === 'string' && x ? x.slice(0, 80) : null);
+const fahrer = d.rows.filter(f => !f.idle).map(f => ({
+  name: darf(f.name) ? text(f.name) : null,
+  fracht: text(f.cargo), tonnen: zahl(f.mass_t), von: text(f.from), nach: text(f.to),
+  prozent: zahl(f.progress), rest: zahl(f.remaining_km), ankunft: text(f.eta_at), pause: f.status === 'pause'
+}));
+writeFileSync('live.json', JSON.stringify({ stand: new Date().toISOString(), fahrer }));
+appendFileSync(process.env.GITHUB_OUTPUT, 'neu=ja\n');
+console.log(fahrer.length + ' Fahrer unterwegs');

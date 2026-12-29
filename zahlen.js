@@ -1,2 +1,2 @@
 // Zahlen von https://sped-hub.com/#/firmen/funk-transporte
-const ZAHLEN={km:99478,touren:88,mitarbeiter:11};
+const ZAHLEN={km:100031,touren:90,mitarbeiter:11};

@@ -1,0 +1,35 @@
+name: Live-Fahrten von SpedHub
+# Holt alle paar Minuten die laufenden Fahrten und legt sie als live.json im Zweig "live" ab.
+# Braucht das Geheimnis SPEDHUB_KEY (Settings > Secrets and variables > Actions).
+on:
+  schedule:
+    - cron: '3-59/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fahrten holen
+        id: holen
+        env:
+          SPEDHUB_KEY: ${{ secrets.SPEDHUB_KEY }}
+        run: node .github/live.mjs
+      - name: Ablegen
+        if: steps.holen.outputs.neu == 'ja'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mv live.json /tmp/live.json
+          git checkout --orphan live-neu
+          git rm -rfq --cached .
+          cp /tmp/live.json live.json
+          git add -f live.json
+          git commit -qm 'Live-Fahrten'
+          git push -qf origin HEAD:live
