@@ -138,13 +138,13 @@ a.btn.gruen{background:#12833a;color:#fff}a.btn.gruen:hover{background:#0c6a2d}
 #musik svg{width:24px;height:24px;fill:currentColor}#musik[aria-pressed=true]{background:#89cff0}#musik[aria-pressed=true] .aus{display:none}#musik:focus-visible{outline:4px solid #2d8fc4;outline-offset:3px}
 @media(max-width:700px){#musik{right:10px;bottom:calc(152px + env(safe-area-inset-bottom,0px));padding:0;width:46px;justify-content:center}#musik span{display:none}}
 /* Live unterwegs */
-.live{background:#000;color:#fff;padding:0 6vw;margin:0;border:0}#live{background:none;border:0;margin:0;padding:0;color:#fff;max-width:none;box-shadow:none}.live summary{display:flex;align-items:center;gap:.8rem;max-width:1100px;margin:auto;min-height:72px;padding:.8rem 0;cursor:pointer;list-style:none;font:800 clamp(1.5rem,4vw,2.1rem)/1.1 'Barlow Condensed',sans-serif}
-.live summary::-webkit-details-marker{display:none}#live summary{padding-right:3rem;position:relative;box-sizing:border-box}#live summary::before,#live summary::after{background:#89cff0;right:.4rem}
-.live summary i{width:14px;height:14px;border-radius:50%;background:#777;flex:none}.live .an summary i{background:#3ddc6b;animation:livepuls 1.8s infinite}@keyframes livepuls{50%{opacity:.35}}
-.live summary:focus-visible{outline:3px solid #89cff0;outline-offset:4px}
-#live-liste{max-width:1100px;margin:auto;padding-bottom:1.6rem}#live-liste>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.2fr);gap:.4rem 2rem;padding:1.1rem 0;border-top:1px solid #444}
-#live-liste b{display:block;font-size:1.25rem;line-height:1.3;overflow-wrap:anywhere}#live-liste span{display:block;color:#c9d3d8;font-size:1rem}#live-liste p{margin:0;padding:1rem 0 0;border-top:1px solid #444;color:#c9d3d8;font-size:1rem}
-.live .fahrt{height:8px;background:#333;margin:.55rem 0 .3rem;border-radius:4px;overflow:hidden}.live .fahrt i{display:block;height:100%;background:#89cff0}
+.live{background:#89cff0;color:#000;padding:0 6vw;margin:0;border:0}#live{background:none;border:0;margin:0;padding:0;color:#000;max-width:none;box-shadow:none}.live summary{display:flex;align-items:center;gap:.8rem;max-width:1100px;margin:auto;min-height:72px;padding:.8rem 0;cursor:pointer;list-style:none;font:800 clamp(1.5rem,4vw,2.1rem)/1.1 'Barlow Condensed',sans-serif}
+.live summary::-webkit-details-marker{display:none}#live summary{padding-right:3rem;position:relative;box-sizing:border-box}#live summary::before,#live summary::after{background:#000;right:.4rem}#live summary,#live[open] summary,#live summary:hover{background:none;color:#000}
+.live summary i{width:14px;height:14px;border-radius:50%;background:#5b7c8c;flex:none}.live .an summary i{background:#0b7a2f;animation:livepuls 1.8s infinite}@keyframes livepuls{50%{opacity:.35}}
+.live summary:focus-visible{outline:3px solid #000;outline-offset:4px}
+#live-liste{max-width:1100px;margin:auto;padding-bottom:1.6rem}#live-liste>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.2fr);gap:.4rem 2rem;padding:1.1rem 0;border-top:1px solid #0005}
+#live-liste b{display:block;font-size:1.25rem;line-height:1.3;overflow-wrap:anywhere}#live-liste span{display:block;color:#10262f;font-size:1rem}#live-liste p{margin:0;padding:1rem 0 0;border-top:1px solid #0005;color:#10262f;font-size:1rem}
+.live .fahrt{height:10px;background:#dfe5e8;margin:.55rem 0 .3rem;border-radius:4px;overflow:hidden}.live .fahrt i{display:block;height:100%;background:#000}
 @media(max-width:700px){#live-liste>div{grid-template-columns:1fr;gap:.7rem}}
 /* Impressum und Datenschutz */
 .recht{max-width:880px}.recht h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:2.6rem 0 .6rem}.recht h2:first-child{margin-top:0}.recht p+p{margin-top:.8rem}.recht a{color:inherit;font-weight:600;overflow-wrap:anywhere}.recht ul{padding-left:1.3rem}.recht li{margin:.3rem 0}
@@ -178,7 +178,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 
-<nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#touren">Touren</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a></div></div><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div><a href="#partner">Partnerspeditionen</a></div></nav>
+<nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a></div></div><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div><a href="#partner">Partnerspeditionen</a></div></nav>
 <main id="start">
 <div class="fahrt"><header class="hero">
 <h1 aria-label="Funk Transporte">Funk Transporte</h1>
@@ -214,15 +214,6 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 </div></section>
 
 <div class="motto"><p>Jeder Kilometer ist für uns eine Meile nach vorn.</p></div>
-
-<section class="text" id="touren"><h2>Von Island bis Griechenland</h2>
-<div class="cols">
-<div><img class="art" src="scania.jpg" width="1600" height="900" alt="Scania von Funk Transporte auf einer verschneiten Straße"><h3>Bei jedem Wetter unterwegs</h3><p>Ob Schnee, Regen oder strahlende Sonne: Wenn die Ladung wartet, rollen wir los.</p></div>
-<div class="lesen"><p class="gross">Zu Hause sind wir in Kiel, unterwegs sind wir überall.</p>
-<p>Besonders oft zieht es uns nach Island. Einsame Straßen, raue Landschaft und dieses Gefühl, dass hinter der nächsten Kurve schon wieder etwas Neues wartet: Davon bekommen wir nicht genug.</p>
-<p>Und wenn uns nach Wärme ist, geht es runter nach Griechenland. Sonne auf der Scheibe, das Meer neben der Straße und gute Laune im Funk, so darf eine Tour gern aussehen.</p>
-<p>Dazwischen liegt ganz Europa, und auch da kennen wir so manche Straße. Am schönsten ist es aber, wenn man die Strecke nicht allein fährt.</p></div>
-</div></section>
 
 <section class="text" id="fahren"><h2>Was wir fahren</h2>
 <div class="cols">
@@ -428,12 +419,13 @@ document.querySelectorAll('[data-z]').forEach(b=>io.observe(b));
 const LIVE='https://raw.githubusercontent.com/botvonjeremy88-stack/funk-transporte/live/live.json';
 const liveEl=(t,x,...k)=>{const e=document.createElement(t);if(x)e.textContent=x;e.append(...k.filter(Boolean));return e};
 function liveZeigen(d){
+ if(d.zahlen&&Object.keys(ZAHLEN).some(k=>d.zahlen[k]&&d.zahlen[k]!==ZAHLEN[k])){Object.assign(ZAHLEN,d.zahlen);document.querySelectorAll('[data-z]').forEach(b=>{if(b.textContent!=='–')b.textContent=ZAHLEN[b.dataset.z].toLocaleString('de-DE')});ziele()}
  const box=document.getElementById('live'),liste=document.getElementById('live-liste'),titel=document.getElementById('live-titel');
  const alt=Date.now()-new Date(d.stand)>6e6,f=alt?[]:d.fahrer,uhr=s=>new Date(s).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr',n=x=>x.toLocaleString('de-DE',{maximumFractionDigits:1});
  box.classList.toggle('an',f.length>0);
  titel.textContent=f.length?`Live: ${f.length} Fahrer unterwegs`:'Live unterwegs';
  liste.replaceChildren(...f.map(x=>{
-  const teile=[x.rest!=null&&`noch ${n(Math.round(x.rest))} km`,x.pause?'macht Pause':x.ankunft&&`Ankunft etwa ${uhr(x.ankunft)}`].filter(Boolean).join(', ');
+  const teile=[x.rest!=null&&`noch ${n(Math.round(x.rest))} km`,x.pause?'macht Pause':new Date(x.ankunft)>Date.now()&&`Ankunft etwa ${uhr(x.ankunft)}`].filter(Boolean).join(', ');
   const z=liveEl('div','',liveEl('div','',liveEl('span','Fahrer'),liveEl('b',x.name||'Fahrer von Funk Transporte')),
    liveEl('div','',liveEl('span','Strecke'),liveEl('b',x.nach?`${x.von||'?'} → ${x.nach}`:x.von||'Freie Fahrt')),
    liveEl('div','',liveEl('span','Ladung'),liveEl('b',x.fracht?x.fracht+(x.tonnen?`, ${n(x.tonnen)} t`:''):'Leerfahrt')));
@@ -586,7 +578,8 @@ document.getElementById('a-anzahl').textContent=AUSZEICHNUNGEN.anzahl;document.g
 document.getElementById('a-stand').textContent='Auszeichnungen von SpedHub, Stand '+tag(AUSZEICHNUNGEN.stand);
 document.getElementById('a-liste').innerHTML=AUSZEICHNUNGEN.liste.map(([t,x,d])=>`<div><h3>${sauber(t)}</h3><p>${sauber(x)}</p><time datetime="${d}">${tag(d)}</time></div>`).join('');
 // Nächstes Ziel rechnet sich aus den aktuellen Zahlen in zahlen.js
-document.getElementById('a-ziele').innerHTML=[['Kilometer',ZAHLEN.km,[1e5,25e4,5e5,1e6,25e5,5e6,1e7]],['Touren',ZAHLEN.touren,[100,250,500,1000,2500,5000,1e4]]].map(([n,w,z])=>{const ziel=z.find(x=>x>w)??w,f=x=>x.toLocaleString('de-DE');return `<div class="ziel-zeile"><p><span>${f(ziel)} ${n}</span><span>${f(w)} geschafft</span></p><div class="balken"><i style="width:${Math.min(100,w/ziel*100)}%"></i></div></div>`}).join('');
+const ziele=()=>document.getElementById('a-ziele').innerHTML=[['Kilometer',ZAHLEN.km,[1e5,25e4,5e5,1e6,25e5,5e6,1e7]],['Touren',ZAHLEN.touren,[100,250,500,1000,2500,5000,1e4]]].map(([n,w,z])=>{const ziel=z.find(x=>x>w)??w,f=x=>x.toLocaleString('de-DE');return `<div class="ziel-zeile"><p><span>${f(ziel)} ${n}</span><span>${f(w)} geschafft</span></p><div class="balken"><i style="width:${Math.min(100,w/ziel*100)}%"></i></div></div>`}).join('');
+ziele();
 markiere();
 
 // Fenster „Jetzt bewerben“ mit HaulMP und SpedHub
