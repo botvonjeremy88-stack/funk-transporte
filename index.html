@@ -22,7 +22,7 @@ a.btn{background:#000;color:#fff;padding:.8rem 1.6rem;font-weight:600;text-decor
 @keyframes in{from{left:-40%}}
 .body{animation:bob .45s ease-in-out infinite alternate}@keyframes bob{to{translate:0 3px}}
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}@keyframes spin{to{rotate:360deg}}
-.zoom{height:180vh}
+.zoom{height:215vh}
 .stick{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow:hidden}
 #map{width:100%;height:100%;display:block}
 .stick h2{position:absolute;left:6vw;top:5vh;text-shadow:0 0 12px var(--bg)}
@@ -496,21 +496,25 @@ function zeigeOrte(){
 }
 let ortTimer;map.on('moveend',()=>{clearTimeout(ortTimer);ortTimer=setTimeout(zeigeOrte,60)});zeigeOrte();
 
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const z=document.getElementById('zoom'),cap=document.getElementById('cap');
 const kiel=[54.3233,10.1228];
-let lastProgress=-1;
+let lastProgress=-1,karteStand=-1,karteLaeuft=0;
 function draw(){
   if(document.getElementById('start').hidden)return;
-  const p=Math.min(1,Math.max(0,-z.getBoundingClientRect().top/(z.offsetHeight-innerHeight)));
+  const r=z.getBoundingClientRect(),ziel=Math.min(1,Math.max(0,-r.top/(z.offsetHeight-innerHeight)));
+  // Karte gleitet dem Mausrad weich hinterher, statt bei jeder Raste zu springen
+  if(karteStand<0||ruhig||r.bottom<0||r.top>innerHeight)karteStand=ziel;else karteStand+=(ziel-karteStand)*.16;
+  if(Math.abs(ziel-karteStand)<.002)karteStand=ziel;else if(!karteLaeuft){karteLaeuft=1;requestAnimationFrame(()=>{karteLaeuft=0;draw()})}
+  const p=karteStand;
   const e=p*p*(3-2*p);
-  if(Math.abs(p-lastProgress)<.008)return;
+  if(Math.abs(p-lastProgress)<(p===ziel?1e-6:.003))return;
   lastProgress=p;
   cap.textContent=p<.4?'Deutschland im Überblick …':p<.85?'… weiter in den Norden …':'… willkommen in Kiel.';
   const targetZoom=6+e*(strassen?7:4.5); // ohne Straßenkarte nicht ganz so nah heran
   map.setView([51.1+(kiel[0]-51.1)*e,10.45+(kiel[1]-10.45)*e],targetZoom,{animate:false});
   map.invalidateSize({pan:false});
 }
-const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const hero=document.querySelector('.hero');
 // Lichtgruß beim Öffnen: erst starten, wenn beide Bilder geladen sind
 {const aus=document.createElement('div');aus.className='aus';hero.prepend(aus);
