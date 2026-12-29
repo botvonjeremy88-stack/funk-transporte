@@ -123,11 +123,11 @@ details p{padding:1rem 1.1rem 1.2rem}details p+ol,details ol+p{padding-top:0}det
 .faq-ende{background:#000;color:#fff;text-align:center;padding:10vh 6vw}.faq-ende p{font-size:1.2rem;margin-bottom:1.6rem}
 /* Startbild: unsere LKWs bei Nacht, steht direkt auf der Straße */
 .hero{padding-top:4vh}
-.hero::before,.hero .aus{--bild:url(startbild-gross.webp);content:"";position:absolute;left:0;right:0;bottom:17%;aspect-ratio:1600/671;max-height:83%;width:100%;background:var(--bild) center bottom/cover;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.hero::before,.hero .aus{--bild:url(startbild-gross.webp);content:"";position:absolute;left:0;right:0;bottom:clamp(2%,100% - 41.94vw,9%);aspect-ratio:1600/671;max-height:98%;width:100%;background:var(--bild) center top/cover;-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
 .hero h1{font-size:clamp(2.7rem,min(8.5vw,13vh),7rem)}.hero p{max-width:none;margin:.5rem 0 .9rem;font-weight:600}
-@media(max-width:900px){.hero::before,.hero .aus{aspect-ratio:auto;height:47%;background-position:36% bottom}.hero p{max-width:36ch}}
+@media(max-width:900px){.hero::before,.hero .aus{aspect-ratio:auto;height:48%;bottom:12%;background-position:36% bottom}.hero p{max-width:36ch}}
 @media(max-height:760px) and (min-width:901px){.hero{padding-top:3vh}.hero h1{font-size:4rem}.hero p{margin:.2rem 0 .6rem}
-.hero::before,.hero .aus{aspect-ratio:auto;height:78%;--b:calc((100svh - 3.36rem)*1.86);background:linear-gradient(90deg,#05070f calc(100% - var(--b)),transparent calc(100% - var(--b) + 170px)),var(--bild) right bottom/auto 100% no-repeat}}
+.hero::before,.hero .aus{aspect-ratio:auto;height:88%;bottom:9%;--b:calc((100svh - 3.36rem)*2.098);background:linear-gradient(90deg,#05070f calc(100% - var(--b)),transparent calc(100% - var(--b) + 170px)),var(--bild) right bottom/auto 100% no-repeat}}
 @media(min-width:901px) and (min-height:761px){.hero p{max-width:37ch;line-height:1.4}}
 /* Partnerspeditionen */
 .p-bild{display:block;width:100%;height:auto;max-height:calc(100svh - 3.36rem);object-fit:cover}.p-kopf{background:#000;color:#fff;padding:7vh 6vw}.p-kopf>div{width:100%;max-width:1000px;margin:0 auto}.p-kopf h1{font-size:clamp(2.9rem,9vw,7rem);text-shadow:0 3px 18px #000}.p-kopf p{font-size:1.35rem;line-height:1.5;margin-top:.8rem;text-shadow:0 2px 8px #000}
@@ -184,6 +184,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 .fort .truck{bottom:3px;left:0;translate:none;animation:none;transform:translateX(var(--mini,0))}
 .stick .leaflet-bottom{margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.feuerwerk{position:absolute;left:0;top:0;width:100%;height:83%;pointer-events:none}
 /* größere Bereiche auf der Startseite */
 #fahren,#flotte,#chefs{max-width:1560px;padding-inline:4vw}#fahren h2,#flotte h2,#chefs h2{font-size:clamp(2.6rem,7vw,5.2rem)}
 #fahren h3,#chefs h3{font-size:clamp(1.9rem,3vw,2.6rem);margin-top:.6rem}#fahren p,#chefs p{font-size:1.3rem;line-height:1.5}
@@ -548,6 +549,40 @@ const hero=document.querySelector('.hero');
 {const aus=document.createElement('div');aus.className='aus';hero.prepend(aus);
  const da=b=>{const i=new Image();i.src=b;return i.decode()};
  Promise.all([da('startbild-gross.webp'),da('startbild-licht-aus.webp')]).then(()=>{aus.onanimationend=()=>aus.remove();aus.classList.add('gruss')},()=>aus.remove())}
+
+// Silvester-Feuerwerk hinter den Dächern im Titelbild: läuft jedes Jahr von selbst vom 29. Dezember bis einschließlich 1. Januar
+{const heute=new Date(),mo=heute.getMonth(),ta=heute.getDate();
+ if(mo===11&&ta>=29||mo===0&&ta===1){
+ const f=document.createElement('canvas'),c=f.getContext('2d');f.className='feuerwerk';f.setAttribute('aria-hidden','true');hero.querySelector('h1').before(f);
+ // Dachkante im Titelbild (Bild ist hier 2576 breit), darunter wird nichts gemalt
+ const DACH=[0,-20,125,-20,125,180,225,180,230,45,340,45,345,185,460,185,460,-5,625,-5,625,25,810,58,900,42,1040,10,1190,68,1190,128,1225,108,1330,88,1450,128,1455,163,1520,145,2110,288,2110,400,2240,400,2305,290,2400,235,2505,275,2515,410,2576,410];
+ const FARBEN=['#ffd36b','#ff5a4d','#6ec6ff','#ffffff','#7dff9a','#d98cff','#ff9d3c'];
+ let W=0,H=0,dach,funken=[],raketen=[],naechste=0,letzte=0,an=false,sichtbar=true;
+ const masse=()=>{W=hero.clientWidth;H=hero.clientHeight;const d=Math.min(1.5,devicePixelRatio||1);f.width=W*d;f.height=H*.83*d;c.setTransform(d,0,0,d,0,0);
+  // gleiche Lage wie das Titelbild im CSS
+  const flach=innerHeight<=760&&innerWidth>=901,schmal=innerWidth<=900,voll=W*671/1600,unten=flach?H*.09:schmal?H*.12:Math.max(H*.02,Math.min(H-voll,H*.09)),h=flach?H*.88:schmal?H*.48:Math.min(voll,H*.98),s=flach?h/1342:Math.max(W/3200,h/1342),x=flach?W-3200*s:(W-3200*s)*(schmal?.36:.5),oben=H-unten-h,y=schmal?H-unten-1342*s:oben,k=s*3200/2576;
+  dach=new Path2D();dach.moveTo(-9,-9);dach.lineTo(-9,y);for(let i=0;i<DACH.length;i+=2)dach.lineTo(x+DACH[i]*k,y+DACH[i+1]*k);dach.lineTo(W+9,y+410*k);dach.lineTo(W+9,-9);dach.closePath()};
+ const zufall=(a,b)=>a+Math.random()*(b-a);
+ const knall=(x,y,fa)=>{const n=ruhig?56:W<700?56:96,g=zufall(.75,1.2)*Math.min(W*1.1,H)*.36,ring=Math.random()<.25;
+  for(let i=0;i<n;i++){const w=i/n*6.283+zufall(-.06,.06),v=g*(ring?1:Math.sqrt(zufall(.12,1)));funken.push({x,y,vx:Math.cos(w)*v,vy:Math.sin(w)*v,t:0,d:zufall(1.3,2.1),f:Math.random()<.16?'#fff':fa})}
+  if(!ruhig)funken.push({x,y,licht:g*1.1,t:0,d:.55,f:fa})};
+ const bild=jetzt=>{if(!sichtbar||document.hidden){an=false;return}
+  const dt=Math.min(.05,(jetzt-letzte)/1000);letzte=jetzt;
+  if(jetzt>naechste){naechste=jetzt+(ruhig?2600:zufall(600,1300));const x=W*(Math.random()<.7?zufall(.45,.95):zufall(.06,.45)),y=H*zufall(.07,W<=900?.42:.22),fa=FARBEN[Math.random()*FARBEN.length|0];
+   if(ruhig)knall(x,y,fa);else raketen.push({x:x+zufall(-40,40),y:H*.6,zx:x,zy:y,t:0,sx:0,f:fa})}
+  c.clearRect(0,0,W,H);c.save();c.clip(dach);c.globalCompositeOperation='lighter';c.lineCap='round';
+  raketen=raketen.filter(r=>{r.t+=dt/.8;if(r.t>=1){knall(r.zx,r.zy,r.f);return false}
+   const o=q=>{q=Math.max(0,q);const e=1-(1-q)*(1-q);return[r.x+(r.zx-r.x)*e,r.y+(r.zy-r.y)*e]},a=o(r.t),b=o(r.t-.07);c.globalAlpha=.8;c.strokeStyle='#ffe2a8';c.lineWidth=2;c.beginPath();c.moveTo(...b);c.lineTo(...a);c.stroke();return true});
+  funken=funken.filter(p=>{p.t+=dt;const q=p.t/p.d;if(q>=1)return false;
+   if(p.licht){const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,p.licht);g.addColorStop(0,p.f);g.addColorStop(1,'transparent');c.globalAlpha=.3*(1-q);c.fillStyle=g;c.fillRect(p.x-p.licht,p.y-p.licht,p.licht*2,p.licht*2);return true}
+   const ort=t=>{t=Math.max(0,t);const e=(1-Math.exp(-2.6*t))/1.5;return[p.x+p.vx*e,p.y+p.vy*e+26*t*t]},a=ort(p.t),b=ort(p.t-.16);
+   c.globalAlpha=Math.min(1,1.7*(1-q))*(q>.6&&!ruhig?zufall(.4,1):1)*(ruhig?.8:1);c.strokeStyle=p.f;c.lineWidth=2.8*(1-q*.5);c.beginPath();c.moveTo(...b);c.lineTo(...a);c.stroke();return true});
+  c.restore();requestAnimationFrame(bild)};
+ const los=()=>{if(an||!sichtbar||document.hidden)return;an=true;letzte=performance.now();requestAnimationFrame(bild)};
+ masse();addEventListener('resize',masse);document.addEventListener('visibilitychange',los);
+ new IntersectionObserver(e=>{sichtbar=e[0].isIntersecting;los()}).observe(hero.parentElement);
+ naechste=performance.now()+2200;los();
+}}
 
 const lkw=hero.querySelector('.truck');
 // Räder: Bild, Abstand links, Abstand oben, Breite (alles in Prozent vom LKW)
