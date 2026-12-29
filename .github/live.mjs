@@ -1,8 +1,8 @@
 // Holt die laufenden Fahrten von SpedHub. Nur das, was auf der Website steht, wird gespeichert.
 import { appendFileSync, writeFileSync } from 'node:fs';
 // Mit Namen erscheint nur, wer zugestimmt hat (so steht es in der Datenschutzerklärung). Alle anderen: "Fahrer von Funk Transporte".
-// Namen wie bei SpedHub eintragen. Haben alle zugestimmt: const NAMEN = 'alle';
-const NAMEN = ['jerxmy03'];
+// Namen wie bei SpedHub eintragen.
+const NAMEN = 'alle'; // 29.12.2026: alle Fahrer haben laut Jeremy zugestimmt
 const darf = name => NAMEN === 'alle' || NAMEN.includes(name);
 
 const key = (process.env.SPEDHUB_KEY || '').trim();
