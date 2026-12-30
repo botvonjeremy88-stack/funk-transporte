@@ -114,8 +114,22 @@ nav .menue>button::after{margin:0 .3rem .2rem 0}nav button.aktiv,.liste>a[aria-c
 .leer{background:#fff;border:3px dashed #89cff0;padding:2rem}.leer b{font:800 1.8rem/1.1 'Barlow Condensed',sans-serif;display:block;margin-bottom:.4rem}
 .ziel-zeile{margin-top:1.6rem}.ziel-zeile p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;font-weight:600}.balken{height:22px;background:#fff;border:2px solid #000;margin-top:.4rem}.balken i{display:block;height:100%;background:#89cff0}.stand{margin-top:1.5rem;font-size:1rem}
 /* Galerie */
-.g-bild{margin:0}.g-bild+.g-bild{margin-top:3.5rem}.g-bild img{width:100%;height:auto;display:block}.g-bild img+img{margin-top:1.25rem}
-.g-bild figcaption{border-top:4px solid #89cff0;padding-top:.7rem;font:400 1.15rem/1.5 Barlow,sans-serif}.g-bild b,.g-bild span{display:block}.g-bild b{font:800 clamp(1.6rem,3vw,2rem)/1.15 'Barlow Condensed',sans-serif;margin-bottom:.3rem}
+#bildergalerie{background:#070c14;color:#fff}
+.g-kopf{position:relative;overflow:hidden;height:min(41.87vw,calc(100svh - 3.36rem));min-height:min(440px,62svh);background:#8f9bb0}
+.g-kopf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;transform-origin:52% 58%;animation:g-zoom 26s ease-in-out infinite alternate}@keyframes g-zoom{to{transform:scale(1.09)}}
+.g-kopf::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,#070c1480 78%,#070c14)}
+.g-kopf canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.g-titel{position:absolute;z-index:2;left:6vw;right:6vw;bottom:clamp(1.2rem,4vh,3rem)}.g-titel h1{font-size:clamp(3.4rem,10vw,8.5rem);text-shadow:0 4px 26px #000a}.g-titel p{font-size:clamp(1.1rem,1.7vw,1.45rem);line-height:1.4;margin-top:.7rem;text-shadow:0 2px 10px #000}
+.g-titel h1 span{display:inline-block;animation:g-hoch .9s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*70ms + .15s)}@keyframes g-hoch{from{opacity:0;transform:translateY(70px) rotate(7deg)}}
+.g-titel::before{content:"";display:block;width:110px;height:6px;background:#89cff0;margin-bottom:1rem;transform-origin:left;animation:g-strich .9s .1s cubic-bezier(.2,.8,.2,1) both}@keyframes g-strich{from{transform:scaleX(0)}}
+.g-titel p{animation:g-da 1s .8s both}@keyframes g-da{from{opacity:0}}
+#galerie-liste{max-width:1320px;padding:clamp(3rem,9vh,6rem) 6vw clamp(4rem,12vh,8rem)}
+.g-bild{margin:0;display:grid;grid-template-columns:repeat(12,1fr)}.g-bild+.g-bild{margin-top:clamp(5rem,14vh,9rem)}
+.g-bild img{grid-column:1/-1;width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 18px 50px #000c;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}.g-bild img+img{margin-top:1rem}
+@media(hover:hover){.g-bild img:hover{transform:scale(1.025);box-shadow:0 0 0 3px #89cff0,0 0 60px #2d8fc499;position:relative;z-index:2}}
+@media(min-width:800px){.g-bild img:nth-of-type(odd):not(:only-of-type){grid-column:1/11}.g-bild img:nth-of-type(even){grid-column:3/-1}.g-bild img+img{margin-top:-3.5rem}}
+.g-bild figcaption{grid-column:1/-1;margin-top:1.8rem;padding:0 0 0 1.4rem;border-left:6px solid #89cff0;font:400 1.2rem/1.55 Barlow,sans-serif}.g-bild b,.g-bild span{display:block}.g-bild b{font:800 clamp(1.9rem,4.2vw,3.3rem)/1.05 'Barlow Condensed',sans-serif;color:#89cff0;margin-bottom:.6rem}
+@media(min-width:800px){.g-bild figcaption{grid-column:3/-1;margin-top:2.4rem}}
 /* Häufige Fragen */
 .faq>div{align-items:start}.faq img{aspect-ratio:16/10;object-fit:cover}
 .faq img[src="kuehler.jpg"]{aspect-ratio:auto}
@@ -322,7 +336,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 </main>
 
 <main id="bildergalerie" hidden>
-<header class="v-kopf"><h1>Galerie</h1><p>Unsere schönsten Bilder von unterwegs. Tipp auf ein Bild, dann siehst du es groß.</p></header>
+<header class="g-kopf"><img src="galerie-banner.webp" width="2560" height="1072" alt="Scania V8 von Funk Transporte mit Kipper auf einer verschneiten Bergstraße, die Sonne steht tief über den Bergen"><canvas aria-hidden="true"></canvas><div class="g-titel"><h1 aria-label="Galerie"><span aria-hidden="true" style="--i:0">G</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">l</span><span aria-hidden="true" style="--i:3">e</span><span aria-hidden="true" style="--i:4">r</span><span aria-hidden="true" style="--i:5">i</span><span aria-hidden="true" style="--i:6">e</span></h1><p>Unsere schönsten Bilder von unterwegs.</p></div></header>
 <section class="seite" id="galerie-liste"></section>
 </main>
 
@@ -734,6 +748,25 @@ const ziele=()=>document.getElementById('a-ziele').innerHTML=[['Kilometer',ZAHLE
 ziele();
 // Galerie: Bilder und Unterschriften stehen in inhalte.js
 document.getElementById('galerie-liste').innerHTML=GALERIE.map(g=>`<figure class="g-bild">${g.bilder.map(b=>`<img src="${sauber(b.datei)}" alt="${sauber(b.alt)}" width="${+b.breite}" height="${+b.hoehe}" loading="lazy">`).join('')}<figcaption><b>${sauber(g.titel)}</b>${g.zeilen.map(z=>`<span>${sauber(z)}</span>`).join('')}</figcaption></figure>`).join('');
+// Bilder und Text gleiten beim Scrollen herein. Ohne Animationen im System blenden sie nur sanft ein.
+const gZeig=new IntersectionObserver(es=>es.forEach(e=>{
+ const el=e.target;if(!e.isIntersecting)return;gZeig.unobserve(el);el.style.opacity='';
+ const x=el.matches('figcaption')?0:el.matches('img:nth-of-type(even)')?90:-90;
+ el.animate([{opacity:0,transform:ruhig?'none':x?`translateX(${x}px) rotate(${x/45}deg)`:'translateY(50px)'},{opacity:1,transform:'none'}],{duration:1000,easing:'cubic-bezier(.2,.8,.2,1)'});
+}),{threshold:.12});
+document.querySelectorAll('.g-bild>*').forEach(el=>{el.style.opacity=0;gZeig.observe(el)});
+// Leichter Schneefall im Banner, läuft nur solange man ihn sieht
+{const kopf=document.querySelector('.g-kopf'),cv=kopf.querySelector('canvas'),c=cv.getContext('2d');let W=0,H=0,an=false,da=false,vor=0;
+ const flocken=Array.from({length:ruhig?40:innerWidth<700?60:120},()=>({x:Math.random(),y:Math.random(),t:Math.random(),w:Math.random()*6.28}));
+ const masse=()=>{const d=Math.min(2,devicePixelRatio||1);W=kopf.clientWidth;H=kopf.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
+ const schnei=jetzt=>{if(!da||document.hidden){an=false;return}
+  const dt=Math.min(.05,(jetzt-vor)/1000)*(ruhig?.5:1);vor=jetzt;c.clearRect(0,0,W,H);c.fillStyle='#fff';
+  for(const f of flocken){f.w+=dt;f.y+=dt*(26+f.t*62)/H;f.x+=dt*(10+f.t*16+Math.sin(f.w)*14)/W;if(f.y>1.02){f.y=-.02;f.x=Math.random()}if(f.x>1.02)f.x=-.02;
+   c.globalAlpha=.35+f.t*.55;c.beginPath();c.arc(f.x*W,f.y*H,1+f.t*2.3,0,6.283);c.fill()}
+  requestAnimationFrame(schnei)};
+ const start=()=>{if(an||!da||document.hidden)return;an=true;vor=performance.now();requestAnimationFrame(schnei)};
+ new ResizeObserver(masse).observe(kopf);document.addEventListener('visibilitychange',start);
+ new IntersectionObserver(e=>{da=e.at(-1).isIntersecting;start()}).observe(kopf)}
 markiere();
 
 // Fenster „Jetzt bewerben“ mit HaulMP und SpedHub
