@@ -130,6 +130,29 @@ nav .menue>button::after{margin:0 .3rem .2rem 0}nav button.aktiv,.liste>a[aria-c
 @media(min-width:800px){.g-bild img:nth-of-type(odd):not(:only-of-type){grid-column:1/11}.g-bild img:nth-of-type(even){grid-column:3/-1}.g-bild img+img{margin-top:-3.5rem}}
 .g-bild figcaption{grid-column:1/-1;margin-top:1.8rem;padding:0 0 0 1.4rem;border-left:6px solid #89cff0;font:400 1.2rem/1.55 Barlow,sans-serif}.g-bild b,.g-bild span{display:block}.g-bild b{font:800 clamp(1.9rem,4.2vw,3.3rem)/1.05 'Barlow Condensed',sans-serif;color:#89cff0;margin-bottom:.6rem}
 @media(min-width:800px){.g-bild figcaption{grid-column:3/-1;margin-top:2.4rem}}
+/* Games */
+#games{background:#070c14;color:#fff}.s-kopf{position:relative;height:clamp(250px,40vh,400px);background:radial-gradient(circle at 78% 20%,#2d8fc4aa,transparent 46%),radial-gradient(circle at 20% 110%,#143a66,transparent 60%),#070c14;overflow:hidden}
+#s-konvoi{background:#101a29}
+.s-liste{max-width:1320px;margin:auto;padding:clamp(3rem,8vh,5rem) 6vw clamp(5rem,12vh,8rem);display:grid;grid-template-columns:repeat(6,1fr);gap:1.6rem}
+.s-karte{grid-column:span 2;display:flex;flex-direction:column;padding:0;text-align:left;font:inherit;color:#fff;background:#101a29;border:2px solid #1f3650;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}.s-karte:nth-child(-n+2){grid-column:span 3}
+.s-karte:hover,.s-karte:focus-visible{transform:translateY(-6px);border-color:#89cff0;box-shadow:0 0 44px #2d8fc488;outline:0}
+.s-bild{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;background:#0b1422}.s-bild img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.s-karte:hover img{transform:scale(1.06)}
+.s-bild i{position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:50%;background:#89cff0e6;transition:transform .3s}.s-bild i::after{content:"";position:absolute;left:29px;top:21px;border-left:24px solid #000;border-block:16px solid transparent}.s-karte:hover i{transform:scale(1.15)}
+.s-info{display:flex;flex-direction:column;flex:1;padding:1.1rem 1.3rem 1.3rem}.s-info b{font:800 1.9rem/1.1 'Barlow Condensed',sans-serif;color:#89cff0;margin-bottom:.4rem}.s-info span{line-height:1.45}.s-info em{font-style:normal;font-weight:600;margin-top:auto;padding-top:.8rem;color:#ffd36b}
+@media(max-width:960px){.s-liste{grid-template-columns:1fr 1fr}.s-karte,.s-karte:nth-child(-n+2){grid-column:auto}}@media(max-width:620px){.s-liste{grid-template-columns:1fr}}
+#spiel{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#05070f;color:#fff;overflow:hidden;outline:0}#spiel[open]{display:flex;flex-direction:column}
+.s-leiste{display:flex;align-items:center;gap:1rem;padding:calc(.4rem + env(safe-area-inset-top,0px)) 1rem .4rem;background:#000;border-bottom:3px solid #89cff0;font:800 1.4rem/1.1 'Barlow Condensed',sans-serif}.s-punkte{margin-left:auto;color:#89cff0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.s-zu{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#89cff0;color:#000;font:700 1.4rem/1 Barlow,sans-serif;cursor:pointer}#spiel button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.s-buehne{position:relative;flex:1;min-height:0;overflow:hidden}.s-buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.s-buehne canvas[hidden]{display:none}
+.s-tafel{position:absolute;inset:0;display:grid;overflow:auto;padding:1rem;background:#05070fb3;z-index:2}.s-tafel[hidden]{display:none}.s-tafel>div{margin:auto;width:min(560px,100%);background:#0c1522;border:3px solid #89cff0;border-radius:12px;padding:1.6rem;text-align:center;box-shadow:0 0 60px #2d8fc466}.s-tafel h2{font-size:clamp(2.2rem,6vw,3.2rem);color:#89cff0;margin-bottom:.6rem}.s-tafel p{line-height:1.5;margin-bottom:.5rem}.s-tafel .s-ergebnis{font:800 2.8rem/1.1 'Barlow Condensed',sans-serif;margin:.6rem 0}
+.s-start{margin-top:1rem;padding:.8rem 2rem;border:0;border-radius:6px;background:#12833a;color:#fff;font:600 1.2rem Barlow,sans-serif;cursor:pointer}.s-start:hover{background:#0c6a2d}
+.s-lkws{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem}.s-lkws button{padding:.5rem .3rem .4rem;border:2px solid #2a4562;border-radius:6px;background:#132033;color:#fff;font:600 .95rem Barlow,sans-serif;cursor:pointer}.s-lkws img{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:contain;margin-bottom:.3rem}.s-lkws button[aria-pressed=true]{border-color:#89cff0;background:#1d3a58}@media(max-width:520px){.s-lkws{grid-template-columns:1fr 1fr}}
+.s-pult{display:none;gap:.7rem;padding:.6rem .8rem calc(.7rem + env(safe-area-inset-bottom,0px));background:#000}.s-pult button{flex:1;height:74px;display:flex;align-items:center;justify-content:center;gap:.5rem;border:2px solid #89cff0;border-radius:12px;background:#12243a;color:#fff;font:600 1.1rem Barlow,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.s-pult button.an{background:#2d8fc4}.s-pult svg{width:32px;height:32px;fill:#fff;pointer-events:none}
+@media(any-pointer:coarse){.s-pult:not([data-n="0"]){display:flex}}@media(any-pointer:coarse) and (max-height:480px){.s-pult button{height:52px}.s-pult{padding-block:.3rem}}
+.memo{position:absolute;inset:0;margin:auto;padding:1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.4rem,1.2vw,.9rem);align-content:center;width:min(100%,calc((100dvh - 60px)*1.32))}.karte{position:relative;aspect-ratio:4/3;padding:0;border:0;background:none;cursor:pointer;perspective:700px}
+.karte span{position:absolute;inset:0;border-radius:8px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .45s}.zu-seite{display:grid;place-content:center;background:linear-gradient(135deg,#0d1a2e,#2d8fc4);border:2px solid #89cff0;color:#fff;font:800 clamp(1.1rem,3.4vw,2.2rem)/1 'Barlow Condensed',sans-serif}.zu-seite small{display:block;font-size:.5em;font-weight:700}
+.bild-seite{transform:rotateY(180deg);background:#101a29}.bild-seite img{width:100%;height:100%;object-fit:cover;display:block}.bild-seite b{position:absolute;inset:auto 0 0;background:#000b;color:#fff;font:600 clamp(.65rem,1.8vw,1rem)/1.5 Barlow,sans-serif}
+.karte.auf .zu-seite{transform:rotateY(180deg)}.karte.auf .bild-seite{transform:none}.karte.paar .bild-seite{box-shadow:0 0 0 3px #5fe08f,0 0 24px #36c26a99}@media(orientation:portrait) and (max-width:700px){.karte{aspect-ratio:3/4}}
 /* Häufige Fragen */
 .faq>div{align-items:start}.faq img{aspect-ratio:16/10;object-fit:cover}
 .faq img[src="kuehler.jpg"]{aspect-ratio:auto}
@@ -146,10 +169,6 @@ details p{padding:1rem 1.1rem 1.2rem}details p+ol,details ol+p{padding-top:0}det
 @media(max-height:760px) and (min-width:901px){.hero{padding-top:3vh}.hero h1{font-size:4rem}.hero p{margin:.2rem 0 .6rem}
 .hero::before,.hero .aus{aspect-ratio:auto;height:88%;bottom:9%;--b:calc((100svh - 3.36rem)*2.098);background:linear-gradient(90deg,#05070f calc(100% - var(--b)),transparent calc(100% - var(--b) + 170px)),var(--bild) right bottom/auto 100% no-repeat}}
 @media(min-width:901px) and (min-height:761px){.hero p{max-width:37ch;line-height:1.4}}
-/* Partnerspeditionen */
-.p-bild{display:block;width:100%;height:auto;max-height:calc(100svh - 3.36rem);object-fit:cover}.p-kopf{background:#000;color:#fff;padding:7vh 6vw}.p-kopf>div{width:100%;max-width:1000px;margin:0 auto}.p-kopf h1{font-size:clamp(2.9rem,9vw,7rem);text-shadow:0 3px 18px #000}.p-kopf p{font-size:1.35rem;line-height:1.5;margin-top:.8rem;text-shadow:0 2px 8px #000}
-.partner{display:block;position:relative;background:#000;color:#fff;text-decoration:none;padding:2rem 5rem 2rem 2rem}.partner b{display:block;font:800 clamp(2rem,5vw,3.4rem)/1.05 'Barlow Condensed',sans-serif;color:#89cff0;margin-bottom:.4rem}.partner::after{content:"";position:absolute;right:2.4rem;top:50%;width:1rem;height:1rem;margin-top:-.5rem;border:solid #89cff0;border-width:5px 5px 0 0;rotate:45deg}
-.partner:hover{background:#89cff0;color:#000}.partner:hover b{color:#000}.partner:hover::after{border-color:#000}.partner:focus-visible{outline:4px solid #2d8fc4;outline-offset:3px}
 a.btn.gruen{background:#12833a;color:#fff}a.btn.gruen:hover{background:#0c6a2d}
 /* Musikknopf */
 #musik{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:.5rem;height:46px;padding:0 1rem 0 .8rem;border:2px solid #000;border-radius:23px;background:#fff;color:#000;font:600 1rem Barlow,sans-serif;cursor:pointer;box-shadow:0 4px 14px #0005}
@@ -212,7 +231,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 @media(max-width:700px){#fahren p,#chefs p{font-size:1.1rem}#team p{font-size:1.08rem}#team .gross{font-size:1.3rem}#flotte .tabs button{font-size:1.05rem;padding:.6rem 1rem}}
 </style></head><body>
 
-<nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a><a href="#bildergalerie">Galerie</a></div></div><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div><a href="#partner">Partnerspeditionen</a></div></nav>
+<nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a><a href="#bildergalerie">Galerie</a></div></div><a href="#games">Games</a><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div></div></nav>
 <main id="start">
 <div class="fahrt"><header class="hero">
 <h1 aria-label="Funk Transporte">Funk Transporte</h1>
@@ -340,6 +359,12 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <section class="seite" id="galerie-liste"></section>
 </main>
 
+<main id="games" hidden>
+<header class="s-kopf"><div class="g-titel"><h1 aria-label="Games"><span aria-hidden="true" style="--i:0">G</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">m</span><span aria-hidden="true" style="--i:3">e</span><span aria-hidden="true" style="--i:4">s</span></h1><p>Fünf Spiele mit unseren LKWs. Such dir eins aus und hol dir den Bestwert!</p></div></header>
+<div class="konvoi" id="s-konvoi"></div>
+<div class="s-liste" id="spiele-liste"></div>
+</main>
+
 <main id="fragen" hidden>
 <header class="v-kopf"><h1 class="lang">Häufige Fragen</h1><p>Hier bekommst du Antworten rund um uns, das Mitmachen und das Fahren. Tipp einfach auf eine Frage.</p></header>
 <section class="v-teil faq"><div>
@@ -373,16 +398,6 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <a class="btn hell" href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Nimm Kontakt mit uns auf</a></div>
 </main>
 
-<main id="partner" hidden>
-<img class="p-bild" src="partner-titel.webp" width="3200" height="1340" alt="Pacific Transport Group und Funk Transporte: ein Hai und ein Leopard geben sich vor den LKWs beider Speditionen die Hand">
-<header class="p-kopf"><div><h1>Unsere Partner</h1><p>Gemeinsam rollt es sich besser. Diese Speditionen gehören zu unserem Netzwerk.</p></div></header>
-<section class="seite"><a class="partner" href="https://ptg.sped-hub.com/" target="_blank" rel="noopener"><b>Pacific Transport Group</b><span>Zur Website unseres Partners</span></a></section>
-<div class="einladung"><h2>Wollt ihr auch Partner werden?</h2>
-<p>Ihr habt eine eigene virtuelle Spedition und Lust, gemeinsam etwas auf die Straße zu bringen? Dann werdet ein Teil von uns! Ob gemeinsame Konvois, gegenseitige Hilfe oder einfach nette Kontakte: Zusammen macht es mehr Spaß.</p>
-<p>Kommt auf unseren Discord und erzählt uns kurz, wer ihr seid. Wir freuen uns auf euch!</p>
-<a class="btn gruen" href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Jetzt Partner werden</a></div>
-</main>
-
 <main id="impressum" hidden>
 <header class="v-kopf"><h1>Impressum</h1></header>
 <section class="seite recht">
@@ -412,6 +427,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <p>Schriften, Landkarte, Bilder und Musik liegen zusammen mit dieser Website. Beim Ansehen wird dafür keine Verbindung zu anderen Diensten wie Google aufgebaut.</p>
 <h2>Speicherung in deinem Browser</h2>
 <p>Wenn du die Musik an- oder ausschaltest, merkt sich dein Browser diese Auswahl auf deinem Gerät. Sie wird nicht an uns geschickt. Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser entfernst. Die Speicherung ist nötig, damit deine Einstellung beim nächsten Besuch noch gilt (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+<p>Wenn du eines unserer Spiele spielst, merkt sich dein Browser deinen Bestwert. Auch der bleibt nur auf deinem Gerät und wird nicht an uns geschickt. Löschen kannst du ihn auf demselben Weg.</p>
 <h2>Wenn du uns anrufst oder schreibst</h2>
 <p>Dann nutzen wir deine Angaben nur, um deine Anfrage zu beantworten. Danach löschen wir sie, sobald wir sie nicht mehr brauchen. Rechtsgrundlage ist unser berechtigtes Interesse, dir zu antworten (Art. 6 Abs. 1 Buchst. f DSGVO). Unser Postfach liegt bei GMX.</p>
 <h2>Links zu Discord, TikTok, SpedHub, HaulMP und Partnern</h2>
@@ -428,6 +444,8 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 
 <footer><p class="fuss"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutzerklärung</a><a href="#kontakt">Kontakt</a></p><p><strong>Wichtiger Hinweis:</strong> Funk Transporte ist eine virtuelle Spedition. Alle Transporte und Touren finden ausschließlich in Computersimulationen wie dem Euro Truck Simulator 2 und dem American Truck Simulator statt. Wir erbringen keine realen Transport- oder Beförderungsleistungen und nehmen keine echten Frachtaufträge an.</p></footer>
 
+<dialog id="spiel" tabindex="-1"><div class="s-leiste"><span class="s-name"></span><span class="s-punkte" aria-live="off"></span><button type="button" class="s-zu" aria-label="Spiel schließen">✕</button></div>
+<div class="s-buehne"><canvas></canvas><div class="s-tafel" hidden></div></div><div class="s-pult"></div></dialog>
 <button type="button" id="musik" aria-pressed="false" aria-label="Musik einschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="6.2" cy="18" r="3"/><circle cx="17.2" cy="16" r="3"/><path class="aus" d="M3 3l18 18" stroke="currentColor" stroke-width="2.8"/></svg><span>Musik aus</span></button>
 
 <dialog id="wahl" aria-labelledby="wahl-titel"><div class="wahl-innen">
@@ -694,8 +712,8 @@ tabs.addEventListener('click',markiere);markiere();
 // Der große LKW fährt beim Scrollen über die Straße im Titelbild, danach fährt der kleine am unteren Rand weiter.
 const fort=document.createElement('div');fort.className='fort';fort.setAttribute('aria-hidden','true');
 fort.append(lkw.cloneNode(true));document.body.append(fort);
-const fahrt=document.querySelector('.fahrt'),start=document.getElementById('start'),seiten=['impressum','datenschutz','partner','fragen','verantwortung','news','events','auszeichnungen','bildergalerie'];
-kolonne(document.getElementById('v-konvoi'),0);
+const fahrt=document.querySelector('.fahrt'),start=document.getElementById('start'),seiten=['impressum','datenschutz','fragen','verantwortung','news','events','auszeichnungen','bildergalerie','games'];
+kolonne(document.getElementById('v-konvoi'),0);kolonne(document.getElementById('s-konvoi'),1);
 let ort=ruhig?0:-1,weg=0,laeuft=false; // ort: 0 = ganz links, 1 = rechts aus dem Bild gefahren
 function fahre(){
  const strecke=start.hidden?0:fahrt.offsetHeight-hero.offsetHeight;
@@ -815,4 +833,5 @@ function ansicht(){
 }
 addEventListener('hashchange',ansicht);ansicht();
 </script>
+<script src="spiele.js"></script>
 </body></html>
