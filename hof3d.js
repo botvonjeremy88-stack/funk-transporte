@@ -1,5 +1,5 @@
 // Truck-Duell und Rückwärts einparken in 3D. Die Spielregeln stehen in spiele.js, hier wird nur gezeichnet.
-import {T,buehne,lkw3d,himmelBild,rausch2,tex,leinwand,mat,leucht,bau,kiste,glanz,muster} from './spiele3d.js';
+import {T,buehne,lkw3d,himmelBild,rausch2,tex,leinwand,mat,leucht,bau,kiste,glanz,muster} from './spiele3d.js?v=20261231a';
 const {zufall,wahl,klemm,misch,text}=window.funkSpiele.hilfe,TAU=Math.PI*2;
 const NACHT=()=>himmelBild({oben:0x060a1c,mitte:0x122450,rand:0x2f5f9c,boden:0x0a0c12,wolken:.55,wf:[70,100,160],ws:[16,24,48],sterne:1},512);
 const asphalt=(farbe,wdh)=>{const t=leinwand(1024,1024,(c,B)=>{c.fillStyle=farbe;c.fillRect(0,0,B,B);for(let i=0;i<30000;i++){c.fillStyle=`rgba(${Math.random()<.5?'0,0,0':'255,255,255'},${Math.random()*.13})`;c.fillRect(Math.random()*B,Math.random()*B,2,2)}for(let i=0;i<14;i++){c.strokeStyle='#0006';c.lineWidth=1.5;c.beginPath();let x=Math.random()*B,y=Math.random()*B;c.moveTo(x,y);for(let j=0;j<10;j++)c.lineTo(x+=zufall(-30,30),y+=zufall(-30,30));c.stroke()}},true);t.repeat.set(...wdh);return t};

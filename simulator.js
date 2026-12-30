@@ -1,5 +1,5 @@
 // Funk Truck-Simulator: Aufträge annehmen, mit Fahrersicht quer durchs Land fahren, abliefern, Geld verdienen.
-import {T,buehne,lkw3d,auto3d,himmelBild,rausch2,tex,leinwand,mat,leucht,bau,kiste,glanz,muster} from './spiele3d.js';
+import {T,buehne,lkw3d,auto3d,himmelBild,rausch2,tex,leinwand,mat,leucht,bau,kiste,glanz,muster} from './spiele3d.js?v=20261231a';
 const {zufall,wahl,klemm,misch,text,kasten}=window.funkSpiele.hilfe,TAU=Math.PI*2,euro=n=>`${Math.round(n).toLocaleString('de-DE')} €`;
 
 // Spielstand: bleibt nur in diesem Browser
