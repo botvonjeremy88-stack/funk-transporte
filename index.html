@@ -134,16 +134,16 @@ nav .menue>button::after{margin:0 .3rem .2rem 0}nav button.aktiv,.liste>a[aria-c
 #games{background:#070c14;color:#fff}.s-kopf{position:relative;height:clamp(250px,40vh,400px);background:radial-gradient(circle at 78% 20%,#2d8fc4aa,transparent 46%),radial-gradient(circle at 20% 110%,#143a66,transparent 60%),#070c14;overflow:hidden}
 #s-konvoi{background:#101a29}
 .s-liste{max-width:1320px;margin:auto;padding:clamp(3rem,8vh,5rem) 6vw clamp(5rem,12vh,8rem);display:grid;grid-template-columns:repeat(6,1fr);gap:1.6rem}
-.s-karte{grid-column:span 2;display:flex;flex-direction:column;padding:0;text-align:left;font:inherit;color:#fff;background:#101a29;border:2px solid #1f3650;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}.s-karte:nth-child(-n+2){grid-column:span 3}
+.s-karte{grid-column:span 2;display:flex;flex-direction:column;padding:0;text-align:left;font:inherit;color:#fff;background:#101a29;border:2px solid #1f3650;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}.s-karte:first-child{grid-column:1/-1;flex-direction:row}.s-karte:first-child .s-bild{flex:1.9}.s-karte:first-child .s-info{justify-content:center;padding:2rem}.s-karte:first-child .s-info b{font-size:clamp(2.2rem,4vw,3.6rem)}.s-karte:first-child .s-info em{margin-top:0}.s-karte:nth-child(2),.s-karte:nth-child(3){grid-column:span 3}.s-karte{position:relative}.s-karte u{position:absolute;z-index:1;top:12px;left:12px;padding:.1rem .7rem;border-radius:5px;background:#ffd36b;color:#000;font:800 1.3rem/1.5 "Barlow Condensed",sans-serif;text-decoration:none}
 .s-karte:hover,.s-karte:focus-visible{transform:translateY(-6px);border-color:#89cff0;box-shadow:0 0 44px #2d8fc488;outline:0}
 .s-bild{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;background:#0b1422}.s-bild img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.s-karte:hover img{transform:scale(1.06)}
 .s-bild i{position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:50%;background:#89cff0e6;transition:transform .3s}.s-bild i::after{content:"";position:absolute;left:29px;top:21px;border-left:24px solid #000;border-block:16px solid transparent}.s-karte:hover i{transform:scale(1.15)}
 .s-info{display:flex;flex-direction:column;flex:1;padding:1.1rem 1.3rem 1.3rem}.s-info b{font:800 1.9rem/1.1 'Barlow Condensed',sans-serif;color:#89cff0;margin-bottom:.4rem}.s-info span{line-height:1.45}.s-info em{font-style:normal;font-weight:600;margin-top:auto;padding-top:.8rem;color:#ffd36b}
-@media(max-width:960px){.s-liste{grid-template-columns:1fr 1fr}.s-karte,.s-karte:nth-child(-n+2){grid-column:auto}}@media(max-width:620px){.s-liste{grid-template-columns:1fr}}
+@media(max-width:960px){.s-liste{grid-template-columns:1fr 1fr}.s-karte:nth-child(n){grid-column:auto}.s-karte:first-child{grid-column:1/-1;flex-direction:column}}@media(max-width:620px){.s-liste{grid-template-columns:1fr}}
 #spiel{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#05070f;color:#fff;overflow:hidden;outline:0}#spiel[open]{display:flex;flex-direction:column}
 .s-leiste{display:flex;align-items:center;gap:1rem;padding:calc(.4rem + env(safe-area-inset-top,0px)) 1rem .4rem;background:#000;border-bottom:3px solid #89cff0;font:800 1.4rem/1.1 'Barlow Condensed',sans-serif}.s-punkte{margin-left:auto;color:#89cff0;white-space:nowrap;font-variant-numeric:tabular-nums}
 .s-zu{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#89cff0;color:#000;font:700 1.4rem/1 Barlow,sans-serif;cursor:pointer}#spiel button:focus-visible{outline:4px solid #fff;outline-offset:2px}
-.s-buehne{position:relative;flex:1;min-height:0;overflow:hidden}.s-buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.s-buehne canvas[hidden]{display:none}
+.s-buehne{position:relative;flex:1;min-height:0;overflow:hidden}.s-buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.s-buehne canvas[hidden]{display:none}.s-zahl{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 clamp(7rem,30vh,15rem)/1 "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 6px 40px #000,0 0 70px #2d8fc4}.s-ton{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#89cff0;cursor:pointer;display:grid;place-items:center}.s-ton svg{width:26px;height:26px}.s-ton[aria-pressed=true] .leise,.s-ton[aria-pressed=false] .laut{display:none}.s-ton[aria-pressed=false]{background:#8794a3}
 .s-tafel{position:absolute;inset:0;display:grid;overflow:auto;padding:1rem;background:#05070fb3;z-index:2}.s-tafel[hidden]{display:none}.s-tafel>div{margin:auto;width:min(560px,100%);background:#0c1522;border:3px solid #89cff0;border-radius:12px;padding:1.6rem;text-align:center;box-shadow:0 0 60px #2d8fc466}.s-tafel h2{font-size:clamp(2.2rem,6vw,3.2rem);color:#89cff0;margin-bottom:.6rem}.s-tafel p{line-height:1.5;margin-bottom:.5rem}.s-tafel .s-ergebnis{font:800 2.8rem/1.1 'Barlow Condensed',sans-serif;margin:.6rem 0}
 .s-start{margin-top:1rem;padding:.8rem 2rem;border:0;border-radius:6px;background:#12833a;color:#fff;font:600 1.2rem Barlow,sans-serif;cursor:pointer}.s-start:hover{background:#0c6a2d}
 .s-lkws{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem}.s-lkws button{padding:.5rem .3rem .4rem;border:2px solid #2a4562;border-radius:6px;background:#132033;color:#fff;font:600 .95rem Barlow,sans-serif;cursor:pointer}.s-lkws img{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:contain;margin-bottom:.3rem}.s-lkws button[aria-pressed=true]{border-color:#89cff0;background:#1d3a58}@media(max-width:520px){.s-lkws{grid-template-columns:1fr 1fr}}
@@ -360,7 +360,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 </main>
 
 <main id="games" hidden>
-<header class="s-kopf"><div class="g-titel"><h1 aria-label="Games"><span aria-hidden="true" style="--i:0">G</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">m</span><span aria-hidden="true" style="--i:3">e</span><span aria-hidden="true" style="--i:4">s</span></h1><p>Fünf Spiele mit unseren LKWs. Such dir eins aus und hol dir den Bestwert!</p></div></header>
+<header class="s-kopf"><div class="g-titel"><h1 aria-label="Games"><span aria-hidden="true" style="--i:0">G</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">m</span><span aria-hidden="true" style="--i:3">e</span><span aria-hidden="true" style="--i:4">s</span></h1><p>Neun Spiele mit unseren LKWs, drei davon in 3D. Ton an und los!</p></div></header>
 <div class="konvoi" id="s-konvoi"></div>
 <div class="s-liste" id="spiele-liste"></div>
 </main>
@@ -427,7 +427,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <p>Schriften, Landkarte, Bilder und Musik liegen zusammen mit dieser Website. Beim Ansehen wird dafür keine Verbindung zu anderen Diensten wie Google aufgebaut.</p>
 <h2>Speicherung in deinem Browser</h2>
 <p>Wenn du die Musik an- oder ausschaltest, merkt sich dein Browser diese Auswahl auf deinem Gerät. Sie wird nicht an uns geschickt. Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser entfernst. Die Speicherung ist nötig, damit deine Einstellung beim nächsten Besuch noch gilt (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
-<p>Wenn du eines unserer Spiele spielst, merkt sich dein Browser deinen Bestwert. Auch der bleibt nur auf deinem Gerät und wird nicht an uns geschickt. Löschen kannst du ihn auf demselben Weg.</p>
+<p>Wenn du eines unserer Spiele spielst, merkt sich dein Browser deinen Bestwert und ob du die Töne ausgeschaltet hast. Auch das bleibt nur auf deinem Gerät und wird nicht an uns geschickt. Löschen kannst du es auf demselben Weg.</p>
 <h2>Wenn du uns anrufst oder schreibst</h2>
 <p>Dann nutzen wir deine Angaben nur, um deine Anfrage zu beantworten. Danach löschen wir sie, sobald wir sie nicht mehr brauchen. Rechtsgrundlage ist unser berechtigtes Interesse, dir zu antworten (Art. 6 Abs. 1 Buchst. f DSGVO). Unser Postfach liegt bei GMX.</p>
 <h2>Links zu Discord, TikTok, SpedHub, HaulMP und Partnern</h2>
@@ -444,8 +444,8 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 
 <footer><p class="fuss"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutzerklärung</a><a href="#kontakt">Kontakt</a></p><p><strong>Wichtiger Hinweis:</strong> Funk Transporte ist eine virtuelle Spedition. Alle Transporte und Touren finden ausschließlich in Computersimulationen wie dem Euro Truck Simulator 2 und dem American Truck Simulator statt. Wir erbringen keine realen Transport- oder Beförderungsleistungen und nehmen keine echten Frachtaufträge an.</p></footer>
 
-<dialog id="spiel" tabindex="-1"><div class="s-leiste"><span class="s-name"></span><span class="s-punkte" aria-live="off"></span><button type="button" class="s-zu" aria-label="Spiel schließen">✕</button></div>
-<div class="s-buehne"><canvas></canvas><div class="s-tafel" hidden></div></div><div class="s-pult"></div></dialog>
+<dialog id="spiel" tabindex="-1"><div class="s-leiste"><span class="s-name"></span><span class="s-punkte" aria-live="off"></span><button type="button" class="s-ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9z"/><path class="laut" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#000" stroke-width="2"/><path class="leise" d="M16 9l5 6M21 9l-5 6" stroke="#000" stroke-width="2.4"/></svg></button><button type="button" class="s-zu" aria-label="Spiel schließen">✕</button></div>
+<div class="s-buehne"><canvas class="s-drei" hidden></canvas><canvas></canvas><div class="s-zahl" aria-hidden="true"></div><div class="s-tafel" hidden></div></div><div class="s-pult"></div></dialog>
 <button type="button" id="musik" aria-pressed="false" aria-label="Musik einschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="6.2" cy="18" r="3"/><circle cx="17.2" cy="16" r="3"/><path class="aus" d="M3 3l18 18" stroke="currentColor" stroke-width="2.8"/></svg><span>Musik aus</span></button>
 
 <dialog id="wahl" aria-labelledby="wahl-titel"><div class="wahl-innen">
@@ -833,5 +833,6 @@ function ansicht(){
 }
 addEventListener('hashchange',ansicht);ansicht();
 </script>
+<script src="klang.js"></script>
 <script src="spiele.js"></script>
 </body></html>
