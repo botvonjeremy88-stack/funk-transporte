@@ -7,7 +7,7 @@ const TAU=Math.PI*2,SCHRIFT="'Barlow Condensed',sans-serif";
 const speicher={lies:k=>{try{return JSON.parse(localStorage.getItem('funk-spiel-'+k))}catch{return null}},merk:(k,w)=>{try{localStorage.setItem('funk-spiel-'+k,JSON.stringify(w))}catch{}}};
 
 // LKWs mit drehenden Rädern (Räder: Bild, Abstand links, Abstand oben, Breite in Prozent)
-const SCANIA=[["rad-reifen",6.92,73.25,7.29],["rad-reifen",16.61,73.25,7.29],["rad-reifen",26.26,73.40,7.29],["rad-nabe",9.88,79.64,2.95],["rad-nabe",19.52,79.79,2.95],["rad-nabe",29.16,79.94,2.95],["rad-hinten",57.87,75.68,7.11],["rad-hinten-nabe",58.93,78.88,4.61],["rad-vorn",86.16,75.68,7.29]];
+const SCANIA=[["rad-auflieger",7.09,73.05,7.18],["rad-auflieger",16.58,73.34,7.18],["rad-auflieger",26.32,73.78,7.18],["rad-hinten",57.81,75.49,7.0],["rad-vorn",86.13,76.06,7.18]];
 const LKWS=[{name:'Scania',bild:'lkw.webp',f:1600/486/3,v:1600/486,raeder:SCANIA},...KOLONNE.map((w,i)=>({name:['Volvo','Mercedes','DAF'][i],bild:w.bild,f:w.f,v:eval2(w.v),raeder:w.raeder}))];
 function eval2(v){const [a,b]=v.split('/');return a/b}
 function maleLkw(c,l,x,y,b,grad){ // x,y = linke untere Ecke
@@ -132,7 +132,8 @@ const parken=g=>{
    const n=physik([x,y,a,b],v,lenk,dt);if(!n)v=0;else if(stoss(...n)){if(Math.abs(v)>14){rempler++;blink=.5;KLANG.rums();KLANG.quietsch()}v=-v*.3}else[x,y,a,b]=n;
    if(Math.abs(v)<4&&amZiel(x,y,a,b)){const p=Math.max(200,1000-Math.floor(zeit)*8);punkte+=p;geschafft=1.3;KLANG.zisch();KLANG.stufe(7)}if(v<-6&&(pt-=dt)<0){pt=.55;KLANG.piep()}
    g.punkte(Math.max(0,punkte-rempler*50))},
-  get wert(){return punkte},
+  get wert(){return punkte},stand:()=>({x,y,a,b,v,lenk,st,geschafft,blink,PW,PH,AL,STUFEN}),
+  hud(c){const {W,H}=g;if(geschafft)text(c,'Passt!',W/2,H*.3,64,'#5fe08f','center');text(c,`Rampe ${st+1} von 3`,16,40,28);text(c,`${Math.floor(zeit)} s · Rempler ${rempler}`,W-16,40,28,blink?'#ff7a6a':'#fff','right')},
   male(c){
    const {W,H}=g;c.fillStyle='#22262d';c.fillRect(0,0,W,H);c.save();c.translate((W-PW)/2,(H-PH)/2);
    c.fillStyle='#3b4049';c.fillRect(0,0,PW,PH);c.fillStyle='#ffffff0c';for(let i=0;i<160;i++)c.fillRect((i*137)%PW,60+(i*89)%(PH-60),18,2);for(let i=0;i<6;i++){const q=c.createRadialGradient(60+i*100,70,4,60+i*100,70,210);q.addColorStop(0,'#ffe0a03a');q.addColorStop(1,'#ffe0a000');c.fillStyle=q;c.fillRect(0,58,PW,300)}c.fillStyle='#e8c040';for(let i=0;i<PW;i+=26){c.beginPath();c.moveTo(i,PH-8);c.lineTo(i+12,PH-8);c.lineTo(i+20,PH-18);c.lineTo(i+8,PH-18);c.fill()}c.strokeStyle='#f0c040';c.lineWidth=4;c.strokeRect(4,4,PW-8,PH-8);
@@ -152,43 +153,9 @@ const parken=g=>{
   c.fillStyle=v<-3||g.tasten.runter?'#fff':'#e0302a';c.fillRect(-(AL-14)-1,-AB/2+2,3,6);c.fillRect(-(AL-14)-1,AB/2-8,3,6);c.restore()}
 };
 
-/* 4. Steine laden: Kipper unter die Schütte fahren, Kabine schützen */
-const laden=g=>{
- const l=LKWS[0],b=()=>Math.min(400,g.W*.52);let x=g.W/2-b()/2,ziel=null,v=0,leben=3,zeit=60,t=0,dinge=[],naechste=.6,tonnen=0,f=funken(),rad=0,schutz=0,zeige=[],fertig=false;
- return{motor:()=>[.12+Math.abs(v)/1400,Math.min(1,Math.abs(v)/500),.8],taste(k){if(k==='aktion')KLANG.hupe()},pruef:()=>({dinge}),
-  tipp(px){ziel=px-b()*.37},zieh(px){ziel=px-b()*.37},los(){ziel=null},
-  schritt(dt){f.schritt(dt);zeige=zeige.filter(z=>(z.t+=dt)<.9);if(fertig)return;t+=dt;zeit-=dt;schutz=Math.max(0,schutz-dt);const br=b(),T=g.tasten,alt=x;
-   if(T.links||T.rechts){ziel=null;v=misch(v,(T.rechts?1:-1)*620,Math.min(1,dt*9))}else if(ziel!==null)v=klemm((ziel-x)*9,-760,760);else v=misch(v,0,Math.min(1,dt*10));
-   x=klemm(x+v*dt,-br*.05,g.W-br*.72);if(x===-br*.05||x===g.W-br*.72)v=0;rad+=(x-alt)/(br*.035);
-   if(zeit<=10&&zeit>0&&Math.ceil(zeit)!==Math.ceil(zeit+dt))KLANG.klick();if((naechste-=dt)<0){naechste=zufall(.55,.95)/(1+t/55);const r=Math.random(),art=r<.09?'gold':r<.3?'gross':r<.42?'reifen':'stein';dinge.push({x:zufall(30,g.W-30),y:-30,v:zufall(150,220)*(1+t/70)*g.H/540,art,r:{stein:14,gross:23,gold:17,reifen:20}[art],w:0,d:zufall(-4,4)})}
-   const boden=g.H-34,oben=boden-br/l.v*.88;
-   dinge=dinge.filter(d=>{d.v+=190*dt;const y0=d.y;d.y+=d.v*dt;d.w+=d.d*dt;
-    if(y0<=oben&&d.y>oben){if(d.x>x+br*.01&&d.x<x+br*.745){if(d.art==='reifen'){zeit-=3;KLANG.verloren();zeige.push({x:d.x,y:oben,t:0,s:'−3 s',f:'#ff7a6a'})}else{const n={stein:1,gross:3,gold:5}[d.art];tonnen+=n;KLANG.stein();if(d.art==='gold')KLANG.muenze();else if(d.art==='gross')KLANG.rums();f.neu(d.x,oben,8,d.art==='gold'?'#ffd36b':'#9aa0a8');zeige.push({x:d.x,y:oben,t:0,s:`+${n} t`,f:d.art==='gold'?'#ffd36b':'#fff'})}return false}
-     if(d.x>=x+br*.75&&d.x<x+br*1.01&&!schutz){leben--;schutz=1.2;schlecht();f.neu(d.x,oben,24,'#ff9d3c',240);if(leben<=0){fertig=true;g.ende('Kabine kaputt!',`${tonnen} Tonnen geladen. Pass auf, dass nichts vorn auf die Kabine fällt.`,tonnen)}return false}}
-    if(d.y>boden){f.neu(d.x,boden,5,'#777');return false}return true});
-   g.punkte(tonnen);if(!fertig&&zeit<=0){fertig=true;g.ende('Feierabend!',`Du hast ${tonnen} Tonnen geladen.`,tonnen)}},
-  male(c){
-   const {W,H}=g,br=b(),boden=H-34;const s=c.createLinearGradient(0,0,0,H);s.addColorStop(0,'#7fb8e0');s.addColorStop(1,'#f3d9ae');c.fillStyle=s;c.fillRect(0,0,W,H);{const q=c.createRadialGradient(W*.8,H*.16,12,W*.8,H*.16,H*.45);q.addColorStop(0,'#fffbe6');q.addColorStop(.1,'#fff0b8dd');q.addColorStop(1,'#fff0b800');c.fillStyle=q;c.fillRect(0,0,W,H)}
-   for(let i=0;i<4;i++){c.fillStyle=['#cdb08a','#b9986f','#a48259','#8f6d47'][i];const y=H*(.34+i*.14);c.beginPath();c.moveTo(0,H);for(let q=0;q<=W+40;q+=40)c.lineTo(q,y+Math.sin(q/90+i*2)*12+(q%80?10:0));c.lineTo(W+40,H);c.fill()}
-   // Bagger, der oben am Hang weitergräbt
-   {const u=Math.sin(zeit*1.3)*.16,k=H/540;c.save();c.translate(W*.17,H*.655);c.scale(k*1.15,k*1.15);c.fillStyle='#22262c';kasten(c,-58,-22,116,24,12);c.fill();c.fillStyle='#5b626b';for(let i=0;i<5;i++){c.beginPath();c.arc(-44+i*22,-10,7,0,TAU);c.fill()}c.fillStyle='#f0b429';kasten(c,-60,-66,84,42,7);c.fill();c.fillStyle='#c98f1a';c.fillRect(-60,-34,84,10);c.fillStyle='#f0b429';kasten(c,-8,-104,44,60,6);c.fill();c.fillStyle='#9fd4ff';c.fillRect(0,-97,29,30);text(c,'FUNK',-54,-42,17,'#000');
-    c.lineCap=c.lineJoin='round';c.strokeStyle='#f0b429';c.lineWidth=15;c.translate(26,-52);c.rotate(u);c.beginPath();c.moveTo(0,0);c.lineTo(62,-84);c.lineTo(122,-60);c.stroke();c.lineWidth=5;c.strokeStyle='#d8dde3';c.beginPath();c.moveTo(20,-12);c.lineTo(66,-66);c.stroke();c.translate(122,-60);c.rotate(-u*2.4);c.strokeStyle='#e0a41f';c.lineWidth=12;c.beginPath();c.moveTo(0,0);c.lineTo(12,62);c.stroke();c.fillStyle='#3a4048';c.beginPath();c.moveTo(-14,56);c.lineTo(28,56);c.lineTo(20,90);c.lineTo(-12,84);c.fill();c.restore()}
-   c.fillStyle='#5e472f';c.fillRect(0,boden-4,W,60);c.fillStyle='#39424d';c.fillRect(0,0,W,20);c.fillStyle='#f0c040';for(let q=0;q<W;q+=44){c.beginPath();c.moveTo(q,20);c.lineTo(q+18,20);c.lineTo(q+30,8);c.lineTo(q+12,8);c.fill()}
-   for(const d of dinge){c.save();c.translate(d.x,d.y);c.rotate(d.w);if(d.art==='reifen'){c.fillStyle='#111';c.beginPath();c.arc(0,0,d.r,0,TAU);c.fill();c.fillStyle='#c9473d';c.beginPath();c.arc(0,0,d.r*.5,0,TAU);c.fill()}else{c.fillStyle=d.art==='gold'?'#ffcf4a':d.art==='gross'?'#6a6f77':'#868c94';c.strokeStyle=d.art==='gold'?'#fff2b8':'#3f444b';c.lineWidth=2;c.beginPath();for(let i=0;i<7;i++){const q=i/7*TAU,m=d.r*(.82+(i*37%10)/28);c.lineTo(Math.cos(q)*m,Math.sin(q)*m)}c.closePath();c.fill();c.stroke()}c.restore()}
-   const voll=Math.min(26,tonnen%60/2+(tonnen?4:0));for(let i=0;i<voll;i++){c.fillStyle=['#868c94','#6a6f77','#9aa0a8'][i%3];c.beginPath();c.arc(x+br*(.05+.66*((i*7%26)/26)),boden-br/l.v*.88+2-(i%3)*3,10,0,TAU);c.fill()}
-   if(schutz&&(schutz*10|0)%2)c.globalAlpha=.45;maleLkw(c,l,x,boden+2,br,rad);c.globalAlpha=1;f.male(c);for(const z of zeige){c.globalAlpha=1-z.t/.9;text(c,z.s,z.x,z.y-20-z.t*50,30,z.f,'center')}c.globalAlpha=1;
-   herzen(c,W,leben);text(c,`${Math.max(0,Math.ceil(zeit))} s`,16,50,34,zeit<10?'#c9302c':'#000')}}
-};
 
 /* 5. LKW-Memory */
 const MEMO=[['scania.jpg','Scania'],['volvo-fh16.jpg','Volvo'],['daf.jpg','DAF'],['mercedes.jpg','Mercedes'],['chef-kevin.jpg','Kevins Scania'],['chef-jeremy.jpg','Jeremys Scania'],['kipper.jpg','Kipper'],['kuehler.jpg','Kühlauflieger']];
-const memory=g=>{
- const feld=document.createElement('div');feld.className='memo';let offen=[],zuege=0,paare=0,warte=0;
- const karten=[...MEMO,...MEMO].map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(([,[bild,name]],i)=>{const k=document.createElement('button');k.type='button';k.className='karte';k.setAttribute('aria-label',`Karte ${i+1}, verdeckt`);k.innerHTML=`<span class="zu-seite" aria-hidden="true">FUNK<small>Transporte</small></span><span class="bild-seite"><img src="${bild}" alt=""><b>${name}</b></span>`;
-  k.onclick=()=>{if(warte||k.classList.contains('auf')||!g.laeuft)return;k.classList.add('auf');k.setAttribute('aria-label',`Karte ${i+1}: ${name}`);offen.push(k);KLANG.karte();if(offen.length<2)return;zuege++;g.punkte(zuege);const [p,q]=offen;offen=[];
-   if(p.name===q.name){p.classList.add('paar');q.classList.add('paar');KLANG.stufe(paare);if(++paare===MEMO.length)g.ende('Alle gefunden!',`Du hast ${zuege} Züge gebraucht.`,zuege,900)}
-   else{warte=1;setTimeout(()=>{for(const z of [p,q]){z.classList.remove('auf');z.setAttribute('aria-label',`Karte ${karten.indexOf(z)+1}, verdeckt`)}warte=0},850)}};k.name=name;return k});
- feld.append(...karten);return{feld,schritt(){},male(){}}};
 
 /* 6. Truck-Duell: Ampelstart, dann im richtigen Moment schalten */
 const duell=g=>{
@@ -199,20 +166,21 @@ const duell=g=>{
  const zeig=(s,q,d=1)=>{meld=[s,q];meldT=d};
  const fahr=(w,dt,k=1)=>{if(w.gang<0||w.sperre>0){w.sperre-=dt;w.v=Math.max(0,w.v-w.v*.1*dt)}else{w.r=w.v/MAX[w.gang];w.schub=Math.max(0,w.schub-dt);w.v+=KRAFT[w.gang]*kurve(w.r)*k*(w.schub>0?1.7:1)*dt;w.v=Math.min(w.v,MAX[w.gang]*1.01)}w.s+=w.v*dt;w.rad+=w.v*dt*1.7};
  const bw=()=>Math.min(430,g.W*.5);
- return{pruef:()=>({ich,er,phase,t}),motor:()=>[ich.gang<0?.16+Math.abs(Math.sin(jetzt*5))*.22:klemm(ich.r,.12,1),ich.gang<0?.5:ich.sperre>0?0:1,1.25],
+ return{pruef:()=>({ich,er,phase,t,ampel,feuer,runde,wackel}),motor:()=>[ich.gang<0?.16+Math.abs(Math.sin(jetzt*5))*.22:klemm(ich.r,.12,1),ich.gang<0?.5:ich.sperre>0?0:1,1.25],
   taste(k){if(!['aktion','hoch','rechts'].includes(k))return;
    if(phase==='ampel'){if(ich.fehl)return;ich.fehl=true;zeig('Fehlstart!','#ff7a6a',1.4);KLANG.verloren()}
    else if(phase==='rennen'){if(ich.gang<0){if(ich.sperre>0)return;ich.gang=0;ich.v=1.5;reaktion=t;const b=Math.max(0,Math.round(150-reaktion*220));punkte+=b;zeig(`Reaktion ${reaktion.toFixed(2).replace('.',',')} s`,reaktion<.35?'#7dff9a':'#ffd36b');KLANG.zisch();f.neu(g.W*.1,g.H*.8,14,'#cfd6de',200)}
-    else if(ich.gang<5&&ich.sperre<=0){const r=ich.r;ich.gang++;ich.sperre=.16;KLANG.schalten();if(r>.84&&r<.965){ich.schub=.55;punkte+=40;zeig('Perfekt geschaltet!','#7dff9a',.8);feuer=.35}else if(r>.72){zeig('Gut!','#ffd36b',.6);punkte+=10}else{ich.sperre=.42;zeig('Zu früh!','#ff7a6a',.7)}}}},
+    else if(ich.gang<5&&ich.sperre<=0){const r=ich.r;ich.gang++;ich.r=ich.v/MAX[ich.gang];ich.sperre=.16;KLANG.schalten();if(r>.84&&r<.965){ich.schub=.55;punkte+=40;zeig('Perfekt geschaltet!','#7dff9a',.8);feuer=.35}else if(r>.72){zeig('Gut!','#ffd36b',.6);punkte+=10}else{ich.sperre=.42;zeig('Zu früh!','#ff7a6a',.7)}}}},
   tipp(){this.taste('aktion')},
   schritt(dt){jetzt+=dt;meldT-=dt;feuer=Math.max(0,feuer-dt);f.schritt(dt);
    if(phase==='ampel'){t+=dt;const a=Math.min(3,Math.floor(t/(startzeit/3.6)));if(a>ampel){ampel=a;KLANG.zaehl(false)}if(t>=startzeit){phase='rennen';t=0;KLANG.zaehl(true);if(ich.fehl)ich.sperre=1.2}}
-   else if(phase==='rennen'){t+=dt;if(er.gang<0&&t>.42-Math.min(.2,runde*.03)){er.gang=0;er.v=1.5}if(ich.gang<0&&ich.sperre>0)ich.sperre-=dt;else fahr(ich,dt);if(er.gang>=0){fahr(er,dt,Math.min(1.16,.79+runde*.06));if(er.gang<5&&er.r>er.naechst){er.gang++;er.sperre=.18;er.naechst=zufall(.8,.95);if(Math.random()<.45+runde*.1)er.schub=.5}}
+   else if(phase==='rennen'){t+=dt;if(er.gang<0&&t>.42-Math.min(.2,runde*.03)){er.gang=0;er.v=1.5}if(ich.gang<0&&ich.sperre>0)ich.sperre-=dt;else fahr(ich,dt);if(er.gang>=0){fahr(er,dt,Math.min(1.45,.79+runde*.075));if(er.gang<5&&er.r>er.naechst){er.gang++;er.sperre=.18;er.naechst=zufall(.8,.95);if(Math.random()<.45+runde*.1)er.schub=.5}}
     if(ich.gang>=0&&ich.gang<5&&ich.r>.99){wackel=.3;if((jetzt*14|0)%2)f.neu(g.W*.1+bw()*.75,g.H*.62,1,'#aab',90)}wackel=Math.max(0,wackel-dt);
     if(ich.s>=STRECKE||er.s>=STRECKE){phase='ziel';t=0;ich.sieg=ich.s>=er.s;if(ich.sieg){siege++;punkte+=500+runde*150;zeig('GEWONNEN!','#7dff9a',2.4);KLANG.sieg();for(let i=0;i<5;i++)f.neu(g.W*zufall(.1,.9),g.H*zufall(.1,.35),26,wahl(['#ffd36b','#6ec6ff','#ff5a4d','#7dff9a']),300)}else{zeig(`${er.l.name} war schneller!`,'#ff7a6a',2.4);KLANG.verloren()}}}
    else{t+=dt;for(const w of [ich,er]){w.v=Math.max(0,w.v-9*dt);w.s+=w.v*dt;w.rad+=w.v*dt*1.7}ich.r=.2;if(t>2.6){if(ich.sieg){runde++;auf()}else g.ende(siege?'Starke Serie!':'Knapp vorbei!',`${siege} ${siege===1?'Rennen':'Rennen'} gewonnen. Schalte im grünen Bereich, das gibt extra Schub.`,punkte)}}
    g.punkte(punkte)},
-  male(c){
+  male(c){this.bild(c);this.hud(c)},
+  bild(c){
    const {W,H}=g,br=bw(),kam=ich.s*26,o=H*.36;c.save();if(wackel||ich.schub>0)c.translate(zufall(-2,2),zufall(-2,2));
    const s=c.createLinearGradient(0,0,0,o);s.addColorStop(0,'#050817');s.addColorStop(.6,'#2a1d52');s.addColorStop(1,'#d0587a');c.fillStyle=s;c.fillRect(-9,-9,W+18,o+18);c.fillStyle='#fff';for(let i=0;i<60;i++)c.fillRect((i*197)%W,(i*71)%(o*.55),1.5,1.5);
    skyline(c,W,o-34,kam*.03,'#1a1340',true);skyline(c,W,o-34,kam*.07+230,'#0d0a26',true);
@@ -225,6 +193,8 @@ const duell=g=>{
    const lk=(w,y,x)=>{c.fillStyle='#0007';c.beginPath();c.ellipse(x+br*w.l.f/2.2,y,br*w.l.f/2.2,9,0,0,TAU);c.fill();const n=w.v>12?Math.min(8,w.v/5):0;c.strokeStyle='#fff3';c.lineWidth=2;for(let i=0;i<n;i++){const yy=y-zufall(10,110),xx=x-zufall(10,160);c.beginPath();c.moveTo(xx,yy);c.lineTo(xx-zufall(40,130),yy);c.stroke()}
     maleLkw(c,w.l,x,y+4,br*w.l.f/1.1,w.rad);c.globalAlpha=.13;c.save();c.translate(0,(y+4)*2);c.scale(1,-1);maleLkw(c,w.l,x,y+4,br*w.l.f/1.1,w.rad);c.restore();c.globalAlpha=1;if(w===ich&&feuer>0){for(let i=0;i<7;i++){c.fillStyle=wahl(['#6ed0ff','#fff','#ffb84a']);c.beginPath();c.arc(x+br*.73+zufall(-7,7),y-br/w.l.v*1.02-zufall(0,46)*feuer*3,zufall(3,9),0,TAU);c.fill()}}};
    const xi=W*.05-br*(g.lkw.f/1.1-1);lk(er,yE,W*.05-br*(er.l.f/1.1-1)+(er.s-ich.s)*26);lk(ich,yI,xi);f.male(c);c.restore();
+   },
+  hud(c){const {W,H}=g;
    // Ampel
    if(phase==='ampel'||phase==='rennen'&&t<1.2){const x=W/2-105;c.fillStyle='#07090e';kasten(c,x,20,210,72,14);c.fill();c.strokeStyle='#89cff0';c.lineWidth=2;c.stroke();for(let i=0;i<3;i++){const gr=phase==='rennen',an=gr||i<ampel;c.fillStyle=an?gr?'#3dff7a':'#ff3a2a':'#26282e';c.shadowColor=c.fillStyle;c.shadowBlur=an?24:0;c.beginPath();c.arc(x+40+i*65,56,23,0,TAU);c.fill();c.shadowBlur=0}}
    else{const x=W*.2,l=W*.6;c.fillStyle='#05070faa';kasten(c,x-14,22,l+28,30,15);c.fill();c.fillStyle='#fff5';c.fillRect(x,35,l,4);for(const [w,q] of [[er,'#ff9d3c'],[ich,'#89cff0']]){c.fillStyle=q;c.beginPath();c.arc(x+l*Math.min(1,w.s/STRECKE),37,9,0,TAU);c.fill()}}
@@ -236,44 +206,45 @@ const duell=g=>{
 };
 
 const P=w=>`${w.toLocaleString('de-DE')} Punkte`;
-const lade3d=()=>import('./spiele3d.js');
+const lade3d=async()=>({...await import('./spiele3d.js'),...await import('./simulator.js'),...await import('./hof3d.js')});
 const SPIELE=[
+ {id:'sim',name:'Funk Truck-Simulator',drei:true,menue:true,text:'Setz dich selbst ans Steuer: Nimm Aufträge an, fahr mit Fahrersicht und V8 quer durchs Land, verdien Geld und kauf dir weitere LKWs aus unserem Fuhrpark.',hilfe:'',neu3d:'sim',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:''},wert:w=>`${w.toLocaleString('de-DE')} €`},
  {id:'nacht',name:'Nachtfahrt nach Kiel',drei:true,text:'Mit Vollgas durchs Gewitter: Überhol haarscharf, sammel Pakete und zünde den Turbo, dann fliegen die Autos nur so zur Seite.',hilfe:'<b>Links</b> und <b>rechts</b> lenken, <b>Pfeil runter</b> bremst. Knappes Überholen füllt den Turbo. Ist er voll, zündest du ihn mit <b>Pfeil hoch</b>.',neu3d:'nacht',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:'Turbo'},wert:P},
  {id:'tour',name:'Liefertour',drei:true,text:'Fahr frei durch die verschneite Stadt, hol Ladung ab und liefer sie pünktlich aus. Der Pfeil über dem LKW zeigt dir den Weg.',hilfe:'<b>Pfeiltasten</b> zum Fahren, <b>Leertaste</b> zum Hupen. Fahr zum blauen Licht, lade ein und bring die Ware zum grünen. Jede Lieferung gibt Geld und Zeit.',neu3d:'tour',tasten:['links','rechts','runter','hoch'],wert:w=>`${w.toLocaleString('de-DE')} €`},
  {id:'turm',name:'Container-Turm',drei:true,text:'Stapel am Hafen Container auf unseren Auflieger. Triff genau, dann kommst du bis ins Weltall.',hilfe:'<b>Leertaste</b>, Mausklick oder Tippen lässt den Container fallen. Was übersteht, bricht ab. Drei perfekte Treffer hintereinander machen ihn wieder größer.',neu3d:'turm',tasten:['aktion'],namen:{aktion:'Fallen lassen'},wert:P},
- {id:'duell',name:'Truck-Duell',text:'Ampelrennen gegen die anderen LKWs vom Hof: Starte bei Grün und schalte genau im richtigen Moment.',hilfe:'<b>Leertaste</b> oder Tippen: erst starten, wenn die Ampel grün wird, dann jedes Mal schalten, wenn die Nadel im grünen Bereich steht.',neu:duell,tasten:['aktion'],namen:{aktion:'Start / Schalten'},wahl:true,eigenerStart:true,wert:P},
+ {id:'duell',name:'Truck-Duell',drei:true,neu3d:'duell3',text:'Ampelrennen gegen die anderen LKWs vom Hof: Starte bei Grün und schalte genau im richtigen Moment.',hilfe:'<b>Leertaste</b> oder Tippen: erst starten, wenn die Ampel grün wird, dann jedes Mal schalten, wenn die Nadel im grünen Bereich steht.',neu:duell,tasten:['aktion'],namen:{aktion:'Start / Schalten'},wahl:true,eigenerStart:true,wert:P},
  {id:'slalom',name:'Autobahn-Slalom',text:'Wechsel die Spur, weich dem Verkehr aus und sammel Pakete ein. Je länger du durchhältst, desto schneller wird es.',hilfe:'<b>Pfeil hoch</b> und <b>Pfeil runter</b> wechseln die Spur. Am Handy nimmst du die Knöpfe oder tippst auf eine Spur.',neu:slalom,tasten:['hoch','runter'],wahl:true,wert:P},
  {id:'berg',name:'Großglockner-Tour',text:'Bring 23 Tonnen Steine auf den Berg. Gibst du auf den Kuppen zu viel Gas, fliegt dir die Ladung vom Auflieger.',hilfe:'<b>Pfeil rechts</b> gibt Gas, <b>Pfeil links</b> bremst. Wird der Balken „Ruckeln“ rot, verlierst du Steine. Du hast 75 Sekunden.',neu:berg,tasten:['links','rechts'],namen:{links:'Bremse',rechts:'Gas'},wahl:true,wert:P},
- {id:'parken',name:'Rückwärts einparken',text:'Setz den Auflieger rückwärts an die Rampe. Drei Aufgaben, und jede ist kniffliger als die davor.',hilfe:'<b>Pfeil hoch</b> fährt vor, <b>Pfeil runter</b> zurück, <b>links</b> und <b>rechts</b> lenken. Stell den Auflieger gerade in die grüne Lücke und halt dort an.',neu:parken,tasten:['links','rechts','runter','hoch'],wert:P},
- {id:'laden',name:'Steine laden',text:'Fang in 60 Sekunden so viele Steine wie möglich mit dem Kipper. Goldene zählen fünffach, alte Reifen kosten Zeit.',hilfe:'<b>Pfeil links</b> und <b>Pfeil rechts</b> oder einfach mit Maus und Finger ziehen. Auf die Kabine darf nichts fallen.',neu:laden,tasten:['links','rechts'],wert:w=>`${w} Tonnen`},
- {id:'memory',name:'LKW-Memory',text:'Finde die acht Paare mit unseren LKWs und Aufliegern. Wie wenige Züge brauchst du?',hilfe:'Deck immer zwei Karten auf. Zwei gleiche bleiben liegen.',neu:memory,tasten:[],eigenerStart:true,weniger:true,wert:w=>`${w} ${w===1?'Zug':'Züge'}`}];
+ {id:'parken',drei:true,neu3d:'parken3',name:'Rückwärts einparken',text:'Setz den Auflieger mit Rückfahrkamera rückwärts an die Rampe. Drei Aufgaben, und jede ist kniffliger als die davor.',hilfe:'<b>Pfeil hoch</b> fährt vor, <b>Pfeil runter</b> zurück, <b>links</b> und <b>rechts</b> lenken. Stell den Auflieger gerade in die grüne Lücke und halt dort an.',neu:parken,tasten:['links','rechts','runter','hoch'],wert:P}];
 
 // Spielfenster
-const fenster=document.getElementById('spiel'),[flaeche3d,flaeche]=fenster.querySelectorAll('canvas'),c=flaeche.getContext('2d'),buehne=fenster.querySelector('.s-buehne'),tafel=fenster.querySelector('.s-tafel'),pult=fenster.querySelector('.s-pult'),stand=fenster.querySelector('.s-punkte'),zahl=fenster.querySelector('.s-zahl'),tonKnopf=fenster.querySelector('.s-ton');
+const fenster=document.getElementById('spiel'),[flaeche3d,flaeche]=fenster.querySelectorAll('canvas'),sichtKnopf=fenster.querySelector('.s-sicht'),hupKnopf=fenster.querySelector('.s-hupe'),c=flaeche.getContext('2d'),buehne=fenster.querySelector('.s-buehne'),tafel=fenster.querySelector('.s-tafel'),pult=fenster.querySelector('.s-pult'),stand=fenster.querySelector('.s-punkte'),zahl=fenster.querySelector('.s-zahl'),tonKnopf=fenster.querySelector('.s-laut');
 let spiel=null,lauf=null,g=null,vor=0,rahmen=0,gewaehlt=0,drei=null,brummt=false;
 const PFEIL={hoch:'M12 5l8 11H4z',runter:'M12 19L4 8h16z',links:'M5 12l11-8v16z',rechts:'M19 12L8 20V4z',aktion:'M12 3a9 9 0 100 18 9 9 0 000-18z'},NAMEN={hoch:'Hoch',runter:'Runter',links:'Links',rechts:'Rechts',aktion:'Los'};
 const stumm=()=>{if(brummt){KLANG.motorAus();brummt=false}};
 function masse(){if(!g)return;const w=buehne.clientWidth,h=buehne.clientHeight;if(!w||!h)return;const s=Math.min(h/540,w/620),d=Math.min(2,devicePixelRatio||1);g.W=w/s;g.H=h/s;g.s=s;flaeche.width=w*d;flaeche.height=h*d;c.setTransform(s*d,0,0,s*d,0,0);lauf?.groesse?.(w,h);if(lauf)lauf.male(c,0)}
-function neuesSpiel(){stumm();lauf?.weg?.();lauf=null;buehne.querySelector('.memo')?.remove();g={W:960,H:540,s:1,tasten:{},lkw:LKWS[spiel.wahl?gewaehlt:0],laeuft:false,zaehlt:false,vorbei:false,punkte(p){const t=spiel.wert(p);if(t!==stand.textContent)stand.textContent=t},
+function neuesSpiel(){stumm();lauf?.weg?.();lauf=null;g={W:960,H:540,s:1,tasten:{},lkw:LKWS[spiel.wahl?gewaehlt:0],laeuft:false,zaehlt:false,vorbei:false,punkte(p){const t=spiel.wert(p);if(t!==stand.textContent)stand.textContent=t},
   ende(titel,t,wert,pause=700){if(!g.laeuft)return;g.laeuft=false;g.vorbei=true;g.tasten={};stumm();const mein=g,alt=speicher.lies(spiel.id),neu=wert>0&&(alt===null||(spiel.weniger?wert<alt:wert>alt));if(neu)speicher.merk(spiel.id,wert);stand.textContent=spiel.wert(wert);karten();
-   setTimeout(()=>{if(g===mein&&fenster.open){if(neu){KLANG.sieg();KLANG.rekord()}else KLANG.verloren();zeigeTafel(titel,`<p>${t}</p><p class="s-ergebnis">${spiel.wert(wert)}</p><p>${neu?'Neuer Bestwert! 🎉':`Dein Bestwert: ${alt===null?'–':spiel.wert(alt)}`}</p>`,'Nochmal spielen')}},pause)}};
- flaeche3d.hidden=!spiel.drei;masse();lauf=spiel.drei?drei[spiel.neu3d](g,flaeche3d):spiel.neu(g);if(lauf.feld)buehne.prepend(lauf.feld);flaeche.hidden=!!lauf.feld;g.punkte(0);masse()}
+   setTimeout(()=>{if(g===mein&&fenster.open){if(neu){KLANG.sieg();KLANG.rekord()}else if(!spiel.menue||!wert)KLANG.verloren();zeigeTafel(titel,`<p>${t}</p><p class="s-ergebnis">${spiel.wert(wert)}</p><p>${neu?'Neuer Bestwert! 🎉':`Dein Bestwert: ${alt===null?'–':spiel.wert(alt)}`}</p>`,spiel.menue?'Nächster Auftrag':'Nochmal spielen')}},pause)}};
+ flaeche3d.hidden=!spiel.drei;masse();lauf=null;if(spiel.drei){try{lauf=drei[spiel.neu3d](g,flaeche3d)}catch(e){if(!spiel.neu)throw e;console.error(e);flaeche3d.hidden=true}}lauf??=spiel.neu(g);if(lauf.feld)buehne.prepend(lauf.feld);flaeche.hidden=!!lauf.feld;g.punkte(0);masse();sichtKnopf.hidden=!lauf.sichtbar;hupKnopf.hidden=!lauf.taste||!!lauf.feld||spiel.tasten.includes('aktion')||!(lauf.motor||lauf.fahrt)}
+const zeigeMenue=()=>{tafel.innerHTML=`<div>${`<h2>${spiel.name}</h2>`}${lauf.menue()}</div>`;tafel.hidden=false;tafel.scrollTop=0};
 function zeigeTafel(titel,inhalt,knopf){tafel.innerHTML=`<div><h2>${titel}</h2>${inhalt}${spiel.wahl?`<div class="s-lkws" role="group" aria-label="LKW aussuchen">${LKWS.map((l,i)=>`<button type="button" data-lkw="${i}" aria-pressed="${i===gewaehlt}"><img src="${l.bild}" alt="">${l.name}</button>`).join('')}</div>`:''}${knopf?`<button type="button" class="s-start">${knopf}</button>`:''}</div>`;tafel.hidden=false;tafel.querySelector('.s-start')?.focus()}
-function starte(){KLANG.start();if(g.vorbei)neuesSpiel();tafel.hidden=true;fenster.focus();if(spiel.eigenerStart){g.laeuft=true;return}
+function starte(){KLANG.start();if(g.vorbei){neuesSpiel();if(spiel.menue){zeigeMenue();return}}tafel.hidden=true;fenster.focus();if(spiel.eigenerStart){g.laeuft=true;return}
  g.zaehlt=true;const mein=g;let n=3;const tick=()=>{if(g!==mein||!fenster.open){zahl.textContent='';return}zahl.textContent=n||'LOS!';zahl.animate([{transform:'scale(2.2)',opacity:0},{transform:'scale(1)',opacity:1,offset:.3},{transform:'scale(.8)',opacity:0}],{duration:n?620:700,fill:'forwards'});KLANG.zaehl(!n);if(!n){g.zaehlt=false;g.laeuft=true;return}n--;setTimeout(tick,620)};tick()}
 async function oeffneSpiel(id){spiel=SPIELE.find(s=>s.id===id);KLANG.start();fenster.setAttribute('aria-label',spiel.name);fenster.querySelector('.s-name').textContent=spiel.name;pult.innerHTML=spiel.tasten.map(t=>`<button type="button" data-taste="${t}" aria-label="${spiel.namen?.[t]||NAMEN[t]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PFEIL[t]}"/></svg>${spiel.namen?.[t]?`<span>${spiel.namen[t]}</span>`:''}</button>`).join('');pult.dataset.n=spiel.tasten.length;stand.textContent='';zahl.textContent='';
  lied.volume=LAUTSTAERKE*.3;fenster.showModal();wurzel.style.overflow='hidden';
  if(spiel.drei&&!drei){flaeche3d.hidden=flaeche.hidden=true;zeigeTafel(spiel.name,'<p>Der LKW wird warmgefahren …</p>','');const mein=spiel;try{drei=await lade3d()}catch(e){console.error(e)}if(!fenster.open||spiel!==mein)return}
  try{neuesSpiel()}catch(e){console.error(e);lauf=g=null;flaeche3d.hidden=flaeche.hidden=true;zeigeTafel(spiel.name,'<p>Dieses Spiel braucht 3D-Grafik, und die ist in deinem Browser nicht verfügbar. Probier eins der anderen Spiele aus.</p>','');return}
- zeigeTafel(spiel.name,`<p>${spiel.hilfe}</p>`,'Los geht’s');vor=performance.now();cancelAnimationFrame(rahmen);rahmen=requestAnimationFrame(bild)}
-function bild(t){if(!fenster.open||!g)return;rahmen=requestAnimationFrame(bild);const dt=Math.min(.04,Math.max(0,(t-vor)/1000));vor=t;if(lauf.feld)return;if(g.laeuft){lauf.schritt(dt);const m=g.laeuft&&lauf.motor?.();if(m){KLANG.motor(...m);brummt=true}}if(spiel.id==='nacht')KLANG.regen(g.laeuft?.05:.02);lauf.male(c,dt)}
+ if(spiel.menue)zeigeMenue();else zeigeTafel(spiel.name,`<p>${spiel.hilfe}</p>`,'Los geht’s');vor=performance.now();cancelAnimationFrame(rahmen);rahmen=requestAnimationFrame(bild)}
+function bild(t){if(!fenster.open||!g)return;rahmen=requestAnimationFrame(bild);const dt=Math.min(.04,Math.max(0,(t-vor)/1000));vor=t;if(lauf.feld)return;if(g.laeuft){lauf.schritt(dt);const m=g.laeuft&&lauf.motor?.(),w=g.laeuft&&lauf.fahrt?.();if(m){KLANG.motor(m[0],m[1],m[2]??1,g.lkw.name);brummt=true}if(w){KLANG.fahrt(...w);brummt=true}}if(spiel.id==='nacht')KLANG.regen(g.laeuft?.05:.02);lauf.male(c,dt)}
 new ResizeObserver(masse).observe(buehne);
-fenster.addEventListener('close',()=>{cancelAnimationFrame(rahmen);if(g)g.laeuft=false;brummt=false;KLANG.still();lauf?.weg?.();buehne.querySelector('.memo')?.remove();g=lauf=null;wurzel.style.overflow='';lied.volume=LAUTSTAERKE;karten()});
+fenster.addEventListener('close',()=>{cancelAnimationFrame(rahmen);if(g)g.laeuft=false;brummt=false;KLANG.still();lauf?.weg?.();g=lauf=null;wurzel.style.overflow='';lied.volume=LAUTSTAERKE;karten()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&g){g.tasten={};KLANG.still();brummt=false}});
 fenster.querySelector('.s-zu').onclick=()=>fenster.close();addEventListener('hashchange',()=>fenster.open&&fenster.close());
 const zeigTon=()=>{tonKnopf.setAttribute('aria-pressed',KLANG.an);tonKnopf.setAttribute('aria-label',KLANG.an?'Töne ausschalten':'Töne einschalten')};zeigTon();tonKnopf.onclick=()=>{KLANG.start();KLANG.schalte();zeigTon();fenster.focus()};
-tafel.addEventListener('click',e=>{const l=e.target.closest('[data-lkw]');if(l){gewaehlt=+l.dataset.lkw;KLANG.klick();tafel.querySelectorAll('[data-lkw]').forEach(k=>k.setAttribute('aria-pressed',k===l));neuesSpiel()}else if(e.target.closest('.s-start'))starte()});
-const TASTE={ArrowUp:'hoch',ArrowDown:'runter',ArrowLeft:'links',ArrowRight:'rechts',w:'hoch',s:'runter',a:'links',d:'rechts',W:'hoch',S:'runter',A:'links',D:'rechts',' ':'aktion',h:'aktion',H:'aktion'};
+tafel.addEventListener('click',e=>{const sm=e.target.closest('[data-sim]');if(sm){KLANG.start();KLANG.klick();const w=lauf.waehle(sm.dataset.sim);if(w==='menue')zeigeMenue();else if(w==='start'){masse();starte()}return}const l=e.target.closest('[data-lkw]');if(l){gewaehlt=+l.dataset.lkw;KLANG.klick();tafel.querySelectorAll('[data-lkw]').forEach(k=>k.setAttribute('aria-pressed',k===l));neuesSpiel()}else if(e.target.closest('.s-start'))starte()});
+const TASTE={ArrowUp:'hoch',ArrowDown:'runter',ArrowLeft:'links',ArrowRight:'rechts',w:'hoch',s:'runter',a:'links',d:'rechts',W:'hoch',S:'runter',A:'links',D:'rechts',' ':'aktion',h:'aktion',H:'aktion',c:'sicht',C:'sicht',q:'blinkl',Q:'blinkl',e:'blinkr',E:'blinkr'};
+sichtKnopf.onclick=()=>{lauf?.taste?.('sicht');fenster.focus()};hupKnopf.onclick=()=>{if(g?.laeuft)lauf.taste('aktion');fenster.focus()};
 const druck=(t,an,wdh)=>{if(!g?.laeuft)return;if(an&&!wdh&&!g.tasten[t])lauf.taste?.(t);if(g)g.tasten[t]=an};
 fenster.addEventListener('keydown',e=>{const t=TASTE[e.key];if(!t||lauf?.feld)return;if(g?.laeuft||g?.zaehlt){if(t==='aktion'&&e.target.closest('button'))fenster.focus();e.preventDefault()}druck(t,true,e.repeat)});
 addEventListener('keyup',e=>{const t=TASTE[e.key];if(t&&g)g.tasten[t]=false});addEventListener('blur',()=>{if(g)g.tasten={}});
@@ -283,6 +254,7 @@ pult.addEventListener('contextmenu',e=>e.preventDefault());
 const ort=e=>{const r=flaeche.getBoundingClientRect();return[(e.clientX-r.left)/g.s,(e.clientY-r.top)/g.s]};
 flaeche.addEventListener('pointerdown',e=>{if(g?.laeuft){flaeche.setPointerCapture(e.pointerId);lauf.tipp?.(...ort(e))}});
 flaeche.addEventListener('pointermove',e=>{if(g?.laeuft&&(e.buttons||e.pointerType==='mouse'))lauf.zieh?.(...ort(e))});
+for(const n of ['pointerup','pointercancel'])flaeche.addEventListener(n,()=>lauf?.sichtbar&&lauf.los?.());
 
 // Übersicht mit Bestwerten
 const liste=document.getElementById('spiele-liste');
@@ -290,5 +262,5 @@ liste.innerHTML=SPIELE.map(s=>`<button type="button" class="s-karte" data-spiel=
 function karten(){for(const s of SPIELE){const w=speicher.lies(s.id);liste.querySelector(`[data-spiel="${s.id}"] em`).textContent=w===null?'Noch nicht gespielt':`Dein Bestwert: ${s.wert(w)}`}}
 karten();liste.addEventListener('click',e=>{const k=e.target.closest('[data-spiel]');if(k)oeffneSpiel(k.dataset.spiel)});
 liste.querySelectorAll('.s-karte').forEach((k,i)=>{k.style.opacity=0;new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();k.style.opacity='';k.animate([{opacity:0,transform:ruhig?'none':'translateY(70px) rotate(2deg)'},{opacity:1,transform:'none'}],{duration:800,delay:i%3*110,fill:'backwards',easing:'cubic-bezier(.2,1.2,.4,1)'})},{threshold:.1}).observe(k)});
-window.funkSpiele={SPIELE,hilfe:{zufall,wahl,klemm,misch,text,kasten,herzen},get lauf(){return lauf},get g(){return g}};
+window.funkSpiele={SPIELE,logik:{duell,parken,berg},hilfe:{zufall,wahl,klemm,misch,text,kasten,herzen},get lauf(){return lauf},get g(){return g}};
 })();
