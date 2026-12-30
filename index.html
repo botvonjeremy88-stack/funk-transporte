@@ -113,6 +113,9 @@ nav .menue>button::after{margin:0 .3rem .2rem 0}nav button.aktiv,.liste>a[aria-c
 .termin{border-top:4px solid #89cff0;padding:1.4rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.6rem 2rem}.termin b{font:800 2rem/1.1 'Barlow Condensed',sans-serif;display:block}
 .leer{background:#fff;border:3px dashed #89cff0;padding:2rem}.leer b{font:800 1.8rem/1.1 'Barlow Condensed',sans-serif;display:block;margin-bottom:.4rem}
 .ziel-zeile{margin-top:1.6rem}.ziel-zeile p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;font-weight:600}.balken{height:22px;background:#fff;border:2px solid #000;margin-top:.4rem}.balken i{display:block;height:100%;background:#89cff0}.stand{margin-top:1.5rem;font-size:1rem}
+/* Galerie */
+.g-bild{margin:0}.g-bild+.g-bild{margin-top:3.5rem}.g-bild img{width:100%;height:auto;display:block}.g-bild img+img{margin-top:1.25rem}
+.g-bild figcaption{border-top:4px solid #89cff0;padding-top:.7rem;font:400 1.15rem/1.5 Barlow,sans-serif}.g-bild b,.g-bild span{display:block}.g-bild b{font:800 clamp(1.6rem,3vw,2rem)/1.15 'Barlow Condensed',sans-serif;margin-bottom:.3rem}
 /* Häufige Fragen */
 .faq>div{align-items:start}.faq img{aspect-ratio:16/10;object-fit:cover}
 .faq img[src="kuehler.jpg"]{aspect-ratio:auto}
@@ -195,7 +198,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 @media(max-width:700px){#fahren p,#chefs p{font-size:1.1rem}#team p{font-size:1.08rem}#team .gross{font-size:1.3rem}#flotte .tabs button{font-size:1.05rem;padding:.6rem 1rem}}
 </style></head><body>
 
-<nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a></div></div><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div><a href="#partner">Partnerspeditionen</a></div></nav>
+<nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a><a href="#bildergalerie">Galerie</a></div></div><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div><a href="#partner">Partnerspeditionen</a></div></nav>
 <main id="start">
 <div class="fahrt"><header class="hero">
 <h1 aria-label="Funk Transporte">Funk Transporte</h1>
@@ -316,6 +319,11 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <h2 class="abstand">Als Nächstes dran</h2><div id="a-ziele"></div>
 <p class="abstand"><a class="btn" href="https://sped-hub.com/#/firmen/funk-transporte/errungenschaften" target="_blank" rel="noopener">Alle bei SpedHub ansehen</a></p>
 <p class="stand" id="a-stand"></p></section>
+</main>
+
+<main id="bildergalerie" hidden>
+<header class="v-kopf"><h1>Galerie</h1><p>Unsere schönsten Bilder von unterwegs. Tipp auf ein Bild, dann siehst du es groß.</p></header>
+<section class="seite" id="galerie-liste"></section>
 </main>
 
 <main id="fragen" hidden>
@@ -655,7 +663,7 @@ const wurzel=document.documentElement,gross=document.getElementById('gross'),gro
 let reihe=[],nr=0;
 const markiere=()=>document.querySelectorAll('section img').forEach(b=>{b.dataset.gross='';b.tabIndex=0;b.setAttribute('role','button')});
 function zeige(i){
- nr=(i+reihe.length)%reihe.length;const b=reihe[nr],titel=b.parentElement.querySelector('figcaption,h3');
+ nr=(i+reihe.length)%reihe.length;const b=reihe[nr],f=b.parentElement,titel=f.querySelector('figcaption b')||f.querySelector('figcaption,h3');
  grossBild.src=b.src;grossBild.alt=b.alt;gross.querySelector('p').textContent=titel?titel.textContent:'';
  gross.querySelectorAll('.vor,.rueck').forEach(k=>k.hidden=reihe.length<2);
 }
@@ -672,7 +680,7 @@ tabs.addEventListener('click',markiere);markiere();
 // Der große LKW fährt beim Scrollen über die Straße im Titelbild, danach fährt der kleine am unteren Rand weiter.
 const fort=document.createElement('div');fort.className='fort';fort.setAttribute('aria-hidden','true');
 fort.append(lkw.cloneNode(true));document.body.append(fort);
-const fahrt=document.querySelector('.fahrt'),start=document.getElementById('start'),seiten=['impressum','datenschutz','partner','fragen','verantwortung','news','events','auszeichnungen'];
+const fahrt=document.querySelector('.fahrt'),start=document.getElementById('start'),seiten=['impressum','datenschutz','partner','fragen','verantwortung','news','events','auszeichnungen','bildergalerie'];
 kolonne(document.getElementById('v-konvoi'),0);
 let ort=ruhig?0:-1,weg=0,laeuft=false; // ort: 0 = ganz links, 1 = rechts aus dem Bild gefahren
 function fahre(){
@@ -724,6 +732,8 @@ function preiseLive(a){
 // Nächstes Ziel rechnet sich aus den aktuellen Zahlen in zahlen.js
 const ziele=()=>document.getElementById('a-ziele').innerHTML=[['Kilometer',ZAHLEN.km,[1e5,25e4,5e5,1e6,25e5,5e6,1e7]],['Touren',ZAHLEN.touren,[100,250,500,1000,2500,5000,1e4]]].map(([n,w,z])=>{const ziel=z.find(x=>x>w)??w,f=x=>x.toLocaleString('de-DE');return `<div class="ziel-zeile"><p><span>${f(ziel)} ${n}</span><span>${f(w)} geschafft</span></p><div class="balken"><i style="width:${Math.min(100,w/ziel*100)}%"></i></div></div>`}).join('');
 ziele();
+// Galerie: Bilder und Unterschriften stehen in inhalte.js
+document.getElementById('galerie-liste').innerHTML=GALERIE.map(g=>`<figure class="g-bild">${g.bilder.map(b=>`<img src="${sauber(b.datei)}" alt="${sauber(b.alt)}" width="${+b.breite}" height="${+b.hoehe}" loading="lazy">`).join('')}<figcaption><b>${sauber(g.titel)}</b>${g.zeilen.map(z=>`<span>${sauber(z)}</span>`).join('')}</figcaption></figure>`).join('');
 markiere();
 
 // Fenster „Jetzt bewerben“ mit HaulMP und SpedHub

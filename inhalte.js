@@ -12,6 +12,14 @@ const NEWS=[
 const EVENTS=[
 ];
 
+// Galerie: neue Beiträge einfach oben einfügen. Ein Beitrag hat ein oder mehrere Bilder und eine Unterschrift.
+// titel und zeilen = Unterschrift, alt = Beschreibung für Blinde
+const GALERIE=[
+ {titel:'Die erste große Fahrt auf den Großglockner',zeilen:['Geladen: 23 Tonnen Steine im Kipper und 5 Tonnen medizinische Impfstoffe im Kühler.','Natürlich haben wir mal angehalten, um die schöne Aussicht zu genießen.'],bilder:[
+  {datei:'galerie-grossglockner-1.webp',breite:2400,hoehe:1005,alt:'Scania und DAF von Funk Transporte nebeneinander auf einem verschneiten Parkplatz in den Bergen'},
+  {datei:'galerie-grossglockner-2.webp',breite:2400,hoehe:1005,alt:'Scania V8 von Funk Transporte auf einer verschneiten Bergstraße mit Flaggen'}]}
+];
+
 // Auszeichnungen von SpedHub, Stand 29.12.2026
 const AUSZEICHNUNGEN={anzahl:30,punkte:555,stand:'2026-12-29',liste:[
  ['Pünktlichkeitsgarantie','Mindestens 95 Prozent unserer Termin-Lieferungen kamen in einem Monat rechtzeitig an.','2026-12-27'],
