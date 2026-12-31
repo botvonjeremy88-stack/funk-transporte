@@ -6,3 +6,12 @@ workers_dev = true
 preview_urls = false
 # im Dashboard eingetragene Variablen beim Aktualisieren behalten
 keep_vars = true
+
+# Speicher für die Ranglisten der Spiele
+[[durable_objects.bindings]]
+name = "RANG"
+class_name = "Rangliste"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Rangliste"]

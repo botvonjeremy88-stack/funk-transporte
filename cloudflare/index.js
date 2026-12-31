@@ -40,10 +40,83 @@ async function neu(key) {
   return { stand: new Date().toISOString(), zahlen: firma?.daten ?? null, auszeichnungen: preise?.daten ?? null, fahrer };
 }
 
+// Ranglisten der Spiele: je Spiel und Name bleibt nur das beste Ergebnis stehen.
+// von/bis: was in dem Spiel überhaupt möglich ist. weniger: die kleinste Zahl gewinnt (Zeit in Sekunden).
+const SPIELE = { sim: { bis: 100000 }, nacht: { bis: 1000000 }, turm: { bis: 200000 }, slalom: { bis: 200000 },
+  berg: { bis: 3900 }, parken: { bis: 100000 }, duell: { von: 8, bis: 300, weniger: true } };
+// Namen löschen: hier klein geschrieben eintragen, dann verschwinden sie beim nächsten Abruf aus allen Ranglisten.
+const WEG = [];
+const BOESE = /hitler|nazi|siegheil|himmler|goebbels|fuck|fick|fotze|hure|nutte|schlampe|wichs|arschl|schwuchtel|kanak|nigg|neger|spast|mongo|missgeburt|porn|penis|vagina|bitch|cunt|slut|vergewalt|kinderf|judens|zigeuner|kkk|1488/;
+const schlicht = n => n.toLowerCase().replace(/[013457@$]/g, z => 'oieastas'['013457@$'.indexOf(z)]).replace(/[^a-zäöüß]/g, '');
+export function pruefName(roh) {
+  const name = String(roh ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+  if (!/^[\p{L}\p{N} ._-]{2,16}$/u.test(name) || !/[\p{L}\p{N}]/u.test(name)) return { fehler: 'Der Name braucht 2 bis 16 Buchstaben oder Zahlen.' };
+  if (BOESE.test(schlicht(name)) || BOESE.test(name.toLowerCase().replace(/[ ._-]/g, ''))) return { fehler: 'Dieser Name geht nicht. Nimm bitte einen anderen.' };
+  return { name };
+}
+
+export class Rangliste {
+  constructor(ctx) {
+    this.sql = ctx.storage.sql;
+    this.takt = new Map(); // wie oft jemand gerade schreibt, nur im Arbeitsspeicher
+    this.sql.exec('CREATE TABLE IF NOT EXISTS rang (spiel TEXT, schl TEXT, name TEXT, wert REAL, zeit INTEGER, PRIMARY KEY (spiel, schl))');
+    for (const n of WEG) this.sql.exec('DELETE FROM rang WHERE schl = ?', n);
+  }
+  liste(spiel, name) {
+    const w = SPIELE[spiel].weniger, schl = String(name || '').toLowerCase();
+    const top = this.sql.exec(`SELECT name, wert FROM rang WHERE spiel = ? ORDER BY wert ${w ? 'ASC' : 'DESC'}, zeit LIMIT 50`, spiel).toArray();
+    const anzahl = this.sql.exec('SELECT COUNT(*) AS n FROM rang WHERE spiel = ?', spiel).one().n;
+    const ich = this.sql.exec('SELECT name, wert, zeit FROM rang WHERE spiel = ? AND schl = ?', spiel, schl).toArray()[0];
+    const platz = ich ? 1 + this.sql.exec(`SELECT COUNT(*) AS n FROM rang WHERE spiel = ? AND (wert ${w ? '<' : '>'} ? OR (wert = ? AND zeit < ?))`, spiel, ich.wert, ich.wert, ich.zeit).one().n : null;
+    return { top, anzahl, ich: ich ? { name: ich.name, wert: ich.wert, platz } : null };
+  }
+  async fetch(anfrage) {
+    const d = await anfrage.json();
+    if (d.wert !== undefined) {
+      const jetzt = Date.now(), t = (this.takt.get(d.wer) || []).filter(q => jetzt - q < 60000);
+      if (t.length >= 30) return Response.json({ fehler: 'Das waren gerade zu viele Einträge. Warte eine Minute.' }, { status: 429 });
+      if (this.takt.size > 5000) this.takt.clear();
+      this.takt.set(d.wer, [...t, jetzt]);
+      const w = SPIELE[d.spiel].weniger, schl = d.name.toLowerCase();
+      this.sql.exec(`INSERT INTO rang VALUES (?, ?, ?, ?, ?) ON CONFLICT (spiel, schl) DO UPDATE SET name = excluded.name, wert = excluded.wert, zeit = excluded.zeit WHERE excluded.wert ${w ? '<' : '>'} rang.wert`, d.spiel, schl, d.name, d.wert, jetzt);
+      // Höchstens 3000 Namen je Spiel behalten
+      this.sql.exec(`DELETE FROM rang WHERE spiel = ?1 AND schl IN (SELECT schl FROM rang WHERE spiel = ?1 ORDER BY wert ${w ? 'ASC' : 'DESC'}, zeit LIMIT -1 OFFSET 3000)`, d.spiel);
+    }
+    return Response.json(this.liste(d.spiel, d.name));
+  }
+}
+
+async function rang(anfrage, env, antwort) {
+  const url = new URL(anfrage.url), frag = async d => {
+    const r = await env.RANG.get(env.RANG.idFromName('alle')).fetch('https://rang.intern/', { method: 'POST', body: JSON.stringify(d) });
+    return antwort(await r.json(), r.status);
+  };
+  if (!env.RANG) return antwort({ fehler: 'Die Rangliste ist noch nicht eingerichtet.' }, 503);
+  if (anfrage.method === 'GET') {
+    const spiel = url.searchParams.get('spiel');
+    if (!Object.hasOwn(SPIELE, spiel || '')) return antwort({ fehler: 'Dieses Spiel gibt es nicht.' }, 400);
+    return frag({ spiel, name: (url.searchParams.get('name') || '').slice(0, 40) });
+  }
+  if (anfrage.method !== 'POST') return antwort({ fehler: 'Das geht hier nicht.' }, 405);
+  if (anfrage.headers.get('Origin') !== SEITE) return antwort({ fehler: 'Einträge gehen nur über die Website.' }, 403);
+  const roh = await anfrage.text();
+  let d = null;
+  try { if (roh.length < 500) d = JSON.parse(roh); } catch {}
+  if (!d || typeof d !== 'object') return antwort({ fehler: 'Der Eintrag ist unvollständig.' }, 400);
+  const n = pruefName(d.name);
+  if (n.fehler) return antwort({ fehler: n.fehler, name: false }, 400);
+  if (d.spiel === undefined) return antwort({ name: n.name }); // nur den Namen prüfen
+  if (typeof d.spiel !== 'string' || !Object.hasOwn(SPIELE, d.spiel)) return antwort({ fehler: 'Dieses Spiel gibt es nicht.' }, 400);
+  const s = SPIELE[d.spiel], wert = d.wert;
+  if (typeof wert !== 'number' || !Number.isFinite(wert) || wert < (s.von ?? 1) || wert > s.bis) return antwort({ fehler: 'Dieses Ergebnis ist nicht möglich.' }, 400);
+  return frag({ spiel: d.spiel, name: n.name, wert: s.weniger ? Math.round(wert * 100) / 100 : Math.round(wert), wer: anfrage.headers.get('CF-Connecting-IP') || '?' });
+}
+
 export default {
   async fetch(anfrage, env) {
     const antwort = (daten, status = 200) => new Response(JSON.stringify(daten), { status, headers: {
       'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': SEITE, 'Cache-Control': 'no-store' } });
+    if (new URL(anfrage.url).pathname === '/rang') return rang(anfrage, env, antwort).catch(() => antwort({ fehler: 'Die Rangliste macht kurz Pause.' }, 500));
     if (anfrage.method !== 'GET') return antwort({ fehler: 'Nur lesen erlaubt' }, 405);
     const key = (env.SPEDHUB_KEY || '').trim();
     if (!key) return antwort({ fehler: 'Das Secret SPEDHUB_KEY fehlt noch.' }, 500);
