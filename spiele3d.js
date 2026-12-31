@@ -1,6 +1,6 @@
 // Die 3D-Spiele: Nachtfahrt und Container-Turm. Wird erst geladen, wenn jemand eins davon öffnet.
-import * as T from './lib/three.js?v=20261231t';
-import{lkwFabrik}from'./lkw.js?v=20261231t';
+import * as T from './lib/three.js?v=20261231u';
+import{lkwFabrik}from'./lkw.js?v=20261231u';
 export {T};
 const {zufall,wahl,klemm,misch,text,kasten,herzen}=window.funkSpiele.hilfe,TAU=Math.PI*2;
 const lader=new T.TextureLoader(),texturen={};
@@ -25,7 +25,7 @@ function himmelBild({oben,mitte,rand,boden,sonne=null,sf=[255,240,210],wolken=.5
 
 // Bühne: ein Zeichner für alle 3D-Spiele. Sechs Stufen von schön bis sparsam; läuft ein Spiel nicht flüssig, wird sofort eine Stufe sparsamer gezeichnet.
 const STUFEN=[{d:1.5,film:1,s:4,sch:2048},{d:1.25,film:1,s:4,sch:2048},{d:1,film:1,s:2,sch:1024},{d:1,film:0,s:0,sch:1024},{d:.8,film:0,s:0,sch:0},{d:.62,film:0,s:0,sch:0}];
-const handy=matchMedia('(pointer:coarse)').matches,GP='funk-spiel-grafik',grafik={wahl:'auto',stufe:handy?2:1};try{const q=JSON.parse(localStorage.getItem(GP)||'null');if(q&&['auto','schoen','schnell'].includes(q.wahl)&&STUFEN[q.stufe])Object.assign(grafik,q)}catch{}
+const handy=window.HANDY,GP='funk-spiel-grafik',grafik={wahl:'auto',stufe:handy?2:1};try{const q=JSON.parse(localStorage.getItem(GP)||'null');if(q&&['auto','schoen','schnell'].includes(q.wahl)&&STUFEN[q.stufe])Object.assign(grafik,q)}catch{}
 const merkG=()=>{try{localStorage.setItem(GP,JSON.stringify(grafik))}catch{}};
 const setzGrafik=w=>{grafik.wahl=w;grafik.stufe=w==='schoen'?0:w==='schnell'?4:handy?2:1;merkG()};
 let gl=null;

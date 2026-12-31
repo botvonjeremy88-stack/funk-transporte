@@ -3,6 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Funk Transporte – virtuelle Spedition aus Kiel</title>
 <meta name="description" content="Funk Transporte ist eine virtuelle Spedition aus Kiel für den Euro Truck Simulator 2. Lern unser Team, unsere LKWs und unsere Touren kennen und fahr mit.">
+<script>
+// Merkt, womit jemand hier ist: Handy und Tablet bekommen Knöpfe zum Tippen und eine leichtere Spielhalle, Computer die Tasten.
+// Zum Testen am Computer: ?ansicht=handy an die Adresse hängen
+window.HANDY=/[?&]ansicht=handy/.test(location.search)||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1||matchMedia('(any-pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;
+document.documentElement.classList.add(HANDY?'handy':'computer');
+</script>
 <link rel="stylesheet" href="lib/schriften.css">
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
@@ -143,7 +149,10 @@ nav .menue>button::after{margin:0 .3rem .2rem 0}nav button.aktiv,.liste>a[aria-c
 .h-nebel{position:absolute;inset:0;background:radial-gradient(ellipse 60vmax 46vmax at 50% 44%,#dff3fd 0,#89cff0 3%,#2a7fae 8%,#0b2a3f 17%,#04070bd9 30%,#04070b66 55%,#04070b00 75%),linear-gradient(#04070b00 60%,#04070bcc)}
 .h-strahl{position:absolute;left:50%;top:-12%;width:46vmax;height:120%;margin-left:-23vmax;transform-origin:50% 0;background:linear-gradient(#89cff04d,#89cff000 78%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);animation:h-strahl 9s ease-in-out infinite alternate}.h-strahl+.h-strahl{animation-delay:-4.5s;animation-duration:12s}@keyframes h-strahl{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
 .h-ding{left:-26px;top:-26px;width:52px;height:52px;animation:h-ding 17s linear infinite;animation-delay:calc(var(--n)*-17s)}.h-ding svg{width:52px;height:52px;display:block;filter:drop-shadow(0 0 8px #89cff0)}@keyframes h-ding{from{transform:translate3d(var(--x),var(--y),-3200px) rotateZ(0)}to{transform:translate3d(var(--x),var(--y),520px) rotateZ(var(--r))}}
-.h-aus .h-raum *,.h-aus .h-strahl{animation-play-state:paused}@media(max-width:720px){.h-raum{--w:300px;scale:.8}.h-spiegel,.h-zug:nth-child(3n) .h-seite{display:none}.h-rohr{left:-300px;width:600px}}@media(prefers-reduced-motion:reduce){.h-raum *,.h-strahl{animation-play-state:paused!important}}
+.h-aus .h-raum,.h-aus .h-strahl{display:none}
+/* Handy: weniger und kleinere Flächen, sonst geht dem Handy der Speicher aus */
+.handy .h-zug{will-change:auto}.handy .h-vorn{left:-75px;top:-150px;width:150px;height:320px;background-size:1050px 320px;background-position-x:calc(var(--b)*-150px);transform:translateX(calc(var(--s)*var(--w))) rotateY(calc(var(--s)*-90deg)) scale(2)}.handy .h-boden{left:-125px;top:-325px;width:250px;height:650px;background-size:50px 50px;transform:translate3d(0,330px,-2100px) rotateX(90deg) scale(8);animation-name:h-boden2}@keyframes h-boden2{from{transform:translate3d(0,330px,-2100px) rotateX(90deg) scale(8)}to{transform:translate3d(0,330px,-1700px) rotateX(90deg) scale(8)}}.handy .h-ding svg{filter:none}.handy .h-rohr{box-shadow:0 0 18px 6px #89cff0}
+.handy #spiel{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.handy #spiel input{-webkit-user-select:text;user-select:text}@media(max-width:720px){.h-raum{--w:300px;scale:.8}.h-spiegel,.h-zug:nth-child(3n) .h-seite{display:none}.h-rohr{left:-300px;width:600px}}@media(prefers-reduced-motion:reduce){.h-raum *,.h-strahl{animation-play-state:paused!important}}
 .s-kopf{height:clamp(330px,62vh,620px);display:grid;place-items:center;text-align:center;overflow:hidden}#games .g-titel{position:static;padding:0 5vw;max-width:none}#games .g-titel::before,#games .g-titel::after{display:none}#games .g-titel h1{font-size:clamp(5rem,17vw,13rem);line-height:.95;color:#fff;text-shadow:0 0 6px #fff,0 0 22px #89cff0,0 0 60px #89cff0,0 0 120px #3aa5dd;animation:h-neon 7s linear infinite}@keyframes h-neon{0%,41%,44%,47%,100%{opacity:1}42%,45.5%{opacity:.7}}#games .g-titel p{margin:.6rem auto 0;font-size:clamp(1.1rem,1.6vw,1.4rem);font-weight:600;text-shadow:0 2px 10px #000,0 0 26px #000}
 #s-konvoi{background:linear-gradient(#04070b00,#04070bcc 60%)}
 .s-liste{max-width:1320px;margin:auto;padding:clamp(3rem,8vh,5rem) 6vw clamp(5rem,12vh,8rem);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3rem 2.2rem}
@@ -171,7 +180,7 @@ nav .menue>button::after{margin:0 .3rem .2rem 0}nav button.aktiv,.liste>a[aria-c
 .s-start{margin-top:1rem;padding:.8rem 2rem;border:0;border-radius:6px;background:#12833a;color:#fff;font:600 1.2rem Barlow,sans-serif;cursor:pointer}.s-start:hover{background:#0c6a2d}
 .s-lkws{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem}.s-lkws button{padding:.5rem .3rem .4rem;border:2px solid #4a5a63;border-radius:6px;background:#101417;color:#fff;font:600 .95rem Barlow,sans-serif;cursor:pointer}.s-lkws img{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:contain;margin-bottom:.3rem}.s-lkws button[aria-pressed=true]{border-color:#89cff0;background:#22343f}@media(max-width:520px){.s-lkws{grid-template-columns:1fr 1fr}}
 .s-pult{display:none;gap:.7rem;padding:.6rem .8rem calc(.7rem + env(safe-area-inset-bottom,0px));background:#000}.s-pult button{flex:1;height:74px;display:flex;align-items:center;justify-content:center;gap:.5rem;border:2px solid #89cff0;border-radius:12px;background:#101417;color:#fff;font:600 1.1rem Barlow,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.s-pult button.an{background:#89cff0}.s-pult svg{width:32px;height:32px;fill:#fff;pointer-events:none}
-@media(any-pointer:coarse){.s-pult:not([data-n="0"]){display:flex}}@media(any-pointer:coarse) and (max-height:480px){.s-pult button{height:52px}.s-pult{padding-block:.3rem}}
+.handy .s-pult:not([data-n="0"]){display:flex}@media(any-pointer:coarse){.s-pult:not([data-n="0"]){display:flex}}@media(any-pointer:coarse) and (max-height:480px){.s-pult button{height:52px}.s-pult{padding-block:.3rem}}
 .s-tasten{list-style:none;margin:.6rem 0 1rem;padding:0;display:grid;gap:.6rem}.s-tasten li{display:grid;grid-template-columns:minmax(150px,auto) 1fr;align-items:center;gap:1rem;padding:.7rem 1rem;border:2px solid #89cff0;border-radius:10px;background:#101417;text-align:left}.s-tasten b{font:800 1.4rem/1.15 "Barlow Condensed",sans-serif}.s-tasten kbd{display:inline-block;min-width:44px;padding:.35rem .7rem;border-radius:7px;background:#fff;color:#000;box-shadow:0 4px 0 #89cff0;font:600 1.1rem/1.2 Barlow,sans-serif;text-align:center}.s-schritte{margin:0;padding-left:1.4rem;text-align:left;line-height:1.6}@media(max-width:520px){.s-tasten li{grid-template-columns:1fr;gap:.45rem}}
 /* Häufige Fragen */
 .faq>div{align-items:start}.faq img{aspect-ratio:16/10;object-fit:cover}
@@ -865,6 +874,6 @@ function ansicht(){
 }
 addEventListener('hashchange',ansicht);ansicht();
 </script>
-<script src="klang.js?v=20261231t"></script>
-<script src="spiele.js?v=20261231t"></script>
+<script src="klang.js?v=20261231u"></script>
+<script src="spiele.js?v=20261231u"></script>
 </body></html>

@@ -1,6 +1,6 @@
 // Truck-Duell: Beschleunigungsrennen von der Seite mit unseren Zugmaschinen, Karriere, Geld und Tuning.
-import {T,buehne,lkw3d,himmelBild,leinwand,mat,leucht,bau,kiste,glanz,buendel,kielBild,grafik,setzGrafik} from './spiele3d.js?v=20261231t';
-import {asphalt,rauchBau} from './hof3d.js?v=20261231t';
+import {T,buehne,lkw3d,himmelBild,leinwand,mat,leucht,bau,kiste,glanz,buendel,kielBild,grafik,setzGrafik} from './spiele3d.js?v=20261231u';
+import {asphalt,rauchBau} from './hof3d.js?v=20261231u';
 const {zufall,wahl,klemm,misch,text,kasten}=window.funkSpiele.hilfe,TAU=Math.PI*2,KANTE='funk-duell',ZIEL=800;
 const euro=w=>`${Math.round(w).toLocaleString('de-DE')} €`,sek=t=>`${t.toFixed(2).replace('.',',')} s`;
 const MARKEN=['Scania','Volvo','Mercedes','DAF'],BILD={Scania:'lkw.webp',Volvo:'lkw-volvo.webp',DAF:'lkw-daf.webp',Mercedes:'lkw-mercedes.webp'};
@@ -98,7 +98,7 @@ export function duell3(g,leinw){
   g.tafel?.(`<div class="s-sim s-duell"><h2>${sieg?'Gewonnen!':'Knapp verloren'}</h2><p>${sieg?`Du warst ${ergebnis.abstand<1?'eine Nasenlänge':Math.round(ergebnis.abstand)+' Meter'} vor ${rivale.name}.`:`${rivale.name} war schneller. ${perfekt<4?'Schalte genau im grünen Bereich, das bringt am meisten.':'Mit etwas Tuning packst du es.'}`}</p>
    <p class="s-ergebnis">${sek(z)}</p>${neu?'<p>Deine neue Bestzeit! 🎉</p>':`<p>Deine Bestzeit: ${sek(stand.rekord)}</p>`}<ul class="s-lohn"><li><span>${sieg?'Siegprämie':'Antrittsgeld'}</span><b>${euro(preis)}</b></li><li><span>${perfekt} × perfekt</span><b>${euro(bonus)}</b></li>${rekordGeld?`<li><span>Bestzeit</span><b>${euro(rekordGeld)}</b></li>`:''}<li><span>Dein Geld</span><b>${euro(stand.geld)}</b></li></ul>
    <button type="button" class="s-start" data-sim="${karriere?'rennen':'training'}">${karriere?sieg?'Nächster Gegner':'Revanche':'Nochmal'}</button> <button type="button" class="s-start s-neben" data-sim="garage">Zur Garage</button></div>`)};
- let anleitung=true;const finger=matchMedia('(any-pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches,reihe=(k,t)=>`<li><span>${k.map(q=>`<kbd>${q}</kbd>`).join(' oder ')}</span><b>${t}</b></li>`,
+ let anleitung=true;const finger=window.HANDY,reihe=(k,t)=>`<li><span>${k.map(q=>`<kbd>${q}</kbd>`).join(' oder ')}</span><b>${t}</b></li>`,
   tastenBlatt=()=>`<div class="s-sim s-duell"><h3>So steuerst du deinen LKW</h3><ul class="s-tasten">${finger?reihe(['Gas / Schalten'],'Halte vor dem Start Gas. Bei Grün loslassen, danach zum Schalten tippen.')+reihe(['Nitro'],'Extra Schub, am besten ab dem 3. Gang')+reihe(['Kamera oben'],'Andere Sicht'):reihe(['Leertaste','↑'],'Gas geben und schalten')+reihe(['→','N'],'Nitro zünden')+reihe(['C'],'Andere Sicht')}</ul><ol class="s-schritte"><li>Halte die Nadel vor dem Start im grünen Bereich.</li><li>Fahr los, sobald die Ampel grün wird.</li><li>Schalte immer dann, wenn die Nadel im grünen Bereich steht.</li></ol><button type="button" class="s-start" data-sim="gelesen:1">Alles klar, zur Garage</button></div>`;
  const menue=()=>{if(anleitung)return tastenBlatt();const G=gegner();return`<div class="s-sim s-duell"><p class="s-kasse"><b>${euro(stand.geld)}</b><span>${stand.siege} ${stand.siege===1?'Sieg':'Siege'}${stand.rekord?` · Bestzeit ${sek(stand.rekord)}`:''}</span></p>
   <button type="button" class="s-gegner" data-sim="rennen"><small>Gegner ${G.nr}${G.nr<=12?' von 12':''}</small><b>${G.name}</b><span>${G.marke} · Siegprämie ${euro(G.preis)}</span><em>Rennen starten</em></button>
