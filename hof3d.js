@@ -1,5 +1,5 @@
 // Rückwärts einparken in 3D. Die Spielregeln stehen in spiele.js, hier wird nur gezeichnet.
-import {T,buehne,lkw3d,himmelBild,rausch2,tex,leinwand,mat,leucht,bau,kiste,glanz,buendel,schrift} from './spiele3d.js?v=20261231za';
+import {T,buehne,lkw3d,himmelBild,rausch2,tex,leinwand,mat,leucht,bau,kiste,glanz,buendel,schrift} from './spiele3d.js?v=20261231zb';
 const {zufall,wahl,klemm,misch,text}=window.funkSpiele.hilfe,TAU=Math.PI*2;
 export const asphalt=(farbe,wdh)=>{const t=leinwand(1024,1024,(c,B)=>{c.fillStyle=farbe;c.fillRect(0,0,B,B);for(let i=0;i<30000;i++){c.fillStyle=`rgba(${Math.random()<.5?'0,0,0':'255,255,255'},${Math.random()*.13})`;c.fillRect(Math.random()*B,Math.random()*B,2,2)}},true);t.repeat.set(...wdh);return t};
 export const rauchBau=(szene,n,farbe)=>{const l=Array.from({length:n},()=>{const m=glanz(farbe,1,1,0);m.material.blending=1;szene.add(m);return{m,t:0,v:[0,0,0],g:1}});return{neu(x,y,z,v,g=1.4,t=1.1){const q=l.find(r=>r.t<=0);if(q){q.t=q.t0=t;q.v=v;q.g=g;q.m.position.set(x,y,z)}},male(dt,kam){for(const q of l)if(q.t>0){q.t-=dt;q.g+=dt*4.4;q.m.position.x+=q.v[0]*dt;q.m.position.y+=q.v[1]*dt;q.m.position.z+=q.v[2]*dt;q.m.scale.setScalar(q.g);q.m.quaternion.copy(kam.quaternion);q.m.material.opacity=Math.max(0,q.t/q.t0)*.42}}}};
