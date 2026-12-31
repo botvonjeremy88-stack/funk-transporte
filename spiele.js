@@ -229,7 +229,7 @@ const duell=g=>{
 const P=w=>`${w.toLocaleString('de-DE')} Punkte`;
 // Die Nummer hinter dem ? bei jeder Änderung an den Spielen überall erhöhen (index.html, spiele.js, spiele3d.js, simulator.js, hof3d.js),
 // sonst mischt der Browser alte und neue Dateien, und die 3D-Spiele starten nicht.
-const lade3d=async()=>({...await import('./spiele3d.js?v=20261231p'),...await import('./simulator.js?v=20261231p'),...await import('./hof3d.js?v=20261231p'),...await import('./duell.js?v=20261231p')});
+const lade3d=async()=>({...await import('./spiele3d.js?v=20261231q'),...await import('./simulator.js?v=20261231q'),...await import('./hof3d.js?v=20261231q'),...await import('./duell.js?v=20261231q')});
 if(speicher.lies('duell')>200)try{localStorage.removeItem('funk-spiel-duell')}catch{}
 const SPIELE=[
  {id:'sim',name:'Funk Truck-Simulator',drei:true,menue:true,text:'Setz dich selbst ans Steuer: Nimm Aufträge an, fahr mit Fahrersicht und V8 quer durchs Land, verdien Geld und kauf dir weitere LKWs aus unserem Fuhrpark.',hilfe:'',neu3d:'sim',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:''},wert:w=>`${w.toLocaleString('de-DE')} €`},
@@ -244,7 +244,7 @@ const SPIELE=[
 const fenster=document.getElementById('spiel'),[flaeche3d,flaeche]=fenster.querySelectorAll('canvas'),sichtKnopf=fenster.querySelector('.s-sicht'),hupKnopf=fenster.querySelector('.s-hupe'),c=flaeche.getContext('2d'),buehne=fenster.querySelector('.s-buehne'),tafel=fenster.querySelector('.s-tafel'),pult=fenster.querySelector('.s-pult'),stand=fenster.querySelector('.s-punkte'),zahl=fenster.querySelector('.s-zahl'),tonKnopf=fenster.querySelector('.s-laut');
 let spiel=null,lauf=null,g=null,vor=0,rahmen=0,gewaehlt=0,drei=null,brummt=false;
 const PFEIL={hoch:'M12 5l8 11H4z',runter:'M12 19L4 8h16z',links:'M5 12l11-8v16z',rechts:'M19 12L8 20V4z',aktion:'M12 3a9 9 0 100 18 9 9 0 000-18z'},NAMEN={hoch:'Hoch',runter:'Runter',links:'Links',rechts:'Rechts',aktion:'Los'};
-const stumm=()=>{if(brummt){KLANG.motorAus();brummt=false}};
+const stumm=()=>{KLANG.hupeAus();if(brummt){KLANG.motorAus();brummt=false}};
 function masse(){if(!g)return;const w=buehne.clientWidth,h=buehne.clientHeight;if(!w||!h)return;const s=Math.min(h/540,w/620),d=Math.min(2,devicePixelRatio||1);g.W=w/s;g.H=h/s;g.s=s;flaeche.width=w*d;flaeche.height=h*d;c.setTransform(s*d,0,0,s*d,0,0);lauf?.groesse?.(w,h);if(lauf)lauf.male(c,0)}
 function neuesSpiel(){stumm();lauf?.weg?.();lauf=null;g={W:960,H:540,s:1,tasten:{},lkw:LKWS[spiel.wahl?gewaehlt:0],laeuft:false,zaehlt:false,vorbei:false,punkte(p){const t=spiel.wert(p);if(t!==stand.textContent)stand.textContent=t},
   uhr(t){if(t!==stand.textContent)stand.textContent=t},merk(w){const a=speicher.lies(spiel.id);if(a===null||w<a)speicher.merk(spiel.id,w)},tafel(h){stumm();tafel.innerHTML=`<div>${h}</div>`;tafel.hidden=false;tafel.scrollTop=0;tafel.querySelector('.s-start')?.focus()},
@@ -268,10 +268,10 @@ fenster.querySelector('.s-zu').onclick=()=>fenster.close();addEventListener('has
 const zeigTon=()=>{tonKnopf.setAttribute('aria-pressed',KLANG.an);tonKnopf.setAttribute('aria-label',KLANG.an?'Töne ausschalten':'Töne einschalten')};zeigTon();tonKnopf.onclick=()=>{KLANG.start();KLANG.schalte();zeigTon();fenster.focus()};
 tafel.addEventListener('click',e=>{if(e.target.closest('[data-neu]')){location.reload();return}const sm=e.target.closest('[data-sim]');if(sm){KLANG.start();KLANG.klick();const w=lauf.waehle(sm.dataset.sim);if(w==='menue')zeigeMenue();else if(w==='start'){masse();starte()}return}const l=e.target.closest('[data-lkw]');if(l){gewaehlt=+l.dataset.lkw;KLANG.klick();tafel.querySelectorAll('[data-lkw]').forEach(k=>k.setAttribute('aria-pressed',k===l));neuesSpiel()}else if(e.target.closest('.s-start'))starte()});
 const TASTE={ArrowUp:'hoch',ArrowDown:'runter',ArrowLeft:'links',ArrowRight:'rechts',w:'hoch',s:'runter',a:'links',d:'rechts',W:'hoch',S:'runter',A:'links',D:'rechts',' ':'aktion',h:'aktion',H:'aktion',c:'sicht',C:'sicht',t:'tempo',T:'tempo',n:'tempo',N:'tempo',q:'blinkl',Q:'blinkl',e:'blinkr',E:'blinkr'};
-sichtKnopf.onclick=()=>{lauf?.taste?.('sicht');fenster.focus()};hupKnopf.onclick=()=>{if(g?.laeuft)lauf.taste('aktion');fenster.focus()};
+sichtKnopf.onclick=()=>{lauf?.taste?.('sicht');fenster.focus()};hupKnopf.onpointerdown=e=>{e.preventDefault();hupKnopf.setPointerCapture(e.pointerId);if(g?.laeuft)lauf.taste('aktion')};for(const n of ['pointerup','pointercancel','lostpointercapture'])hupKnopf.addEventListener(n,()=>{KLANG.hupeAus();fenster.focus()});
 const druck=(t,an,wdh)=>{if(!g?.laeuft)return;if(an&&!wdh&&!g.tasten[t])lauf.taste?.(t);if(g)g.tasten[t]=an};
 fenster.addEventListener('keydown',e=>{const t=TASTE[e.key];if(!t||lauf?.feld)return;if(g?.laeuft||g?.zaehlt){if(t==='aktion'&&e.target.closest('button'))fenster.focus();e.preventDefault()}druck(t,true,e.repeat)});
-addEventListener('keyup',e=>{const t=TASTE[e.key];if(t&&g)g.tasten[t]=false});addEventListener('blur',()=>{if(g)g.tasten={}});
+addEventListener('keyup',e=>{const t=TASTE[e.key];if(t==='aktion')KLANG.hupeAus();if(t&&g)g.tasten[t]=false});addEventListener('blur',()=>{KLANG.hupeAus();if(g)g.tasten={}});
 pult.addEventListener('pointerdown',e=>{const k=e.target.closest('button');if(!k)return;e.preventDefault();k.setPointerCapture(e.pointerId);k.classList.add('an');druck(k.dataset.taste,true)});
 for(const n of ['pointerup','pointercancel','lostpointercapture'])pult.addEventListener(n,e=>{const k=e.target.closest('button');if(k){k.classList.remove('an');if(g)g.tasten[k.dataset.taste]=false}});
 pult.addEventListener('contextmenu',e=>e.preventDefault());

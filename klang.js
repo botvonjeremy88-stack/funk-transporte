@@ -27,6 +27,21 @@ const start=()=>{
  if(ac.state==='suspended')ac.resume();return true};
 const huelle=(l,d,t=0,ein=.005)=>{const g=ac.createGain(),n=ac.currentTime+t;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(l,n+ein);g.gain.exponentialRampToValueAtTime(.0001,n+d);g.connect(aus);return g};
 const ton=(f,d=.15,{art='triangle',l=.2,t=0,zu=f,ein}={})=>{if(!ac||!an)return;const o=ac.createOscillator(),n=ac.currentTime+t;o.type=art;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(Math.max(20,zu),n+d);o.connect(huelle(l,d,t,ein));o.start(n);o.stop(n+d+.05)};
+// Presslufthorn: vier Trompeten mit scharrender Membran, Druckluft, die erst Druck aufbaut, und Nachhall vom Straßenrand.
+// Es tönt, solange die Taste gedrückt ist. fern: kurzer Gruß eines Kollegen von weiter weg
+let hornT=null,hornW=null,hall=null;
+const hornAus=()=>{const h=hornT;if(!h||h.zu)return;h.zu=true;hornT=null;const n=Math.max(ac.currentTime,h.t0+.3);h.laut.gain.cancelScheduledValues(n);h.laut.gain.setTargetAtTime(0,n,.045);h.hell.frequency.cancelScheduledValues(n);h.hell.frequency.setTargetAtTime(350,n,.05);for(const [o,f] of h.o){o.frequency.setTargetAtTime(f*.93,n,.07);o.stop(n+.5)}h.r.stop(n+.5);clearTimeout(h.uhr)};
+const horn=fern=>{if(!ac||!an)return;hornAus();const n=ac.currentTime+.005,v=fern||1;
+ if(!hornW){const N=48,re=new Float32Array(N),im=new Float32Array(N);for(let k=1;k<N;k++)im[k]=(k===1?.62:1)*k**-.42/(1+(k/15)**3.2)*(1+.35*Math.sin(k*1.9));hornW=ac.createPeriodicWave(re,im);
+  const L=ac.sampleRate*1.5|0;hall=ac.createBuffer(2,L,ac.sampleRate);for(const c of [0,1]){const d=hall.getChannelData(c);let q=0;for(let i=0;i<L;i++){q+=((Math.random()*2-1)-q)*(.55-.4*i/L);d[i]=q*Math.exp(-i/L*6.5)*(i<ac.sampleRate*.018?0:1)}}}
+ const summe=ac.createGain(),druck=ac.createWaveShaper(),hell=ac.createBiquadFilter(),trichter=ac.createBiquadFilter(),bauch=ac.createBiquadFilter(),laut=ac.createGain(),raum=ac.createConvolver(),nass=ac.createGain(),K=new Float32Array(513);for(let i=0;i<513;i++)K[i]=Math.tanh((i/256-1)*1.7);
+ druck.curve=K;hell.type='lowpass';hell.Q.value=.6;hell.frequency.setValueAtTime(500,n);hell.frequency.exponentialRampToValueAtTime(fern?1700:5200,n+.11);trichter.type='peaking';trichter.frequency.value=1150;trichter.Q.value=.9;trichter.gain.value=5;bauch.type='peaking';bauch.frequency.value=230;bauch.Q.value=.8;bauch.gain.value=4;
+ laut.gain.setValueAtTime(0,n);laut.gain.linearRampToValueAtTime(.45*v,n+.035);laut.gain.linearRampToValueAtTime(.62*v,n+.13);raum.buffer=hall;nass.gain.value=fern?1.1:.5;
+ summe.connect(druck).connect(hell).connect(trichter).connect(bauch).connect(laut);laut.connect(aus);laut.connect(raum).connect(nass).connect(aus);
+ const o=[[138.6,.3],[174.6,.27],[207.7,.24],[277.2,.17]].flatMap(([f,l],i)=>[-1,1].map(s=>{const o=ac.createOscillator(),g=ac.createGain(),z=f*(1+s*.0016*(1+i*.4)),t=n+i*.009;o.setPeriodicWave(hornW);o.frequency.setValueAtTime(z*.9,t);o.frequency.exponentialRampToValueAtTime(z*1.006,t+.07);o.frequency.exponentialRampToValueAtTime(z,t+.22);g.gain.value=l*.5;o.connect(g).connect(summe);o.start(t);return[o,z]}));
+ // Luftrauschen und leichtes Flattern der Membran
+ const r=ac.createBufferSource(),rb=ac.createBiquadFilter(),rg=ac.createGain();r.buffer=rausch;r.loop=true;rb.type='bandpass';rb.frequency.value=2600;rb.Q.value=.7;rg.gain.value=.07;r.connect(rb).connect(rg).connect(summe);r.start(n);
+ const h={o,r,laut,hell,t0:n,zu:false};hornT=h;h.uhr=setTimeout(()=>{if(hornT===h)hornAus()},fern?650:7000)};
 const luft=(d,{l=.3,t=0,art='lowpass',f=800,zu=f,q=1,ein}={})=>{if(!ac||!an)return;const s=ac.createBufferSource(),b=ac.createBiquadFilter(),n=ac.currentTime+t;s.buffer=rausch;s.loop=true;b.type=art;b.Q.value=q;b.frequency.setValueAtTime(f,n);b.frequency.exponentialRampToValueAtTime(Math.max(30,zu),n+d);s.connect(b).connect(huelle(l,d,t,ein));s.start(n,Math.random());s.stop(n+d+.05)};
 return{
  start,ton,luft,get an(){return an},
@@ -59,7 +74,7 @@ return{
  anlassen(marke='Scania'){if(!ac||!an)return;saetze(marke);for(let i=0;i<5;i++){ton(58+i*3,.13,{art:'sawtooth',l:.2,t:i*.13,zu:44});luft(.1,{l:.2,t:i*.13,art:'bandpass',f:700,zu:420,q:1.5})}luft(.7,{l:.35,f:300,zu:90,t:.62,ein:.05})},
  motorAus(){if(wind){const w=wind;wind=null;w.g.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>{w.s.stop();w.g.disconnect()},900)}Object.assign(getr,{g:0,upm:560,pause:0});if(!motor)return;const m=motor,n=ac.currentTime;motor=null;for(const p of [m.g.gain,m.pg.gain,m.pn.gain]){p.cancelScheduledValues(n);p.setTargetAtTime(0,n,.12)}setTimeout(()=>{for(const q of m.spuren)q.x.stop();m.p.stop();m.ps.stop();for(const q of [m.g,m.pg,m.pn])q.disconnect()},900)},
  regen(l){if(!ac)return;if(!regen){if(!l)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=rausch;s.loop=true;f.type='highpass';f.frequency.value=1500;g.gain.value=0;s.connect(f).connect(g).connect(aus);s.start();regen={s,g}}regen.g.gain.setTargetAtTime(l,ac.currentTime,.3);if(!l){const r=regen;regen=null;setTimeout(()=>r.s.stop(),1200)}},
- hupe(){for(const [f,l] of [[155.6,.16],[196,.14],[233.1,.13],[311.1,.07]]){ton(f,.85,{art:'sawtooth',l,zu:f*.985,ein:.05});ton(f*1.006,.85,{art:'square',l:l*.35,ein:.05})}},
+ hupe(fern=0){horn(fern)},hupeAus(){hornAus()},
  muenze(){ton(988,.09,{art:'square',l:.09});ton(1319,.28,{art:'square',l:.09,t:.07})},
  stufe(n){const f=392*2**([0,2,4,7,9,12,14,16,19,21,24][Math.min(10,n)]/12);ton(f,.5,{art:'triangle',l:.3});ton(f*2,.4,{art:'sine',l:.14,t:.03})},
  crash(){luft(.75,{l:.85,f:2600,zu:90});ton(120,.45,{art:'sawtooth',l:.4,zu:32});for(let i=0;i<5;i++)ton(900+Math.random()*2600,.14+Math.random()*.2,{art:'square',l:.05,t:.05+i*.06})},
@@ -86,5 +101,5 @@ return{
  sprich(n,wichtig){if(!ac||!an)return;hol(n).then(b=>{if(!b||!an)return;const t=ac.currentTime;if(spricht&&t<redeBis){if(!wichtig)return;try{spricht.stop()}catch{}}const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=1.5;s.connect(v).connect(aus);s.start();spricht=s;redeBis=t+b.duration})},
  sprichAus(){try{spricht?.stop()}catch{}spricht=null;redeBis=0},
  get redet(){return!!ac&&ac.currentTime<redeBis},
- still(){this.sprichAus();this.motorAus();this.regen(0)}
+ still(){hornAus();this.sprichAus();this.motorAus();this.regen(0)}
 }})();

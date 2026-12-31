@@ -1,6 +1,6 @@
 // Funk Truck-Simulator: Aufträge annehmen, mit Fahrersicht quer durchs Land fahren, abliefern, Geld verdienen.
-import {T,buehne,lkw3d,auto3d,himmelBild,rausch2,leinwand,mat,leucht,bau,kiste,glanz,buendel,schrift,grafik,setzGrafik} from './spiele3d.js?v=20261231p';
-import {cockpit} from './cockpit.js?v=20261231p';
+import {T,buehne,lkw3d,auto3d,himmelBild,rausch2,leinwand,mat,leucht,bau,kiste,glanz,buendel,schrift,grafik,setzGrafik} from './spiele3d.js?v=20261231q';
+import {cockpit} from './cockpit.js?v=20261231q';
 const {zufall,wahl,klemm,misch,text,kasten}=window.funkSpiele.hilfe,TAU=Math.PI*2,euro=n=>`${Math.round(n).toLocaleString('de-DE')} €`;
 
 // Spielstand: bleibt nur in diesem Browser
@@ -173,7 +173,7 @@ function baueWelt(g,leinw,auftrag,stand,welcheSicht){
  const stosse=(st,t)=>{schaden=Math.min(100,schaden+st);wackel=Math.min(1.4,wackel+st*.07);if(crashT<=0){KLANG.crash();crashT=.7;mel(t,'#ff7a6a',1.6)}};
  return{groesse:(w,h)=>b.groesse(w,h),weg(){ck.weg();himmelT.dispose();b.weg()},warm:()=>b.warm(),pruef:()=>({szene,blink,tempo,s:sT,d:dT,v:vT,a,schaden,straf,zeit,L:S.lang,zS,limit,at,A,K,autos,setze(s){sT=s;[x,,z]=ort(s,dT);a=ba=at(A,s)},fertig,spuren,fein:b.fein}),fahrt:()=>[Math.abs(kmh)*1.02,vT<-.2?.35:gas,welcheSicht()===0?.85:1.05,marke],
   tipp(px,py){zug0=[px,py]},zieh(px,py){if(zug0){bx=klemm((zug0[0]-px)/g.W*3.4,-1.9,1.9);by=klemm((zug0[1]-py)/g.H*1.5,-.5,.6)}},los(){zug0=null},
-  taste(k){if(k==='aktion'&&hupT<=0){KLANG.hupe();hupT=.8;for(const q of autos)if(!q.weg&&!q.flug&&q.r>0&&Math.abs(q.d-dT)<2&&q.s>sT&&q.s<sT+60)q.eilig=5}if(k==='tempo'){if(tempo)tempo=0;else if(vT>7){tempo=vT;mel(`Tempomat ${Math.round(vT*3.6)} km/h`,'#7dffb0',1.6)}KLANG.klick()}if(k==='runter')tempo=0;if(k==='blinkl'){blink=blink===-1?0:-1;auto=0;blinkT=0;KLANG.blinker(1)}if(k==='blinkr'){blink=blink===1?0:1;auto=0;blinkT=0;KLANG.blinker(1)}},
+  taste(k){if(k==='aktion'&&hupT<=0){KLANG.hupe();hupT=.15;for(const q of autos)if(!q.weg&&!q.flug&&q.r>0&&Math.abs(q.d-dT)<2&&q.s>sT&&q.s<sT+60)q.eilig=5}if(k==='tempo'){if(tempo)tempo=0;else if(vT>7){tempo=vT;mel(`Tempomat ${Math.round(vT*3.6)} km/h`,'#7dffb0',1.6)}KLANG.klick()}if(k==='runter')tempo=0;if(k==='blinkl'){blink=blink===-1?0:-1;auto=0;blinkT=0;KLANG.blinker(1)}if(k==='blinkr'){blink=blink===1?0:1;auto=0;blinkT=0;KLANG.blinker(1)}},
   schritt(dt){const t=g.tasten;uhr+=dt;hupT-=dt;crashT-=dt;meldT-=dt;wackel=Math.max(0,wackel-dt*1.8);
    if(blink){const q=blinkT%.8<.4;blinkT+=dt;if((blinkT%.8<.4)!==q)KLANG.blinker(!q)}if(g.tasten.aktion&&hupT<=0&&g.laeuft)this.taste('aktion');
    if(fertig){fertig+=dt;vT=misch(vT,0,Math.min(1,dt*5));kmh=vT*3.6;return}zeit-=dt;
@@ -206,7 +206,7 @@ function baueWelt(g,leinw,auftrag,stand,welcheSicht){
      if(q.ziel==null&&q.warte<0){if(q.spur===0&&ziel<q.v0-2&&frei(li[1])){q.ziel=li[1];q.spur=1;q.bli=-1;q.wz=0}else if(q.spur===1&&frei(li[0])&&!autos.some(p=>p!==q&&!p.weg&&p.r===q.r&&Math.abs(p.d-li[0])<1.6&&(p.s-q.s)*q.r>0&&(p.s-q.s)*q.r<70)&&!(q.r>0&&Math.abs(dT-li[0])<2&&sT-q.s>0&&sT-q.s<95)){q.ziel=li[0];q.spur=0;q.bli=1;q.wz=0}else q.warte=.4}
      if(q.ziel!=null){q.wz+=dt;if(q.wz>.9){const w=q.ziel-q.d;q.d+=Math.sign(w)*Math.min(Math.abs(w),dt*1.5*Math.min(1,(q.wz-.9)*1.4,Math.abs(w)*1.1+.15));if(Math.abs(q.ziel-q.d)<.03){q.d=q.ziel;q.ziel=null;q.bli=0;q.warte=2.5}}}}
     if(q.eilig>0){q.eilig-=dt;ziel=Math.max(ziel,q.v0+4)}const br=q.v>ziel+.4;q.v+=klemm(ziel-q.v,-8*dt,2.4*dt);for(const p of q.bl)p.material.opacity=br?.95:0;{const an=q.bli&&uhr%.8<.42;if(q.kol)q.o.userData.lkw.bremse(br);q.bk.forEach((w,i)=>{for(const p of w){p.visible=!!an&&(i?1:-1)===q.bli;p.material.opacity=.95}})}q.s+=q.v*q.r*dt;q.dreh+=q.v*dt/q.rr;for(const p of q.raeder)p.rotation.x=-q.dreh;
-    if(q.kol&&q.r<0&&!q.gehupt&&q.s-sT<70&&q.s>sT){q.gehupt=1;KLANG.hupe(.55);mel(`Kollege im ${q.kol} grüßt!`,'#8fd8ff',1.8)}
+    if(q.kol&&q.r<0&&!q.gehupt&&q.s-sT<70&&q.s>sT){q.gehupt=1;KLANG.hupe(.4);mel(`Kollege im ${q.kol} grüßt!`,'#8fd8ff',1.8)}
     // Zusammenstoß: LKW als Reihe von Punkten von der Schnauze bis zum Heck
     const nah=q.s+q.l/2>sT-12.4&&q.s-q.l/2<sT+vorne;if(nah&&!fertig){const teil=klemm(q.s-sT,-12.4,vorne),wk=(teil>0?a:ba)-at(A,sT),dd=dT-Math.sin(wk)*teil;if(Math.abs(dd-q.d)<(2.5+q.o.userData.b)/2-.1){const rv=Math.abs(vT-q.v*q.r),w=at(A,sT),sei=Math.sign(q.d-dd)||1;stosse(klemm(rv*1.5,3,34),q.r<0?'Frontalcrash!':'Auffahrunfall!');if(rv>2)vT*=q.r<0?.45:.75;const f=q.r<0?vT*.6:Math.max(vT,q.v)+3;q.flug={t:3,v:[-Math.sin(w)*f+Math.cos(w)*sei*(4+rv*.2),2+rv*.14,-Math.cos(w)*f-Math.sin(w)*sei*(4+rv*.2)],w:zufall(2,5)*wahl([-1,1])}}}}
    if(schaden>=100&&!fertig){fertig=.01;KLANG.verloren();g.ende('Totalschaden!',`Die Ladung ist hin und der LKW muss in die Werkstatt. Halte mehr Abstand, dann klappt es.`,0,1600);stand.touren+=0;return}
