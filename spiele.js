@@ -229,7 +229,7 @@ const duell=g=>{
 const P=w=>`${w.toLocaleString('de-DE')} Punkte`;
 // Die Nummer hinter dem ? bei jeder Änderung an den Spielen überall erhöhen (index.html, spiele.js, spiele3d.js, simulator.js, hof3d.js),
 // sonst mischt der Browser alte und neue Dateien, und die 3D-Spiele starten nicht.
-const lade3d=async()=>({...await import('./spiele3d.js?v=20261231n'),...await import('./simulator.js?v=20261231n'),...await import('./hof3d.js?v=20261231n'),...await import('./duell.js?v=20261231n')});
+const lade3d=async()=>({...await import('./spiele3d.js?v=20261231o'),...await import('./simulator.js?v=20261231o'),...await import('./hof3d.js?v=20261231o'),...await import('./duell.js?v=20261231o')});
 if(speicher.lies('duell')>200)try{localStorage.removeItem('funk-spiel-duell')}catch{}
 const SPIELE=[
  {id:'sim',name:'Funk Truck-Simulator',drei:true,menue:true,text:'Setz dich selbst ans Steuer: Nimm Aufträge an, fahr mit Fahrersicht und V8 quer durchs Land, verdien Geld und kauf dir weitere LKWs aus unserem Fuhrpark.',hilfe:'',neu3d:'sim',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:''},wert:w=>`${w.toLocaleString('de-DE')} €`},
@@ -282,7 +282,7 @@ for(const n of ['pointerup','pointercancel'])flaeche.addEventListener(n,()=>lauf
 
 // Übersicht mit Bestwerten
 const liste=document.getElementById('spiele-liste');
-liste.innerHTML=SPIELE.map(s=>`<button type="button" class="s-karte" data-spiel="${s.id}"><span class="s-bild"><img src="spiel-${s.id}.webp?b=3" width="1200" height="675" alt="" loading="lazy"></span>${s.drei?'<u>3D</u>':''}<span class="s-info"><b>${s.name}</b><span>${s.text}</span><em></em></span></button>`).join('');
+liste.innerHTML=SPIELE.map(s=>`<button type="button" class="s-karte" data-spiel="${s.id}"><span class="s-bild"><img src="spiel-${s.id}.webp?b=4" width="1200" height="675" alt="" loading="lazy"></span>${s.drei?'<u>3D</u>':''}<span class="s-info"><b>${s.name}</b><span>${s.text}</span><em></em></span></button>`).join('');
 function karten(){for(const s of SPIELE){const w=speicher.lies(s.id);liste.querySelector(`[data-spiel="${s.id}"] em`).textContent=w===null?'Noch nicht gespielt':`Dein Bestwert: ${s.wert(w)}`}}
 karten();liste.addEventListener('click',e=>{const k=e.target.closest('[data-spiel]');if(k)oeffneSpiel(k.dataset.spiel)});
 liste.querySelectorAll('.s-karte').forEach((k,i)=>{k.style.opacity=0;new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();k.style.opacity='';k.animate([{opacity:0,transform:ruhig?'none':'translateY(70px) rotate(2deg)'},{opacity:1,transform:'none'}],{duration:800,delay:i%3*110,fill:'backwards',easing:'cubic-bezier(.2,1.2,.4,1)'})},{threshold:.1}).observe(k)});

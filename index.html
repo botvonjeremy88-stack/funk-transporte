@@ -136,8 +136,8 @@ nav .menue>button::after{margin:0 .3rem .2rem 0}nav button.aktiv,.liste>a[aria-c
 .s-halle{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;z-index:0;perspective:620px;perspective-origin:50% 44%;contain:strict;pointer-events:none;background:#04070b}
 .h-raum{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d;--w:560px}
 .h-raum>*{position:absolute;transform-style:preserve-3d}.h-zug{animation:h-zug 52s linear infinite;animation-delay:calc(var(--n)*-52s);will-change:transform}@keyframes h-zug{from{transform:translateZ(-4300px)}to{transform:translateZ(500px)}}
-.h-zug i{position:absolute;backface-visibility:hidden}.h-vorn{left:-150px;top:-310px;width:300px;height:640px;background:url(halle-automaten.webp) calc(var(--b)*-300px) 0/2100px 640px;transform:translateX(calc(var(--s)*var(--w))) rotateY(calc(var(--s)*-90deg))}.h-seite{left:-120px;top:-310px;width:240px;height:640px;background:url(halle-seite.webp) 0 0/240px 640px;transform:translate3d(calc(var(--s)*(var(--w) + 120px)),0,150px) scaleX(calc(var(--s)*-1));backface-visibility:visible!important;filter:brightness(.75)}
-.h-spiegel{left:-150px;top:330px;width:300px;height:640px;background:url(halle-automaten.webp) calc(var(--b)*-300px) 0/2100px 640px;transform:translateX(calc(var(--s)*var(--w))) rotateY(calc(var(--s)*-90deg)) scaleY(-1)}
+.h-zug i{position:absolute;backface-visibility:hidden}.h-vorn{left:-150px;top:-310px;width:300px;height:640px;background:url(halle-automaten.webp?2) calc(var(--b)*-300px) 0/2100px 640px;transform:translateX(calc(var(--s)*var(--w))) rotateY(calc(var(--s)*-90deg))}.h-seite{left:-120px;top:-310px;width:240px;height:640px;background:url(halle-seite.webp) 0 0/240px 640px;transform:translate3d(calc(var(--s)*(var(--w) + 120px)),0,150px) scaleX(calc(var(--s)*-1));backface-visibility:visible!important;filter:brightness(.75)}
+.h-spiegel{left:-150px;top:330px;width:300px;height:640px;background:url(halle-automaten.webp?2) calc(var(--b)*-300px) 0/2100px 640px;transform:translateX(calc(var(--s)*var(--w))) rotateY(calc(var(--s)*-90deg)) scaleY(-1)}
 .h-rohr{left:-560px;top:-440px;width:1120px;height:16px;border-radius:8px;background:#fff;box-shadow:0 0 18px 6px #89cff0,0 0 70px 22px #89cff066}
 .h-boden{left:-500px;top:-1300px;width:1000px;height:2600px;transform:translate3d(0,330px,-2100px) rotateX(90deg) scale(2);animation:h-boden 4.34s linear infinite;background:conic-gradient(#0a1016e0 25%,#d8eefac9 0 50%,#0a1016e0 0 75%,#d8eefac9 0) 0 0/200px 200px}@keyframes h-boden{from{transform:translate3d(0,330px,-2100px) rotateX(90deg) scale(2)}to{transform:translate3d(0,330px,-1700px) rotateX(90deg) scale(2)}}
 .h-nebel{position:absolute;inset:0;background:radial-gradient(ellipse 60vmax 46vmax at 50% 44%,#dff3fd 0,#89cff0 3%,#2a7fae 8%,#0b2a3f 17%,#04070bd9 30%,#04070b66 55%,#04070b00 75%),linear-gradient(#04070b00 60%,#04070bcc)}
@@ -854,6 +854,6 @@ function ansicht(){
 }
 addEventListener('hashchange',ansicht);ansicht();
 </script>
-<script src="klang.js?v=20261231n"></script>
-<script src="spiele.js?v=20261231n"></script>
+<script src="klang.js?v=20261231o"></script>
+<script src="spiele.js?v=20261231o"></script>
 </body></html>

@@ -1,6 +1,6 @@
 // Truck-Duell: Beschleunigungsrennen von der Seite mit unseren Zugmaschinen, Karriere, Geld und Tuning.
-import {T,buehne,lkw3d,himmelBild,leinwand,mat,leucht,bau,kiste,glanz,buendel,kielBild,grafik,setzGrafik} from './spiele3d.js?v=20261231n';
-import {asphalt,rauchBau} from './hof3d.js?v=20261231n';
+import {T,buehne,lkw3d,himmelBild,leinwand,mat,leucht,bau,kiste,glanz,buendel,kielBild,grafik,setzGrafik} from './spiele3d.js?v=20261231o';
+import {asphalt,rauchBau} from './hof3d.js?v=20261231o';
 const {zufall,wahl,klemm,misch,text,kasten}=window.funkSpiele.hilfe,TAU=Math.PI*2,KANTE='funk-duell',ZIEL=800;
 const euro=w=>`${Math.round(w).toLocaleString('de-DE')} €`,sek=t=>`${t.toFixed(2).replace('.',',')} s`;
 const MARKEN=['Scania','Volvo','Mercedes','DAF'],BILD={Scania:'lkw.webp',Volvo:'lkw-volvo.webp',DAF:'lkw-daf.webp',Mercedes:'lkw-mercedes.webp'};
@@ -72,7 +72,7 @@ export function duell3(g,leinw){
  // Startampel über der Strecke
  const lampen=[0,1,2,3].map(i=>{const o=new T.Group();bau(kiste(.3,.9,.9),dunkel,0,0,0,o);const m=bau(new T.CircleGeometry(.34,24),leucht(0x1c1e22),.17,0,0,o);m.rotation.y=Math.PI/2;const q=glanz(0xff2a1a,3.4,3.4,0);q.rotation.y=Math.PI/2;q.position.x=.3;o.add(q);o.position.set(-6.6,5.9-i*1,-6.9);szene.add(o);return{m,q}});k(stahl,.2,7,.2,0,0,0).removeFromParent();
  // Trucks: jeder wird einmal gebaut und danach nur noch getauscht
- const park={},holen=(n,ich)=>park[n+ich]??=(()=>{const a=lkw3d({nacht:true,marke:n}),s=lkw3d({nacht:true,marke:n}),x=ich?XI:XE;for(const q of [a,s]){q.auf.removeFromParent();q.alles.position.x=x;q.zug.traverse(o=>{if(o.name==='boden')o.material.color.set(ich?0x2a9cff:0xff1530)});for(const y of [-1,1])bau(kiste(.34,.14,.06),leucht(0xff2a1a),y*.85,.8,1.35,q.zug)}tief(s.alles);szene.add(a.alles);unten.add(s.alles);
+ const park={},holen=(n,ich)=>park[n+ich]??=(()=>{const a=lkw3d({nacht:true,marke:n}),s=lkw3d({nacht:true,marke:n}),x=ich?XI:XE;for(const q of [a,s]){q.auf.removeFromParent();q.alles.position.x=x;q.zug.traverse(o=>{if(o.name==='boden')o.material.color.set(ich?0x2a9cff:0xff1530)});for(const y of [-1,1]){bau(kiste(.38,.09,.02),leucht(0xff3a22),y*.92,.7,q.hinten+.066,q.zug);const k=glanz(0xff2010,1.1,.8,.55);k.position.set(y*.92,.7,q.hinten+.12);q.zug.add(k)}}tief(s.alles);szene.add(a.alles);unten.add(s.alles);
   const fl=[1,-1].map(q=>{const o=new T.Group();const c=bau(new T.ConeGeometry(.17,1.5,12,1,true),leucht(0x6fd0ff,{transparent:true,opacity:.85,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}),0,.75,0,o),h=glanz(0x4fb0ff,2.6,2.6,.7);h.rotation.y=Math.PI/2;h.position.y=.6;o.add(h);o.position.set(q*.98,4.15,-1.95);o.visible=false;a.zug.add(o);return o}),bl=glanz(0x4fb0ff,7,3.4,0);bl.rotation.y=Math.PI/2;bl.position.set(0,1.2,2.4);a.zug.add(bl);
   return{a,s,fl,bl,x,nase:a.nase,sicht(v){a.alles.visible=s.alles.visible=v},zeig(w,nick,roll,feuer){for(const q of [a,s]){q.alles.position.z=-w.s-2;q.dreh(w.rad);q.zug.rotation.x=nick;q.zug.rotation.z=roll;q.zug.position.y=Math.abs(nick)*1.2}for(const f of fl){f.visible=feuer>0;if(feuer>0){f.scale.set(1,zufall(.8,1.5)*feuer,1);f.rotation.x=.5+w.v*.012}}bl.material.opacity=w.nitro>0?zufall(.35,.6):0}}})();
  // Feuerwerk und Konfetti beim Sieg
