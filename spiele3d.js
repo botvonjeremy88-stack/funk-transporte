@@ -1,5 +1,5 @@
 // Die 3D-Spiele: Nachtfahrt und Container-Turm. Wird erst geladen, wenn jemand eins davon öffnet.
-import * as T from './lib/three.js?v=20261231a';
+import * as T from './lib/three.js?v=20261231b';
 export {T};
 const {zufall,wahl,klemm,misch,text,kasten,herzen}=window.funkSpiele.hilfe,TAU=Math.PI*2;
 let gl=null,qual=1.5;

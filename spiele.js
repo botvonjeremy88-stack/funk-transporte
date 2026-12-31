@@ -208,7 +208,7 @@ const duell=g=>{
 const P=w=>`${w.toLocaleString('de-DE')} Punkte`;
 // Die Nummer hinter dem ? bei jeder Änderung an den Spielen überall erhöhen (index.html, spiele.js, spiele3d.js, simulator.js, hof3d.js),
 // sonst mischt der Browser alte und neue Dateien, und die 3D-Spiele starten nicht.
-const lade3d=async()=>({...await import('./spiele3d.js?v=20261231a'),...await import('./simulator.js?v=20261231a'),...await import('./hof3d.js?v=20261231a')});
+const lade3d=async()=>({...await import('./spiele3d.js?v=20261231b'),...await import('./simulator.js?v=20261231b'),...await import('./hof3d.js?v=20261231b')});
 const SPIELE=[
  {id:'sim',name:'Funk Truck-Simulator',drei:true,menue:true,text:'Setz dich selbst ans Steuer: Nimm Aufträge an, fahr mit Fahrersicht und V8 quer durchs Land, verdien Geld und kauf dir weitere LKWs aus unserem Fuhrpark.',hilfe:'',neu3d:'sim',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:''},wert:w=>`${w.toLocaleString('de-DE')} €`},
  {id:'nacht',name:'Nachtfahrt nach Kiel',drei:true,text:'Mit Vollgas durchs Gewitter: Überhol haarscharf, sammel Pakete und zünde den Turbo, dann fliegen die Autos nur so zur Seite.',hilfe:'<b>Links</b> und <b>rechts</b> lenken, <b>Pfeil runter</b> bremst. Knappes Überholen füllt den Turbo. Ist er voll, zündest du ihn mit <b>Pfeil hoch</b>.',neu3d:'nacht',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:'Turbo'},wert:P},
