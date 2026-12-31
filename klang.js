@@ -1,6 +1,6 @@
 // Töne für die Games. Alles wird live im Browser erzeugt, es werden keine Tondateien geladen.
 const KLANG=(()=>{
-let ac=null,aus=null,rausch=null,motor=null,regen=null,wind=null,an=true;
+let ac=null,aus=null,rausch=null,motor=null,regen=null,wind=null,an=true,spricht=null,redeBis=0,ruhe=1;const stimmen={},hol=n=>stimmen[n]??=fetch(`stimme/${n}.mp3`).then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&ac?ac.decodeAudioData(b):null).catch(()=>{delete stimmen[n];return null});
 const klemm01=v=>Math.max(0,Math.min(1,v)),UPM=[560,850,1200,1600,2000],GANG=[9,15,23,34,48,66,90,122,165,225,300],getr={g:0,upm:560,pause:0,t:0};
 // zuendung: Reihenfolge der Auspuffbänke, rohr: Laufzeit der beiden Rohre in ms, tief: Dauer eines Druckstoßes in ms
 const MOTOR={
@@ -34,7 +34,7 @@ return{
  // Motoren: Jeder Zylinder zündet einzeln in der echten Zündfolge, die Druckstöße laufen durch zwei Auspuffrohre.
  // Der Scania ist ein V8 mit ungleich verteilten Bänken (daher das Blubbern), die anderen sind Reihensechser wie in echt.
  motor(drehzahl,gas=0,laut=1,marke='Scania'){if(!ac)return;this._motor(520+klemm01(drehzahl)*1480,gas,laut,marke)},
- _motor(upm,gas,laut,marke){const n=ac.currentTime,M=MOTOR[marke]||MOTOR.Scania;
+ _motor(upm,gas,laut,marke){ruhe+=((this.redet?.42:1)-ruhe)*.12;laut*=ruhe;const n=ac.currentTime,M=MOTOR[marke]||MOTOR.Scania;
   if(motor&&motor.marke!==marke)this.motorAus();
   if(!motor){const s=saetze(marke),g=ac.createGain(),f=ac.createBiquadFilter(),b=ac.createBiquadFilter();g.gain.value=0;f.type='lowpass';f.frequency.value=900;f.Q.value=.6;b.type='lowshelf';b.frequency.value=110;b.gain.value=5;f.connect(b).connect(g).connect(aus);
    const spuren=s.map(q=>{const x=ac.createBufferSource(),m=ac.createGain();x.buffer=q.b;x.loop=true;m.gain.value=0;x.connect(m).connect(f);x.start(0,Math.random()*q.b.duration*.5);return{...q,x,m}});
@@ -78,5 +78,11 @@ return{
  sieg(){[523,659,784,1046,784,1046,1319].forEach((f,i)=>{ton(f,i===6?.9:.18,{art:'square',l:.1,t:i*.11});ton(f/2,i===6?.9:.18,{art:'triangle',l:.2,t:i*.11})})},
  verloren(){[392,370,349,262].forEach((f,i)=>ton(f,i===3?.8:.24,{art:'sawtooth',l:.11,t:i*.2,zu:i===3?f*.8:f}))},
  rekord(){[784,988,1175,1568].forEach((f,i)=>ton(f,.5,{art:'triangle',l:.2,t:.9+i*.09}))},
- still(){this.motorAus();this.regen(0)}
+ blinker(an){ton(an?1900:1450,.022,{art:'square',l:.05,zu:an?900:700});luft(.018,{l:.16,art:'bandpass',f:an?2600:1900,zu:1400,q:3})},
+ // Navi-Stimme: spielt fertige Aufnahmen ab und macht den Motor solange leiser
+ stimmenLaden(vor=[]){for(const n of [...vor,'schnell','ort','baustelle','links','rechts','folgen','halb','abstand','spaet','ruhig','blitzer50','blitzer60','blitzer80','geblitzt','fast','hof','ziel'])hol(n)},
+ sprich(n,wichtig){if(!ac||!an)return;hol(n).then(b=>{if(!b||!an)return;const t=ac.currentTime;if(spricht&&t<redeBis){if(!wichtig)return;try{spricht.stop()}catch{}}const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=1.5;s.connect(v).connect(aus);s.start();spricht=s;redeBis=t+b.duration})},
+ sprichAus(){try{spricht?.stop()}catch{}spricht=null;redeBis=0},
+ get redet(){return!!ac&&ac.currentTime<redeBis},
+ still(){this.sprichAus();this.motorAus();this.regen(0)}
 }})();
