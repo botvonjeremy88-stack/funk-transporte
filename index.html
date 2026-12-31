@@ -576,12 +576,14 @@ map.attributionControl.addAttribution('<a href="https://s2maps.eu">Sentinel-2 cl
  const STUFEN=[['flug-1',5.2,15.8,-66.92176,-50.38576,0,0],['flug-2',6.28885,13.98115,-66.62771,-60.62771,6.9,7.4],['flug-3',8.635,11.635,-65.75771,-64.19771,8.6,9.1],['flug-4',9.535,10.735,-65.28971,-64.66571,9.9,10.4],['flug-5',9.885,10.385,-65.10771,-64.84771,11.2,11.7]]
   .map(([n,w,o,no,s,a,b])=>({n,w,o,no,s,a,b,i:null}));
  // das Deutschlandbild sofort, die Nahaufnahmen erst, wenn die Seite fertig geladen ist
- const lade=async t=>{try{const i=new Image();i.decoding='async';i.src=t.n+'.webp';await i.decode();t.i=window.createImageBitmap?await createImageBitmap(i).catch(()=>i):i;malen()}catch{}};
+ // Handy: halb so große Bilder, und nur solange die Karte in der Nähe ist. Sonst geht Safari in den Spielen der Speicher aus.
+ const HANDY=window.HANDY;let da=!HANDY;
+ const lade=async t=>{if(!da||t.i)return;try{const i=new Image();i.decoding='async';i.src=t.n+(HANDY?'-klein':'')+'.webp';await i.decode();const q=window.createImageBitmap?await createImageBitmap(i).catch(()=>i):i;if(!da||t.i){q.close?.();return}t.i=q;malen()}catch{}};
  // Erde aus dem Weltall: ganze Kugel und Europa in scharf (beide von oben auf Deutschland gesehen)
- const erde={n:'erde',r:600},europa={n:'erde-europa',r:3300};
+ const erde={n:'erde',r:HANDY?300:600},europa={n:'erde-europa',r:HANDY?1650:3300};
  lade(erde);lade(STUFEN[0]);lade(europa);
  const sterne=Array.from({length:260},(_,i)=>{const q=n=>{const v=Math.sin(i*n+n)*43758.5453;return v-Math.floor(v)};return[q(12.9898),q(78.233),.4+1+q(37.719)**4*1.8,.35+q(9.151)*.65]});
- const nah=async()=>{for(const t of STUFEN.slice(1))await lade(t)};document.readyState==='complete'?nah():addEventListener('load',nah);
+ const nah=async()=>{for(const t of STUFEN.slice(1))await lade(t)};if(HANDY)new IntersectionObserver(e=>{da=e.at(-1).isIntersecting;if(da){lade(erde);lade(STUFEN[0]);lade(europa);nah()}else for(const t of [erde,europa,...STUFEN]){t.i?.close?.();t.i=null}},{rootMargin:'120% 0px'}).observe(map.getContainer());else document.readyState==='complete'?nah():addEventListener('load',nah);
  const rand=new Path2D();for(const r of UMRISS){let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];i?rand.lineTo(x/1e3,y/1e3):rand.moveTo(x/1e3,y/1e3)}rand.closePath()}
  // Orte: ab welchem Zoom Punkt und Name erscheinen, wird einmal vorher ausgerechnet
  const orte=[...ORTE].sort((a,b)=>(b[0]==='Kiel')-(a[0]==='Kiel')).map(([n,la,lo,ew])=>({n,x:lo,y:merc(la),kiel:n==='Kiel',r:n==='Kiel'?9:ew>=1e5?5:ew>=2e4?4:2.6,f:n==='Kiel'?'#e03131':'#fff',ab:n==='Kiel'?0:ew>=1e5?0:ew>=5e4?6.4:ew>=2e4?7.4:ew>=5e3?9.4:12.6,name:99,b:n.length*7+18}));
@@ -874,6 +876,6 @@ function ansicht(){
 }
 addEventListener('hashchange',ansicht);ansicht();
 </script>
-<script src="klang.js?v=20261231v"></script>
-<script src="spiele.js?v=20261231v"></script>
+<script src="klang.js?v=20261231w"></script>
+<script src="spiele.js?v=20261231w"></script>
 </body></html>
