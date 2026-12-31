@@ -747,9 +747,16 @@ function fahre(){
  const x=innerWidth*ort,mini=weg*(innerWidth-150),grad=1500/(lkw.offsetWidth||900); // Grad je Pixel, passend zum Reifenumfang
  wurzel.style.setProperty('--x',x+'px');wurzel.style.setProperty('--mini',mini+'px');
  wurzel.style.setProperty('--dreh',x*grad+'deg');wurzel.style.setProperty('--drehmini',mini*10+'deg');
+ wische(x);
  fort.classList.toggle('da',start.hidden||scrollY>strecke+hero.offsetHeight*.6);
  laeuft=Math.abs(ziel-ort)>.0005||Math.abs(gesamt-weg)>.0002;
  if(laeuft)requestAnimationFrame(fahre);
+}
+// Der LKW wischt den Schriftzug „Designed and created by“ beim Drüberfahren weg. Am Handy steht er schon darunter, dort blendet er beim Losfahren aus
+const von=hero.querySelector('.von');
+function wische(x){if(start.hidden)return;const l=von.offsetLeft,b=von.offsetWidth,ruhe=lkw.offsetLeft+lkw.offsetWidth*.985,bug=ruhe+x,a=Math.max(l,ruhe);
+ if(ruhe>l+b*.5){von.style.clipPath='';von.style.opacity=1-Math.max(0,Math.min(1,x/(innerWidth*.16)))}
+ else{const p=Math.max(0,Math.min(1,(bug-a)/(l+b-a)));von.style.opacity=p<1?1:0;von.style.clipPath=p>0?`inset(-30px -30px -30px ${a-l+p*(l+b-a)}px)`:''}
 }
 const los=()=>{if(!laeuft){laeuft=true;requestAnimationFrame(fahre)}};
 addEventListener('scroll',los,{passive:true});addEventListener('resize',los);los();
@@ -858,6 +865,6 @@ function ansicht(){
 }
 addEventListener('hashchange',ansicht);ansicht();
 </script>
-<script src="klang.js?v=20261231r"></script>
-<script src="spiele.js?v=20261231r"></script>
+<script src="klang.js?v=20261231s"></script>
+<script src="spiele.js?v=20261231s"></script>
 </body></html>
