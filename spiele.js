@@ -113,13 +113,13 @@ const berg=g=>{
    c.fillStyle='#5a4634';for(let q=Math.ceil((x-px)/90)*90;q<x+W;q+=90)c.fillRect(X(q),Y(q)-26,6,26);c.strokeStyle='#6b5540';c.lineWidth=6;c.beginPath();for(let i=-12;i<=W+12;i+=12)c.lineTo(i,Y(x-px+i)-20);c.stroke();
    if(X(ZIEL)<W+400){const zx=X(ZIEL+br+130),zy=Y(ZIEL);c.fillStyle='#7d8794';c.fillRect(zx,zy-80,190,80);c.fillStyle='#f4f7fb';c.beginPath();c.moveTo(zx-14,zy-78);c.lineTo(zx+95,zy-126);c.lineTo(zx+204,zy-78);c.fill();c.fillStyle='#ffd98a';for(let i=0;i<4;i++)c.fillRect(zx+14+i*44,zy-52,30,26);text(c,'RESTAURANT',zx+95,zy-62,20,'#c9302c','center');
     const zl=X(ZIEL+br);c.fillStyle='#fff';c.fillRect(zl,zy-150,5,150);for(let i=0;i<4;i++)for(let j=0;j<3;j++){c.fillStyle=(i+j)%2?'#000':'#fff';c.fillRect(zl+5+i*13,zy-150+j*13,13,13)}}
-   {const o=lage(),hh=o.hh,wz=fz.w??o.wz,c1=Math.cos(wz),s1=Math.sin(wz),dx=(K[0]-zh)*br,dy=(1-K[1])*hh,kx=o.H0+c1*dx-s1*dy,ky=h(o.H0)+s1*dx+c1*dy,wa=fa.w??wz,nk=klemm(nick,-.035,.035),zz=klemm(fz.z,-br*.006,br*.006),za=zz*.6+klemm(fa.z,-br*.006,br*.006)*.4;
-    // Räder stehen immer auf der Straße
-    const reifen=art=>{for(const [n,lx,ty,rb] of l.raeder)if(n.includes('auflieger')===art){const r=lade(n+'.webp');if(!r.complete||!r.naturalWidth)continue;const w=br*rb/100,m=(lx+rb/2)/100,wk=art?wa:wz,u=unten(ty,rb),q=kx+(m-K[0])*br*Math.cos(wk)+(u-K[1])*hh*Math.sin(wk),fest=(art?za:zz)+ky+(m-K[0])*br*Math.sin(wk)-(u-K[1])*hh*Math.cos(wk),y0=fest+klemm(h(q)-fest,-br*.007,br*.007);c.save();c.translate(X(q)-Math.sin(wk)*w*.5,boden-(y0-kam)+2-Math.cos(wk)*w*.5);c.rotate(rad-wk);c.drawImage(r,-w/2,-w*r.naturalHeight/r.naturalWidth/2,w,w*r.naturalHeight/r.naturalWidth);c.restore()}};
-    c.save();c.translate(X(kx),boden-(ky-kam)+2-zz);c.rotate(-wz-nk);maleTeil(c,l,br,false);c.restore();reifen(false);
+   {const o=lage(),hh=o.hh,wz=fz.w??o.wz,c1=Math.cos(wz),s1=Math.sin(wz),dx=(K[0]-zh)*br,dy=(1-K[1])*hh,kx=o.H0+c1*dx-s1*dy,ky=h(o.H0)+s1*dx+c1*dy,wa=fa.w??wz,nk=klemm(nick,-.012,.012),zz=klemm(fz.z,-br*.006,br*.006),za=zz*.6+klemm(fa.z,-br*.006,br*.006)*.4;
+    // Die Räder drehen sich genau über den Rädern im Bild, im selben gedrehten Koordinatensystem
+    const reifen=art=>{for(const [n,lx,ty,rb] of l.raeder)if(n.includes('auflieger')===art){const r=lade(n+'.webp');if(!r.complete||!r.naturalWidth)continue;const w=br*rb/100,rh=w*r.naturalHeight/r.naturalWidth;c.save();c.translate((lx/100-K[0])*br+w/2,(ty/100-K[1])*hh+rh/2);c.rotate(rad);c.drawImage(r,-w/2,-rh/2,w,rh);c.restore()}};
+    c.save();c.translate(X(kx),boden-(ky-kam)+2-zz);c.rotate(-wz-nk);maleTeil(c,l,br,false);reifen(false);c.restore();
     c.save();c.translate(X(kx),boden-(ky-kam)+2-za);c.rotate(-wa);c.save();c.translate(-K[0]*br,(1-K[1])*hh);
     c.fillStyle='#6f7378';const n=last;for(let i=0;i<n;i++){const q=i/22;c.beginPath();c.arc(br*.06+q*br*.62,-hh*.87-(i%3)*4+(ruck>.8?zufall(-3,1):0),9+(i*7%4),0,TAU);c.fillStyle=['#767b82','#8b9097','#5f646b'][i%3];c.fill()}c.restore();
-    maleTeil(c,l,br,true);c.restore();reifen(true);
+    maleTeil(c,l,br,true);reifen(true);c.restore();
     if(v>60)for(const [m,wk] of [[aA,wa],[zh,wz]]){const q=kx+(m-K[0])*br;for(let i=0;i<v/60;i++){c.fillStyle=`rgba(255,255,255,${Math.random()*.7})`;c.beginPath();c.arc(X(q)-Math.random()*v*.16-br*.03,Y(q)-Math.random()*v*.06,1+Math.random()*4,0,TAU);c.fill()}}}
    c.fillStyle='#6f7378';for(const p of steine){c.beginPath();c.arc(X(p.x),boden-(p.y-kam),p.r,0,TAU);c.fill()}
    c.fillStyle='#fff';for(const p of flocken){c.globalAlpha=.5+p.t*.5;c.beginPath();c.arc(p.x*W,p.y*H,1.2+p.t*2.2,0,TAU);c.fill()}c.globalAlpha=1;
@@ -229,7 +229,7 @@ const duell=g=>{
 const P=w=>`${w.toLocaleString('de-DE')} Punkte`;
 // Die Nummer hinter dem ? bei jeder Änderung an den Spielen überall erhöhen (index.html, spiele.js, spiele3d.js, simulator.js, hof3d.js),
 // sonst mischt der Browser alte und neue Dateien, und die 3D-Spiele starten nicht.
-const lade3d=async()=>({...await import('./spiele3d.js?v=20261231o'),...await import('./simulator.js?v=20261231o'),...await import('./hof3d.js?v=20261231o'),...await import('./duell.js?v=20261231o')});
+const lade3d=async()=>({...await import('./spiele3d.js?v=20261231p'),...await import('./simulator.js?v=20261231p'),...await import('./hof3d.js?v=20261231p'),...await import('./duell.js?v=20261231p')});
 if(speicher.lies('duell')>200)try{localStorage.removeItem('funk-spiel-duell')}catch{}
 const SPIELE=[
  {id:'sim',name:'Funk Truck-Simulator',drei:true,menue:true,text:'Setz dich selbst ans Steuer: Nimm Aufträge an, fahr mit Fahrersicht und V8 quer durchs Land, verdien Geld und kauf dir weitere LKWs aus unserem Fuhrpark.',hilfe:'',neu3d:'sim',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:''},wert:w=>`${w.toLocaleString('de-DE')} €`},
