@@ -1,6 +1,6 @@
 // Die 3D-Spiele: Nachtfahrt und Container-Turm. Wird erst geladen, wenn jemand eins davon öffnet.
-import * as T from './lib/three.js?v=20261231k';
-import{lkwFabrik}from'./lkw.js?v=20261231k';
+import * as T from './lib/three.js?v=20261231l';
+import{lkwFabrik}from'./lkw.js?v=20261231l';
 export {T};
 const {zufall,wahl,klemm,misch,text,kasten,herzen}=window.funkSpiele.hilfe,TAU=Math.PI*2;
 const lader=new T.TextureLoader(),texturen={};
@@ -109,6 +109,8 @@ const profil=()=>bildT('profil',128,128,(c,B)=>{c.fillStyle='#17191d';c.fillRect
 const STAHL={},pinsel=new Image();pinsel.src='drei/schriftzug.webp';await pinsel.decode().catch(()=>{});
 const lkw3d=lkwFabrik({T,TAU,zufall,klemm,misch,tex,leinwand,mat,leucht,bau,kiste,glanz,netz,platte,weg,buendel,blitz,MARKEN,HB,ECK,pinsel,text,bilder:{innen:innenBild,linse,blende:blendenBild,kasten:kastenBild,dach}});
 
+// Alle LKW-Bilder vorab holen, damit kein LKW kurz schwarz ist
+const bereit=Promise.race([Promise.all(['scania','volvo','mercedes','daf'].flatMap(m=>['kabine','front','dach','schurze'].flatMap(a=>a==='kabine'||a==='schurze'&&m==='scania'?[`drei/${a}-${m}.webp?l`,`drei/${a}-${m}-links.webp?l`]:[`drei/${a}-${m}.webp?l`])).map(n=>new Promise(f=>{const t=tex(n),z=setInterval(()=>{if(t.image?.complete||t.image?.width){clearInterval(z);f()}},60);setTimeout(()=>{clearInterval(z);f()},9000)}))),new Promise(f=>setTimeout(f,9000))]);
 // Autos: Limousine, Kombi, Geländewagen, Kleinwagen, Transporter. Karosserie mit runden Kanten und Radläufen, Kabine mit Scheiben und Säulen
 const PROFILE=[
  {l:4.6,b:1.82,r:.33,ax:[-1.42,1.36],u:[[0,.32],[0,.62],[.12,.78],[1.15,.9],[1.35,.93],[3.75,.95],[4.5,.92],[4.6,.7],[4.6,.32]],k:[1.2,4.05,1.92,3.35,.92,1.43]},
@@ -280,4 +282,4 @@ export function turm(g,leinw){
    else{const w=.75+Math.sin(intro*.25)*.5;kam.position.set(Math.sin(w)*30*fern,10,Math.cos(w)*30*fern);kam.lookAt(0,4,0)}
    kam.fov=50;kam.updateProjectionMatrix();b.male();c.clearRect(0,0,g.W,g.H);if(!g.laeuft)return;text(c,`${n}`,g.W/2,96,96,'#fff','center');text(c,`${Math.round(n*HO)} Meter hoch`,g.W/2,124,24,'#dff1ff','center');if(meldT>0){c.globalAlpha=Math.min(1,meldT*2);text(c,meld[0],g.W/2,176,46,meld[1],'center');c.globalAlpha=1}}}}
 
-export{kielBild,grafik,setzGrafik,blitz,buendel,platte,netz,schrift,buehne,lkw3d,auto3d,himmelBild,rausch2,tex,leinwand,mat,leucht,bau,kiste,glanz,schein,paketKiste,FARBEN};
+export{bereit,kielBild,grafik,setzGrafik,blitz,buendel,platte,netz,schrift,buehne,lkw3d,auto3d,himmelBild,rausch2,tex,leinwand,mat,leucht,bau,kiste,glanz,schein,paketKiste,FARBEN};
