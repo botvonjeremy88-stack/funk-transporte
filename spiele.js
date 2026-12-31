@@ -15,6 +15,12 @@ function maleLkw(c,l,x,y,b,grad){ // x,y = linke untere Ecke
  for(const [n,lx,ty,br] of l.raeder){const r=lade(n+'.webp');if(!r.complete||!r.naturalWidth)continue;const w=b*br/100,rh=w*r.naturalHeight/r.naturalWidth;
   c.save();c.translate(x+b*lx/100+w/2,y-h+h*ty/100+rh/2);c.rotate(grad);c.drawImage(r,-w/2,-rh/2,w,rh);c.restore()}
 }
+// Trennlinie zwischen Auflieger und Zugmaschine (Anteile von Bildbreite und Bildhöhe), k = Königszapfen in der Sattelplatte
+const TRENN={Scania:{l:[[.757,0],[.753,.123],[.7125,.668],[.62,.683],[.545,.68],[.545,1]],k:[.616,.68]},Volvo:{l:[[.787,0],[.787,.596],[.775,.686],[.556,.693],[.556,1]],k:[.672,.69]},Mercedes:{l:[[.803,0],[.803,.625],[.79,.735],[.582,.742],[.578,1]],k:[.692,.74]},DAF:{l:[[.756,0],[.751,.079],[.7067,.664],[.62,.688],[.564,.696],[.564,1]],k:[.613,.69]}};
+// Ein Teil des Zugs: c steht schon im Koordinatensystem des Teils, Ursprung am Königszapfen
+function maleTeil(c,l,b,auflieger){const i=lade(l.bild),t=TRENN[l.name],h=b/l.v,[kx,ky]=t.k;if(!i.complete||!i.naturalWidth)return;c.save();c.translate(-kx*b,-ky*h);
+ if(!auflieger){c.fillStyle='#0a0d11';c.fillRect(b*(t.l.at(-1)[0]+.012),h*(ky-.03),b*(t.k[0]-t.l.at(-1)[0]+.085),h*.075)}
+ c.beginPath();if(auflieger){c.moveTo(-9,-9)}else c.moveTo(b+9,-9);t.l.forEach(([x,y],n)=>c.lineTo(x*b,y?y===1?h+9:y*h:-9));c.lineTo(auflieger?-9:b+9,h+9);c.closePath();c.clip();c.drawImage(i,0,0,b,h);c.restore()}
 const kasten=(c,x,y,b,h,r)=>{c.beginPath();c.roundRect(x,y,b,h,r)};
 const text=(c,t,x,y,g,f='#fff',a='left')=>{c.font=`800 ${g}px ${SCHRIFT}`;c.textAlign=a;c.textBaseline='alphabetic';if(!/^#[01]/.test(f)){c.strokeStyle='#050810b0';c.lineWidth=g*.16;c.lineJoin='round';c.strokeText(t,x,y)}c.fillStyle=f;c.fillText(t,x,y)};
 
@@ -74,6 +80,11 @@ const slalom=g=>{
 const berg=g=>{
  const l=g.lkw,ZIEL=11500,h=x=>x<0?0:x>ZIEL?h(ZIEL)-0:(x*.13+Math.min(1,x/900)*(95*Math.sin(x/330)+46*Math.sin(x/171+1)+16*Math.sin(x/97))*Math.min(1,(ZIEL-x)/500));
  const b=()=>Math.min(330,g.W*.5)*l.f/1.1;let x=60,v=0,last=23,zeit=75,rad=0,f=funken(),fertig=false,ruck=0,kam=0,rutsch=0;const steine=[];
+ // Zug: Räder folgen der Straße, Zugmaschine und Auflieger sind an der Sattelplatte verbunden und federn einzeln
+ const mitte=r=>(r[1]+r[3]/2)/100,hin=l.raeder.filter(r=>r[0].includes('auflieger')).map(mitte),zugR=l.raeder.filter(r=>!r[0].includes('auflieger')).map(mitte),aA=hin.reduce((p,q)=>p+q,0)/hin.length,zv=Math.max(...zugR),zhL=zugR.filter(q=>q!==zv),zh=zhL.reduce((p,q)=>p+q,0)/zhL.length,K=TRENN[l.name].k,unten=(ty,rb)=>Math.min(1,ty/100+rb/100*l.v),uA=l.raeder.filter(r=>r[0].includes('auflieger')).reduce((p,r)=>p+unten(r[2],r[3]),0)/hin.length;
+ const feder=()=>({z:0,vz:0,w:null}),fz=feder(),fa=feder();let nick=0,vnick=0,valt=0,kamZ=null;
+ const lage=()=>{const br=b(),hh=br/l.v,H0=x+br*zh,V0=x+br*zv,wz=Math.atan2(h(V0)-h(H0),V0-H0);return{br,hh,H0,wz}};
+ const federn=(f,w,q,dt,hart)=>{f.w=f.w===null?w:f.w+(w-f.w)*Math.min(1,dt*hart);const a=v*v*(h(q+40)-2*h(q)+h(q-40))/1600;f.vz+=(-a*.5-f.z*150-f.vz*9)*dt;f.z=klemm(f.z+f.vz*dt,-b()*.011,b()*.016)};
  const flocken=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),t:Math.random()}));
  return{motor:()=>[klemm(.15+Math.abs(v)/520*.8,0,1),(g.tasten.rechts||g.tasten.hoch)?1:.1],taste(k){if(k==='aktion')KLANG.hupe()},pruef:()=>v,zustand:()=>({x,v,last,zeit,ruck,steine,rad,h,ZIEL,b:b()}),
   schritt(dt){
@@ -82,6 +93,9 @@ const berg=g=>{
    if(fertig)return;zeit-=dt;const br=b(),hinten=x+br*.18,vorn=x+br*.9,steig=(h(vorn)-h(hinten))/(vorn-hinten);
    const gas=g.tasten.rechts||g.tasten.hoch,bremse=g.tasten.links||g.tasten.runter;
    v+=((gas?290:0)-steig*330-v*.42)*dt;if(bremse)v-=Math.sign(v)*Math.min(Math.abs(v),520*dt);if(!gas&&!bremse&&v<0&&Math.abs(steig)<.02)v*=.9;v=klemm(v,-120,520);x+=v*dt;if(x<20){x=20;v=Math.max(0,v)}rad+=v*dt/(br*.035);
+   for(let n=0;n<2;n++){const d=dt/2,o=lage();federn(fz,o.wz,o.H0,d,16);vnick+=((klemm((v-valt)/dt,-500,400)*.00011-nick)*90-vnick*8)*d;nick+=vnick*d}valt=v;
+   {const o=lage(),hh=o.hh,c1=Math.cos(fz.w),s1=Math.sin(fz.w),dx=(K[0]-zh)*br,dy=(1-K[1])*hh,kx=o.H0+c1*dx-s1*dy,ky=h(o.H0)+s1*dx+c1*dy,ax=x+br*aA,w=Math.atan2(ky-h(ax),kx-ax)-Math.atan2((uA-K[1])*hh,(K[0]-aA)*br);federn(fa,w,ax,dt,20)}
+   kamZ=kamZ===null?h(x+br*.5):kamZ+(h(x+br*.5)-kamZ)*Math.min(1,dt*9);
    // Krümmung der Straße mal Tempo zum Quadrat = Ruckeln, darüber fliegen Steine
    const m=x+br*.4,k=Math.abs(h(m+60)-2*h(m)+h(m-60))/3600;ruck=misch(ruck,v*v*k/205,Math.min(1,dt*9));
    if(ruck>1&&last>0){rutsch+=dt*(ruck-1)*7+dt*1.2;while(rutsch>1&&last>0){rutsch--;last--;KLANG.stein();for(let i=0;i<4;i++)steine.push({x:x+br*zufall(.1,.6),y:h(m)+br/l.v*.9,vx:v*.6+zufall(-80,60),vy:zufall(130,300),r:zufall(4,9)})}}
@@ -90,7 +104,7 @@ const berg=g=>{
    else if(zeit<=0){fertig=true;g.ende('Zu spät!','Die Zeit ist um. Gib auf den langen Steigungen mehr Gas.',Math.round(x/ZIEL*100))}
    else if(x>ZIEL+60){fertig=true;g.ende('Oben angekommen!',`${last} von 23 Tonnen abgeliefert, noch ${Math.ceil(zeit)} Sekunden übrig. Jetzt erst mal die Aussicht genießen!`,last*100+Math.ceil(zeit)*20)}},
   male(c){
-   const {W,H}=g,br=b(),px=W*.16,boden=H*.72;kam=h(x+br*.5);const Y=q=>boden-(h(q)-kam),X=q=>px+q-x;
+   const {W,H}=g,br=b(),px=W*.16,boden=H*.72;kam=kamZ??h(x+br*.5);const Y=q=>boden-(h(q)-kam),X=q=>px+q-x;
    const s=c.createLinearGradient(0,0,0,H);s.addColorStop(0,'#53698f');s.addColorStop(.45,'#a9b5cb');s.addColorStop(.75,'#ffe3b0');c.fillStyle=s;c.fillRect(0,0,W,H);{const q=c.createRadialGradient(W*.78,H*.36,10,W*.78,H*.36,H*.5);q.addColorStop(0,'#fff6d8');q.addColorStop(.08,'#ffe9b8dd');q.addColorStop(1,'#ffe0a000');c.fillStyle=q;c.fillRect(0,0,W,H)}
    for(const [t,f1,hh,o] of [[.04,'#8c9ab3',.34,0],[.1,'#6d7d99',.22,140]]){c.fillStyle=f1;c.beginPath();c.moveTo(0,H);for(let i=0;i<=W+20;i+=20){const q=i+x*t+o;c.lineTo(i,H*.62-(Math.abs(Math.sin(q/210))*.6+Math.abs(Math.sin(q/83))*.25)*H*hh)}c.lineTo(W,H);c.fill();}
    for(let q=Math.floor((x-px)/190)*190;q<x+W+100;q+=190){const n=Math.abs(Math.sin(q*12.9))*1,s=70+n*70,X0=X(q+n*90),Y0=Y(q+n*90)-6;c.fillStyle='#3a2a1e';c.fillRect(X0-4,Y0-14,8,16);for(let i=0;i<3;i++){const w=s*(.42-i*.1),y0=Y0-10-i*s*.26;c.fillStyle='#24513f';c.beginPath();c.moveTo(X0-w,y0);c.lineTo(X0,y0-s*.42);c.lineTo(X0+w,y0);c.fill();c.fillStyle='#f4f8fd';c.beginPath();c.moveTo(X0-w*.55,y0-s*.19);c.lineTo(X0,y0-s*.42);c.lineTo(X0+w*.55,y0-s*.19);c.lineTo(X0+w*.2,y0-s*.14);c.lineTo(X0-w*.15,y0-s*.2);c.fill()}}
@@ -99,9 +113,14 @@ const berg=g=>{
    c.fillStyle='#5a4634';for(let q=Math.ceil((x-px)/90)*90;q<x+W;q+=90)c.fillRect(X(q),Y(q)-26,6,26);c.strokeStyle='#6b5540';c.lineWidth=6;c.beginPath();for(let i=-12;i<=W+12;i+=12)c.lineTo(i,Y(x-px+i)-20);c.stroke();
    if(X(ZIEL)<W+400){const zx=X(ZIEL+br+130),zy=Y(ZIEL);c.fillStyle='#7d8794';c.fillRect(zx,zy-80,190,80);c.fillStyle='#f4f7fb';c.beginPath();c.moveTo(zx-14,zy-78);c.lineTo(zx+95,zy-126);c.lineTo(zx+204,zy-78);c.fill();c.fillStyle='#ffd98a';for(let i=0;i<4;i++)c.fillRect(zx+14+i*44,zy-52,30,26);text(c,'RESTAURANT',zx+95,zy-62,20,'#c9302c','center');
     const zl=X(ZIEL+br);c.fillStyle='#fff';c.fillRect(zl,zy-150,5,150);for(let i=0;i<4;i++)for(let j=0;j<3;j++){c.fillStyle=(i+j)%2?'#000':'#fff';c.fillRect(zl+5+i*13,zy-150+j*13,13,13)}}
-   const hi=x+br*.18,vo=x+br*.9,w=-Math.atan2(h(vo)-h(hi),vo-hi),hx=X(hi),hy=Y(hi)+2;c.save();c.translate(hx,hy);c.rotate(w);
-   c.fillStyle='#6f7378';const n=last;for(let i=0;i<n;i++){const q=i/22;c.beginPath();c.arc(-br*.12+q*br*.62,-br/l.v*.87-(i%3)*4+(ruck>.8?zufall(-3,1):0),9+(i*7%4),0,TAU);c.fillStyle=['#767b82','#8b9097','#5f646b'][i%3];c.fill()}
-   maleLkw(c,l,-br*.18,2,br,rad);if(v>60)for(let i=0;i<v/45;i++){c.fillStyle=`rgba(255,255,255,${Math.random()*.7})`;c.beginPath();c.arc(-br*.1-Math.random()*v*.16,-Math.random()*v*.07,1+Math.random()*4,0,TAU);c.fill()}c.restore();
+   {const o=lage(),hh=o.hh,wz=fz.w??o.wz,c1=Math.cos(wz),s1=Math.sin(wz),dx=(K[0]-zh)*br,dy=(1-K[1])*hh,kx=o.H0+c1*dx-s1*dy,ky=h(o.H0)+s1*dx+c1*dy,wa=fa.w??wz,nk=klemm(nick,-.035,.035),zz=klemm(fz.z,-br*.006,br*.006),za=zz*.6+klemm(fa.z,-br*.006,br*.006)*.4;
+    // Räder stehen immer auf der Straße
+    const reifen=art=>{for(const [n,lx,ty,rb] of l.raeder)if(n.includes('auflieger')===art){const r=lade(n+'.webp');if(!r.complete||!r.naturalWidth)continue;const w=br*rb/100,m=(lx+rb/2)/100,wk=art?wa:wz,u=unten(ty,rb),q=kx+(m-K[0])*br*Math.cos(wk)+(u-K[1])*hh*Math.sin(wk),fest=(art?za:zz)+ky+(m-K[0])*br*Math.sin(wk)-(u-K[1])*hh*Math.cos(wk),y0=fest+klemm(h(q)-fest,-br*.007,br*.007);c.save();c.translate(X(q)-Math.sin(wk)*w*.5,boden-(y0-kam)+2-Math.cos(wk)*w*.5);c.rotate(rad-wk);c.drawImage(r,-w/2,-w*r.naturalHeight/r.naturalWidth/2,w,w*r.naturalHeight/r.naturalWidth);c.restore()}};
+    c.save();c.translate(X(kx),boden-(ky-kam)+2-zz);c.rotate(-wz-nk);maleTeil(c,l,br,false);c.restore();reifen(false);
+    c.save();c.translate(X(kx),boden-(ky-kam)+2-za);c.rotate(-wa);c.save();c.translate(-K[0]*br,(1-K[1])*hh);
+    c.fillStyle='#6f7378';const n=last;for(let i=0;i<n;i++){const q=i/22;c.beginPath();c.arc(br*.06+q*br*.62,-hh*.87-(i%3)*4+(ruck>.8?zufall(-3,1):0),9+(i*7%4),0,TAU);c.fillStyle=['#767b82','#8b9097','#5f646b'][i%3];c.fill()}c.restore();
+    maleTeil(c,l,br,true);c.restore();reifen(true);
+    if(v>60)for(const [m,wk] of [[aA,wa],[zh,wz]]){const q=kx+(m-K[0])*br;for(let i=0;i<v/60;i++){c.fillStyle=`rgba(255,255,255,${Math.random()*.7})`;c.beginPath();c.arc(X(q)-Math.random()*v*.16-br*.03,Y(q)-Math.random()*v*.06,1+Math.random()*4,0,TAU);c.fill()}}}
    c.fillStyle='#6f7378';for(const p of steine){c.beginPath();c.arc(X(p.x),boden-(p.y-kam),p.r,0,TAU);c.fill()}
    c.fillStyle='#fff';for(const p of flocken){c.globalAlpha=.5+p.t*.5;c.beginPath();c.arc(p.x*W,p.y*H,1.2+p.t*2.2,0,TAU);c.fill()}c.globalAlpha=1;
    c.fillStyle='#05070fb0';kasten(c,12,12,Math.min(W-24,430),92,10);c.fill();text(c,`${last} t Steine`,26,42,28,last>15?'#fff':last>7?'#ffd36b':'#ff7a6a');text(c,`${Math.max(0,Math.ceil(zeit))} s`,Math.min(W-24,430)-4,42,28,zeit<15?'#ff7a6a':'#fff','right');
@@ -210,7 +229,7 @@ const duell=g=>{
 const P=w=>`${w.toLocaleString('de-DE')} Punkte`;
 // Die Nummer hinter dem ? bei jeder Änderung an den Spielen überall erhöhen (index.html, spiele.js, spiele3d.js, simulator.js, hof3d.js),
 // sonst mischt der Browser alte und neue Dateien, und die 3D-Spiele starten nicht.
-const lade3d=async()=>({...await import('./spiele3d.js?v=20261231m'),...await import('./simulator.js?v=20261231m'),...await import('./hof3d.js?v=20261231m'),...await import('./duell.js?v=20261231m')});
+const lade3d=async()=>({...await import('./spiele3d.js?v=20261231n'),...await import('./simulator.js?v=20261231n'),...await import('./hof3d.js?v=20261231n'),...await import('./duell.js?v=20261231n')});
 if(speicher.lies('duell')>200)try{localStorage.removeItem('funk-spiel-duell')}catch{}
 const SPIELE=[
  {id:'sim',name:'Funk Truck-Simulator',drei:true,menue:true,text:'Setz dich selbst ans Steuer: Nimm Aufträge an, fahr mit Fahrersicht und V8 quer durchs Land, verdien Geld und kauf dir weitere LKWs aus unserem Fuhrpark.',hilfe:'',neu3d:'sim',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:''},wert:w=>`${w.toLocaleString('de-DE')} €`},
