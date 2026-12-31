@@ -210,7 +210,7 @@ const duell=g=>{
 const P=w=>`${w.toLocaleString('de-DE')} Punkte`;
 // Die Nummer hinter dem ? bei jeder Änderung an den Spielen überall erhöhen (index.html, spiele.js, spiele3d.js, simulator.js, hof3d.js),
 // sonst mischt der Browser alte und neue Dateien, und die 3D-Spiele starten nicht.
-const lade3d=async()=>({...await import('./spiele3d.js?v=20261231l'),...await import('./simulator.js?v=20261231l'),...await import('./hof3d.js?v=20261231l'),...await import('./duell.js?v=20261231l')});
+const lade3d=async()=>({...await import('./spiele3d.js?v=20261231m'),...await import('./simulator.js?v=20261231m'),...await import('./hof3d.js?v=20261231m'),...await import('./duell.js?v=20261231m')});
 if(speicher.lies('duell')>200)try{localStorage.removeItem('funk-spiel-duell')}catch{}
 const SPIELE=[
  {id:'sim',name:'Funk Truck-Simulator',drei:true,menue:true,text:'Setz dich selbst ans Steuer: Nimm Aufträge an, fahr mit Fahrersicht und V8 quer durchs Land, verdien Geld und kauf dir weitere LKWs aus unserem Fuhrpark.',hilfe:'',neu3d:'sim',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:''},wert:w=>`${w.toLocaleString('de-DE')} €`},
@@ -267,6 +267,13 @@ liste.innerHTML=SPIELE.map(s=>`<button type="button" class="s-karte" data-spiel=
 function karten(){for(const s of SPIELE){const w=speicher.lies(s.id);liste.querySelector(`[data-spiel="${s.id}"] em`).textContent=w===null?'Noch nicht gespielt':`Dein Bestwert: ${s.wert(w)}`}}
 karten();liste.addEventListener('click',e=>{const k=e.target.closest('[data-spiel]');if(k)oeffneSpiel(k.dataset.spiel)});
 liste.querySelectorAll('.s-karte').forEach((k,i)=>{k.style.opacity=0;new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();k.style.opacity='';k.animate([{opacity:0,transform:ruhig?'none':'translateY(70px) rotate(2deg)'},{opacity:1,transform:'none'}],{duration:800,delay:i%3*110,fill:'backwards',easing:'cubic-bezier(.2,1.2,.4,1)'})},{threshold:.1}).observe(k)});
+// Spielhalle im Hintergrund: zwei Reihen Automaten, Neonröhren und Pixel-Figuren ziehen langsam vorbei
+{const halle=document.getElementById('s-halle'),N=12,bild8=(m,f)=>`<svg viewBox="0 0 ${m[0].length} ${m.length}" shape-rendering="crispEdges">${m.map((z,y)=>[...z].map((q,x)=>q==='.'?'':`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${f[q]}"/>`).join('')).join('')}</svg>`,F={w:'#fff',b:'#89cff0',s:'#04070b',d:'#1b84d4'},DINGE=[['..www..','.wbbbw.','wbbwbbw','wbwbbbw','wbbwbbw','.wbbbw.','..www..'],['.bb.bb.','bwbbbbb','bwbbbbb','.bbbbb.','..bbb..','...b...'],['...w...','...w...','..www..','wwwwwww','.wwwww.','.ww.ww.','ww...ww'],['wwwwww...','wbbbbwbb.','wbbbbwbsb','wbbbbwbbb','wwwwwwbbb','.s..s..s.'],['.ddddd.','dwdwdwd','ddddddd','.ddddd.','d.d.d.d']];let h='';
+ for(let i=0;i<N;i++){h+=`<div class="h-zug" style="--n:${(i+.5)/N}"><i class="h-rohr"></i></div>`;for(const s of [-1,1])h+=`<div class="h-zug" style="--n:${i/N};--s:${s};--b:${(i*2+(s>0?3:0))%7}"><i class="h-vorn"></i><i class="h-seite"></i><i class="h-spiegel"></i></div>`}
+ for(let i=0;i<14;i++)h+=`<div class="h-ding" style="--n:${(i+Math.random()*.6)/14};--x:${Math.round((i%2?1:-1)*zufall(90,400))}px;--y:${Math.round(zufall(-330,120))}px;--r:${Math.round(zufall(-40,40))}deg">${bild8(DINGE[i%5],F)}</div>`;
+ halle.innerHTML=`<div class="h-raum"><div class="h-boden"></div>${h}</div><div class="h-nebel"></div><div class="h-strahl"></div><div class="h-strahl"></div>`;
+ // Während eines Spiels ruht die Halle, dann hat das Spiel die ganze Leistung
+ new MutationObserver(()=>halle.classList.toggle('h-aus',fenster.open)).observe(fenster,{attributes:true,attributeFilter:['open']})}
 window.funkSpiele={SPIELE,logik:{duell,parken,berg,slalom},hilfe:{zufall,wahl,klemm,misch,text,kasten,herzen},get lauf(){return lauf},get g(){return g}};
 })();
 // Läuft noch eine ältere Fassung der Seite, lädt sich die Games-Seite selbst neu
