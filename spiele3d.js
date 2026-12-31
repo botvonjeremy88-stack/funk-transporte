@@ -1,5 +1,5 @@
 // Die 3D-Spiele: Nachtfahrt und Container-Turm. Wird erst geladen, wenn jemand eins davon öffnet.
-import * as T from './lib/three.js?v=20261231c';
+import * as T from './lib/three.js?v=20261231d';
 export {T};
 const {zufall,wahl,klemm,misch,text,kasten,herzen}=window.funkSpiele.hilfe,TAU=Math.PI*2;
 const lader=new T.TextureLoader(),texturen={};
@@ -101,7 +101,7 @@ const profil=()=>bildT('profil',128,128,(c,B)=>{c.fillStyle='#17191d';c.fillRect
 const STAHL={};
 function lkw3d({nacht=false,flach=false,marke='Scania',einfach=false}={}){
  if(!MARKEN[marke])marke='Scania';const w=weg(marke),{M,m,null0,haut,sY,nase}=w,zug=new T.Group(),auf=new T.Group(),huelle=new T.Group(),alles=new T.Group();zug.add(huelle);alles.add(zug,auf);
- const S=STAHL[nacht?1:0]??={schwarz:mat({color:0x14171c,roughness:.62}),matt:mat({color:0x0a0c0f,roughness:.9}),chrom:mat({color:0xc6d0da,metalness:.85,roughness:.22}),glas:mat({color:0x070b10,roughness:.06,metalness:.55,envMapIntensity:1.6}),orange:leucht(0xff9a26),weissL:leucht(nacht?0xfff6dc:0xe9e4d6),gummi:mat({map:profil(),roughness:.92}),gitter:mat({map:(gitter().repeat.set(7,5),gitter()),roughness:.7}),linse:new T.MeshBasicMaterial({map:linse(),color:nacht?0xffffff:0xc9c2b2}),schw:new T.MeshBasicMaterial({map:scheinw(),color:nacht?0xffffff:0xb9c2cc})},{schwarz,matt,chrom,glas,orange,gummi}=S;
+ const S={schwarz:mat({color:0x14171c,roughness:.62}),matt:mat({color:0x0a0c0f,roughness:.9}),chrom:mat({color:0xc6d0da,metalness:.85,roughness:.22}),glas:mat({color:0x070b10,roughness:.06,metalness:.55,envMapIntensity:1.6}),orange:leucht(0xff9a26),weissL:leucht(nacht?0xfff6dc:0xe9e4d6),gummi:mat({map:profil(),roughness:.92}),gitter:mat({map:(gitter().repeat.set(7,5),gitter()),roughness:.7}),linse:new T.MeshBasicMaterial({map:linse(),color:nacht?0xffffff:0xc9c2b2}),schw:new T.MeshBasicMaterial({map:scheinw(),color:nacht?0xffffff:0xb9c2cc})};const {schwarz,matt,chrom,glas,orange,gummi}=S;
  const foto=(n,o={})=>{const t=tex(n);return mat({map:t,roughness:.3,metalness:.1,envMapIntensity:.8,emissive:0xffffff,emissiveMap:t,emissiveIntensity:nacht?.42:.1,...o})},lk=lack(marke),lackM=mat({map:lk,roughness:.24,metalness:.25,emissive:0xffffff,emissiveMap:lk,emissiveIntensity:nacht?.3:.05});
  const an=(g,mt,p=huelle)=>{const k=new T.Mesh(g,mt);p.add(k);return k},pl=(...a)=>{const mt=a.pop();return an(platte(w,...a),mt)};
  // Seiten aus dem Foto: vorn und oben an der Rundung abgeschnitten, Radkästen ausgeschnitten
@@ -112,7 +112,7 @@ function lkw3d({nacht=false,flach=false,marke='Scania',einfach=false}={}){
  // Runde Kanten: außen läuft das Foto weiter, vorn der Lack
  const NS=54,quer=[];for(let i=0;i<=7;i++){const a=i/7*Math.PI/2;quer.push(HB-ECK+Math.sin(a)*ECK)}quer.reverse();const reihe=[...quer,.7,.45,.2,0,-.2,-.45,-.7,...quer.slice().reverse().map(x=>-x)],teil=(von,bis,foto2)=>{const p=[],u=[],ix=[],n=bis-von+1;for(let j=0;j<=NS;j++)for(let i=von;i<=bis;i++){const s=w.ges*j/NS,h=haut(reihe[i],s);p.push(...h);if(foto2){const [X,Y]=w.ort(s),[nx,ny]=w.norm(s),q=Math.min(i,reihe.length-1-i)/7,d=misch(ECK+.07,.07,Math.min(1,q*1.25));u.push(...uvS(X-nx*d,Y-ny*d))}else u.push(.5-reihe[i]/HB/2,j/NS)}for(let j=0;j<NS;j++)for(let i=0;i<n-1;i++){const o=j*n+i;ix.push(o,o+1,o+n,o+1,o+n+1,o+n)}return netz(p,u,ix)};
  an(teil(0,4,true),foto(f0,{side:T.DoubleSide}));an(teil(reihe.length-5,reihe.length-1,true),foto(f1,{side:T.DoubleSide}));an(teil(4,reihe.length-5,false),lackM);
- const hz=-rand.at(-1)[0],ho=rand.at(-1)[1];bau(new T.PlaneGeometry(HB*2,ho-1.1),mat({color:0x0d1624,roughness:.5}),0,(ho+1.1)/2,hz+.02,huelle);bau(kiste(HB*2-.05,.06,nase-hin-.6),schwarz,0,1.02,-(nase+hin)/2+.1,zug);
+ const hz=-rand.at(-1)[0],ho=rand.at(-1)[1];bau(new T.PlaneGeometry(HB*2,ho-1.1),mat({color:0x0d1624,roughness:.5}),0,(ho+1.1)/2,hz+.02,huelle);bau(kiste(HB*2-.1,.06,nase+null0-.5),schwarz,0,1.0,-(nase-null0)/2,zug);
  for(const z of achsen){const r=new T.CylinderGeometry(.62,.62,.52,20,1,true,-Math.PI/2,Math.PI);for(const s of [1,-1]){const k=an(r,matt,huelle);k.material=mat({color:0x07090b,roughness:1,side:T.DoubleSide});k.rotation.set(0,0,Math.PI/2);k.rotation.order='ZXY';k.position.set(s*.96,.58,z)}}
  // Scheibe mit Rahmen, Wischern und Sonnenblende
  const [u0,u1]=M.scheibe,[g0,g1]=M.grill;pl(-1.1,1.1,u0-.07,u1+.08,.006,0,22,8,matt);pl(-1.06,1.06,u0,u1,.014,0,22,8,glas);for(const x of [-.72,.08]){const n=8,p=[];for(let i=0;i<=n;i++)p.push(haut(x+i/n*.62,sY(u0+.03+i/n*.1),.035));for(let i=0;i<n;i++){const a=new T.Vector3(...p[i]),b=new T.Vector3(...p[i+1]),k=an(kiste(.022,.022,a.distanceTo(b)+.01),matt);k.position.copy(a).add(b).multiplyScalar(.5);k.lookAt(b)}}
@@ -136,7 +136,7 @@ function lkw3d({nacht=false,flach=false,marke='Scania',einfach=false}={}){
  for(const s of [1,-1]){const z=-nase+.42;bau(kiste(.3,.05,.06),schwarz,s*1.3,3.02,z,huelle);bau(kiste(.3,.05,.06),schwarz,s*1.3,2.24,z,huelle);const g=new T.Shape(),r=.05;g.moveTo(-.13+r,-.4);g.lineTo(.13-r,-.4);g.lineTo(.13,-.4+r);g.lineTo(.13,.4-r);g.lineTo(.13-r,.4);g.lineTo(-.13+r,.4);g.lineTo(-.13,.4-r);g.lineTo(-.13,-.4+r);const k=an(new T.ExtrudeGeometry(g,{depth:.1,bevelEnabled:true,bevelSize:.03,bevelThickness:.04,bevelSegments:3}),spM);k.position.set(s*1.44,2.66,z-.08);k.scale.set(.8,.82,1);bau(new T.PlaneGeometry(.24,.74),glas,s*1.44,2.66,z+.07,huelle).scale.set(.8,.82,1)
   const r2=bau(new T.CylinderGeometry(.085,.085,2.5,16),chrom,s*.98,2.9,hz+.2,zug);bau(new T.CylinderGeometry(.11,.11,.9,16),mat({color:0x8f9aa6,metalness:.8,roughness:.4}),s*.98,2.3,hz+.2,zug)}
  // Rahmen und Kotflügel
- bau(kiste(.9,.34,Bf-1.2),schwarz,0,.86,-(nase+hin)/2+.3,zug);bau(new T.CylinderGeometry(.42,.42,.12,24),mat({color:0x2a2e35,metalness:.6,roughness:.5}),0,1.12,0,zug);
+ bau(kiste(.9,.34,nase+null0-.8),schwarz,0,.82,-(nase-null0)/2+.1,zug);bau(new T.CylinderGeometry(.42,.42,.12,24),mat({color:0x2a2e35,metalness:.6,roughness:.5}),0,1.12,0,zug);
  // Räder: je Achse links und rechts, drehen sich um ihre genaue Mitte
  const raeder=[],lenkR=[],rG=STAHL.rG??=reifenG(),sG=STAHL.sG??=new T.CircleGeometry(.552,44),rad=(p,z,n,lenkt)=>{const t=tex(`rad-${n}.webp`),mt=mat({map:t,roughness:.6,metalness:.1,emissive:0xffffff,emissiveMap:t,emissiveIntensity:nacht?.3:.08}),neu=()=>{const r=new T.Group();r.rotation.order='YXZ';p.add(r);raeder.push(r);return r};let r=lenkt?null:neu();if(r)r.position.set(0,.56,z);
   // Reifen und Felge sind ein Teil: der Reifen nimmt seine Farbe vom dunklen Rand des Radbilds
