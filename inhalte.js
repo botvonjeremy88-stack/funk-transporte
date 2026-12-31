@@ -15,6 +15,8 @@ const EVENTS=[
 // Galerie: neue Beiträge einfach oben einfügen. Ein Beitrag hat ein oder mehrere Bilder und eine Unterschrift.
 // titel und zeilen = Unterschrift, alt = Beschreibung für Blinde
 const GALERIE=[
+ {titel:'Opa Uwe in Honningsvåg',zeilen:['Opa Uwe war heute, am 31. Dezember 2026, in Honningsvåg.','Er ist durch die wunderschöne Landschaft gefahren und hat den Flügel erfolgreich geliefert.'],bilder:[
+  {datei:'galerie-honningsvag.webp',breite:1920,hoehe:1080,alt:'DAF von Funk Transporte mit einem Windradflügel auf dem Tieflader im Abendrot'}]},
  {titel:'Die erste große Fahrt auf den Großglockner',zeilen:['Geladen: 23 Tonnen Steine im Kipper und 5 Tonnen medizinische Impfstoffe im Kühler.','Natürlich haben wir mal angehalten, um die schöne Aussicht zu genießen.'],bilder:[
   {datei:'galerie-grossglockner-1.webp',breite:2400,hoehe:1005,alt:'Scania und DAF von Funk Transporte nebeneinander auf einem verschneiten Parkplatz in den Bergen'},
   {datei:'galerie-grossglockner-2.webp',breite:2400,hoehe:1005,alt:'Scania V8 von Funk Transporte auf einer verschneiten Bergstraße mit Flaggen'}]}
