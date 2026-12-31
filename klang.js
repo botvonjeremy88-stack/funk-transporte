@@ -31,17 +31,17 @@ const ton=(f,d=.15,{art='triangle',l=.2,t=0,zu=f,ein}={})=>{if(!ac||!an)return;c
 // Es tönt, solange die Taste gedrückt ist. fern: kurzer Gruß eines Kollegen von weiter weg
 let hornT=null,hornW=null,hall=null;
 const hornAus=()=>{const h=hornT;if(!h||h.zu)return;h.zu=true;hornT=null;const n=Math.max(ac.currentTime,h.t0+.3);h.laut.gain.cancelScheduledValues(n);h.laut.gain.setTargetAtTime(0,n,.045);h.hell.frequency.cancelScheduledValues(n);h.hell.frequency.setTargetAtTime(350,n,.05);for(const [o,f] of h.o){o.frequency.setTargetAtTime(f*.93,n,.07);o.stop(n+.5)}h.r.stop(n+.5);clearTimeout(h.uhr)};
-const horn=fern=>{if(!ac||!an)return;hornAus();const n=ac.currentTime+.005,v=fern||1;
+const horn=fern=>{if(!ac||!an||fern&&hornT)return;hornAus();const n=ac.currentTime+.005,v=fern||1;
  if(!hornW){const N=48,re=new Float32Array(N),im=new Float32Array(N);for(let k=1;k<N;k++)im[k]=(k===1?.62:1)*k**-.42/(1+(k/15)**3.2)*(1+.35*Math.sin(k*1.9));hornW=ac.createPeriodicWave(re,im);
   const L=ac.sampleRate*1.5|0;hall=ac.createBuffer(2,L,ac.sampleRate);for(const c of [0,1]){const d=hall.getChannelData(c);let q=0;for(let i=0;i<L;i++){q+=((Math.random()*2-1)-q)*(.55-.4*i/L);d[i]=q*Math.exp(-i/L*6.5)*(i<ac.sampleRate*.018?0:1)}}}
  const summe=ac.createGain(),druck=ac.createWaveShaper(),hell=ac.createBiquadFilter(),trichter=ac.createBiquadFilter(),bauch=ac.createBiquadFilter(),laut=ac.createGain(),raum=ac.createConvolver(),nass=ac.createGain(),K=new Float32Array(513);for(let i=0;i<513;i++)K[i]=Math.tanh((i/256-1)*1.7);
- druck.curve=K;hell.type='lowpass';hell.Q.value=.6;hell.frequency.setValueAtTime(500,n);hell.frequency.exponentialRampToValueAtTime(fern?1700:5200,n+.11);trichter.type='peaking';trichter.frequency.value=1150;trichter.Q.value=.9;trichter.gain.value=5;bauch.type='peaking';bauch.frequency.value=230;bauch.Q.value=.8;bauch.gain.value=4;
- laut.gain.setValueAtTime(0,n);laut.gain.linearRampToValueAtTime(.45*v,n+.035);laut.gain.linearRampToValueAtTime(.62*v,n+.13);raum.buffer=hall;nass.gain.value=fern?1.1:.5;
+ druck.curve=K;hell.type='lowpass';hell.Q.value=.6;hell.frequency.setValueAtTime(500,n);hell.frequency.exponentialRampToValueAtTime(fern?780:5200,n+.11);trichter.type='peaking';trichter.frequency.value=1150;trichter.Q.value=.9;trichter.gain.value=fern?-6:5;bauch.type='peaking';bauch.frequency.value=230;bauch.Q.value=.8;bauch.gain.value=4;
+ laut.gain.setValueAtTime(0,n);laut.gain.linearRampToValueAtTime(.45*v,n+(fern?.09:.035));laut.gain.linearRampToValueAtTime((fern?.5:.62)*v,n+.16);raum.buffer=hall;nass.gain.value=fern?1.1:.5;
  summe.connect(druck).connect(hell).connect(trichter).connect(bauch).connect(laut);laut.connect(aus);laut.connect(raum).connect(nass).connect(aus);
- const o=[[138.6,.3],[174.6,.27],[207.7,.24],[277.2,.17]].flatMap(([f,l],i)=>[-1,1].map(s=>{const o=ac.createOscillator(),g=ac.createGain(),z=f*(1+s*.0016*(1+i*.4)),t=n+i*.009;o.setPeriodicWave(hornW);o.frequency.setValueAtTime(z*.9,t);o.frequency.exponentialRampToValueAtTime(z*1.006,t+.07);o.frequency.exponentialRampToValueAtTime(z,t+.22);g.gain.value=l*.5;o.connect(g).connect(summe);o.start(t);return[o,z]}));
+ const o=(fern?[[174.6,.3],[220,.24]]:[[138.6,.3],[174.6,.27],[207.7,.24],[277.2,.17]]).flatMap(([f,l],i)=>[-1,1].map(s=>{const o=ac.createOscillator(),g=ac.createGain(),z=f*(1+s*.0016*(1+i*.4)),t=n+i*.009;o.setPeriodicWave(hornW);o.frequency.setValueAtTime(z*.9,t);o.frequency.exponentialRampToValueAtTime(z*1.006,t+.07);o.frequency.exponentialRampToValueAtTime(z,t+.22);g.gain.value=l*.5;o.connect(g).connect(summe);o.start(t);return[o,z]}));
  // Luftrauschen und leichtes Flattern der Membran
- const r=ac.createBufferSource(),rb=ac.createBiquadFilter(),rg=ac.createGain();r.buffer=rausch;r.loop=true;rb.type='bandpass';rb.frequency.value=2600;rb.Q.value=.7;rg.gain.value=.07;r.connect(rb).connect(rg).connect(summe);r.start(n);
- const h={o,r,laut,hell,t0:n,zu:false};hornT=h;h.uhr=setTimeout(()=>{if(hornT===h)hornAus()},fern?650:7000)};
+ const r=ac.createBufferSource(),rb=ac.createBiquadFilter(),rg=ac.createGain();r.buffer=rausch;r.loop=true;rb.type='bandpass';rb.frequency.value=2600;rb.Q.value=.7;rg.gain.value=fern?.015:.07;r.connect(rb).connect(rg).connect(summe);r.start(n);
+ const h={o,r,laut,hell,t0:n,zu:false};hornT=h;h.uhr=setTimeout(()=>{if(hornT===h)hornAus()},fern?420:7000)};
 const luft=(d,{l=.3,t=0,art='lowpass',f=800,zu=f,q=1,ein}={})=>{if(!ac||!an)return;const s=ac.createBufferSource(),b=ac.createBiquadFilter(),n=ac.currentTime+t;s.buffer=rausch;s.loop=true;b.type=art;b.Q.value=q;b.frequency.setValueAtTime(f,n);b.frequency.exponentialRampToValueAtTime(Math.max(30,zu),n+d);s.connect(b).connect(huelle(l,d,t,ein));s.start(n,Math.random());s.stop(n+d+.05)};
 return{
  start,ton,luft,get an(){return an},
