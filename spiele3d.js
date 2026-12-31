@@ -1,6 +1,6 @@
 // Die 3D-Spiele: Nachtfahrt und Container-Turm. Wird erst geladen, wenn jemand eins davon öffnet.
-import * as T from './lib/three.js?v=20261231s';
-import{lkwFabrik}from'./lkw.js?v=20261231s';
+import * as T from './lib/three.js?v=20261231t';
+import{lkwFabrik}from'./lkw.js?v=20261231t';
 export {T};
 const {zufall,wahl,klemm,misch,text,kasten,herzen}=window.funkSpiele.hilfe,TAU=Math.PI*2;
 const lader=new T.TextureLoader(),texturen={};

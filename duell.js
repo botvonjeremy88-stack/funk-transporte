@@ -1,6 +1,6 @@
 // Truck-Duell: Beschleunigungsrennen von der Seite mit unseren Zugmaschinen, Karriere, Geld und Tuning.
-import {T,buehne,lkw3d,himmelBild,leinwand,mat,leucht,bau,kiste,glanz,buendel,kielBild,grafik,setzGrafik} from './spiele3d.js?v=20261231s';
-import {asphalt,rauchBau} from './hof3d.js?v=20261231s';
+import {T,buehne,lkw3d,himmelBild,leinwand,mat,leucht,bau,kiste,glanz,buendel,kielBild,grafik,setzGrafik} from './spiele3d.js?v=20261231t';
+import {asphalt,rauchBau} from './hof3d.js?v=20261231t';
 const {zufall,wahl,klemm,misch,text,kasten}=window.funkSpiele.hilfe,TAU=Math.PI*2,KANTE='funk-duell',ZIEL=800;
 const euro=w=>`${Math.round(w).toLocaleString('de-DE')} €`,sek=t=>`${t.toFixed(2).replace('.',',')} s`;
 const MARKEN=['Scania','Volvo','Mercedes','DAF'],BILD={Scania:'lkw.webp',Volvo:'lkw-volvo.webp',DAF:'lkw-daf.webp',Mercedes:'lkw-mercedes.webp'};
