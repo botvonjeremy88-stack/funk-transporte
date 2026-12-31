@@ -1,6 +1,6 @@
 // Funk Truck-Simulator: Aufträge annehmen, mit Fahrersicht quer durchs Land fahren, abliefern, Geld verdienen.
-import {T,buehne,lkw3d,auto3d,himmelBild,rausch2,leinwand,mat,leucht,bau,kiste,glanz,buendel,schrift,grafik,setzGrafik} from './spiele3d.js?v=20261231d';
-import {cockpit} from './cockpit.js?v=20261231d';
+import {T,buehne,lkw3d,auto3d,himmelBild,rausch2,leinwand,mat,leucht,bau,kiste,glanz,buendel,schrift,grafik,setzGrafik} from './spiele3d.js?v=20261231e';
+import {cockpit} from './cockpit.js?v=20261231e';
 const {zufall,wahl,klemm,misch,text,kasten}=window.funkSpiele.hilfe,TAU=Math.PI*2,euro=n=>`${Math.round(n).toLocaleString('de-DE')} €`;
 
 // Spielstand: bleibt nur in diesem Browser
@@ -161,7 +161,7 @@ function baueWelt(g,leinw,auftrag,stand,welcheSicht){
   c.fillStyle='#ffffff30';c.fillRect(12,96,Math.min(292,W*.46),6);c.fillStyle='#89cff0';c.fillRect(12,96,Math.min(292,W*.46)*klemm(sT/zS,0,1),6);
   const vx=W-60;c.fillStyle='#fff';c.beginPath();c.arc(vx,50,34,0,TAU);c.fill();c.strokeStyle='#d0141e';c.lineWidth=9;c.beginPath();c.arc(vx,50,31,0,TAU);c.stroke();text(c,li,vx,62,34,'#111','center');text(c,Math.round(kmh),vx-48,62,48,schnell?'#ff6a5a':'#fff','right');text(c,`Ladung ${Math.round(100-schaden)} %`,W-20,112,20,schaden>30?'#ff7a6a':'#cfe0f0','right');if(straf)text(c,`Bußgeld ${euro(straf)}`,W-20,136,20,'#ff9d8a','right');
   if(!innen){const R=Math.min(74,H*.13),mx=W-R-20,my=H-R*.72-14,w=q=>Math.PI*.8+q*Math.PI*1.4,G=KLANG.gang;c.fillStyle='#05070fd0';c.beginPath();c.arc(mx,my,R+8,0,TAU);c.fill();c.lineWidth=8;for(const [p,q,f] of [[0,.32,'#4a5a70'],[.32,.66,'#3ddc84'],[.66,.86,'#5a6b80'],[.86,1,'#ff4a3a']]){c.strokeStyle=f;c.beginPath();c.arc(mx,my,R-6,w(p),w(q));c.stroke()}c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.moveTo(mx,my);const q=w(klemm((G.upm-400)/1900,0,1));c.lineTo(mx+Math.cos(q)*(R-13),my+Math.sin(q)*(R-13));c.stroke();text(c,vT<-.3?'R':G.g+1,mx,my+R*.6,30,'#fff','center')}
-  if(blink&&blinkT%.8<.4){c.fillStyle='#3dff7a';const q=W/2+blink*90;c.beginPath();c.moveTo(q+blink*26,34);c.lineTo(q,16);c.lineTo(q,52);c.fill()}
+  for(const k of [-1,1]){const an=blink===k&&blinkT%.8<.4,q=W/2+k*74;c.fillStyle=an?'#3dff7a':'#0b1a2ab0';c.strokeStyle=an?'#d8ffe6':'#ffffff55';c.lineWidth=2;c.beginPath();c.moveTo(q+k*34,36);c.lineTo(q,14);c.lineTo(q,27);c.lineTo(q-k*20,27);c.lineTo(q-k*20,45);c.lineTo(q,45);c.lineTo(q,58);c.closePath();if(an){c.shadowColor='#3dff7a';c.shadowBlur=22}c.fill();c.shadowBlur=0;c.stroke()}
   if(meldT>0){c.globalAlpha=Math.min(1,meldT*2);text(c,meld[0],W/2,H*.29,Math.min(42,W*.062),meld[1],'center');c.globalAlpha=1}
   if(uhr<11&&!handy&&W>560){c.globalAlpha=Math.min(1,(11-uhr)*1.5);const t='↑ Gas   ↓ Bremse   ←→ Lenken   H Hupe   T Tempomat   C Sicht';c.font="600 22px 'Barlow Condensed',sans-serif";const w=c.measureText(t).width+40;c.fillStyle='#05070fc8';kasten(c,W/2-w/2,H*.35,w,40,10);c.fill();text(c,t,W/2,H*.35+28,22,'#dff0ff','center');c.globalAlpha=1}
   if(rest<130&&!fertig){text(c,Math.abs(vT)<.6&&Math.abs(sT-zS)<8?'':sT>zS+6?'Zu weit! Fahr ein Stück zurück':'Halte im grünen Feld an',W/2,H*.2,30,'#7dffb0','center')}};
@@ -179,8 +179,8 @@ function baueWelt(g,leinw,auftrag,stand,welcheSicht){
    // Lenkung: folgt der Straße leicht mit, damit es sich auch am Handy gut fährt
    const ein=(t.links?1:0)-(t.rechts?1:0),v2=Math.max(9,vT*vT),wm=Math.min(.55,4.5*3.6/v2),rel=Math.atan2(Math.sin(a-at(A,sT)),Math.cos(a-at(A,sT))),hilfe=Math.atan(4.5*at(K,sT+vT*.25))*klemm(vT/6,0,1)-(ein?0:klemm(rel*1.5-klemm((dT-dH)*.03,-.05,.05)*1.5,-wm,wm)*klemm(vT/8,0,1));if(ein)dH=klemm(dT+Math.sin(at(A,sT)-a)*vT*.5,LI+1.4,RE-1.4);if(stand.hilfe)lenk+=(klemm(ein*wm+hilfe,-.6,.6)-lenk)*Math.min(1,dt*(ein?3.2:4.6));else if(ein){if(lenk*ein<0)lenk+=-lenk*Math.min(1,dt*9);lenk=klemm(lenk+ein*wm*1.9*dt,-wm,wm)}else lenk+=-lenk*Math.min(1,dt*(3+vT*.18));
    // Blinker: geht beim Spurwechsel von selbst an und danach wieder aus
-   {einT=ein?einT+dt:0;const bahn=AUTO?spuren:[1.85,-1.85],nah=bahn.reduce((p,q)=>Math.abs(q-dT)<Math.abs(p-dT)?q:p),quer=Math.sin(at(A,sT)-a)*vT;if(!blink&&ein&&einT>.12&&vT>4&&sT<S.lang-70){const r=-ein,nb=bahn.find(q=>Math.sign(q-nah)===r),weit=(dT-nah)*r;if(nb!==undefined&&weit>.12&&quer*r>.12){blink=r;auto=nb;blinkT=0;rand=0;KLANG.blinker(1)}}
-    if(blink&&auto){rand=Math.abs(dT-auto)<.75?rand+dt:0;if(rand>.45||!ein&&Math.abs(dT-auto)>2.6&&blinkT>2.4){if(rand>.45&&auto===spuren[0]&&AUTO===true&&spr<=0&&Math.random()<.35){sprich('ruhig');spr=60}blink=0;auto=0}}
+   {einT=ein?einT+dt:0;const bahn=AUTO?spuren:[1.85,-1.85],nah=bahn.reduce((p,q)=>Math.abs(q-dT)<Math.abs(p-dT)?q:p),quer=Math.sin(at(A,sT)-a)*vT;if(!blink&&ein&&einT>.1&&vT>3&&sT<S.lang-70){const r=-ein,nb=bahn.find(q=>Math.sign(q-nah)===r),weit=(dT-nah)*r;if(nb!==undefined&&quer*r>.5&&weit>-.1){blink=r;auto=nb;blinkT=0;rand=0;KLANG.blinker(1)}}
+    if(blink&&auto){rand=Math.abs(dT-auto)<.75?rand+dt:0;if(rand>.45||!ein&&Math.abs(dT-auto)>2.2&&blinkT>2.4||blinkT>9){if(rand>.45&&auto===spuren[0]&&AUTO===true&&spr<=0&&Math.random()<.35){sprich('ruhig');spr=60}blink=0;auto=0}}
     if(stand.hilfe&&!ein&&AUTO&&einT===0&&vT>8){const z=bahn.reduce((p,q)=>Math.abs(q-dH)<Math.abs(p-dH)?q:p);if(Math.abs(z-dH)<1.3)dH=misch(dH,z,Math.min(1,dt*1.2))}}
    a+=vT/4.5*Math.tan(lenk)*dt;x-=Math.sin(a)*vT*dt;z-=Math.cos(a)*vT*dt;ba+=vT/9.5*Math.sin(a-ba)*dt;if(Math.abs(a-ba)>1.3)ba=a-Math.sign(a-ba)*1.3;rad+=vT*dt/.56;l.dreh(rad);l.lenke(lenk);
    [sT,dT]=such(x,z,sT);const hof2=sT>S.lang-60;

@@ -32,7 +32,7 @@ const slalom=g=>{
  const N=4,l=g.lkw,b=()=>Math.min(290,g.W*.36)*l.f/1.1,lh=()=>klemm(g.H*.115,56,84),oben=()=>g.H-46-N*lh(),spurY=s=>oben()+lh()*(s+.86);
  let spur=1,y=1,v=330,weg=0,leben=3,schutz=0,dinge=[],naechste=500,pakete=0,frei=1,f=funken(),wackel=0;
  const FARBEN=['#d8dde3','#c9473d','#e2b33c','#4b8a5a','#7c5cab','#8f9aa6'];
- return{motor:()=>[klemm(.25+(v-330)/800,0,1),.6],pruef:()=>({spur,dinge,v,vorn:g.W*.05+b(),pb:b()}),
+ return{motor:()=>[klemm(.25+(v-330)/800,0,1),.6],pruef:()=>({spur,dinge,v,vorn:g.W*.05+b(),pb:b(),y,leben,schutz,pakete}),
   taste(k){if(k==='hoch'&&spur>0){spur--;KLANG.wusch()}if(k==='runter'&&spur<N-1){spur++;KLANG.wusch()}if(k==='aktion')KLANG.hupe()},
   tipp(x,yy){const s=klemm(Math.floor((yy-oben())/lh()),0,N-1);this.taste(s<spur?'hoch':s>spur?'runter':'')},
   schritt(dt){
@@ -75,7 +75,7 @@ const berg=g=>{
  const l=g.lkw,ZIEL=11500,h=x=>x<0?0:x>ZIEL?h(ZIEL)-0:(x*.13+Math.min(1,x/900)*(95*Math.sin(x/330)+46*Math.sin(x/171+1)+16*Math.sin(x/97))*Math.min(1,(ZIEL-x)/500));
  const b=()=>Math.min(330,g.W*.5)*l.f/1.1;let x=60,v=0,last=23,zeit=75,rad=0,f=funken(),fertig=false,ruck=0,kam=0,rutsch=0;const steine=[];
  const flocken=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),t:Math.random()}));
- return{motor:()=>[klemm(.15+Math.abs(v)/520*.8,0,1),(g.tasten.rechts||g.tasten.hoch)?1:.1],taste(k){if(k==='aktion')KLANG.hupe()},pruef:()=>v,
+ return{motor:()=>[klemm(.15+Math.abs(v)/520*.8,0,1),(g.tasten.rechts||g.tasten.hoch)?1:.1],taste(k){if(k==='aktion')KLANG.hupe()},pruef:()=>v,zustand:()=>({x,v,last,zeit,ruck,steine,rad,h,ZIEL,b:b()}),
   schritt(dt){
    f.schritt(dt);for(const p of steine){p.vy-=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}while(steine.length&&steine[0].y<h(steine[0].x)-40)steine.shift();
    for(const p of flocken){p.y+=dt*(.08+p.t*.14);p.x-=dt*(.02+v*.00025);if(p.y>1){p.y=0;p.x=Math.random()}if(p.x<0)p.x=1}
@@ -111,11 +111,13 @@ const berg=g=>{
 /* 3. Rückwärts einparken: Sattelzug von oben, drei Aufgaben */
 const parken=g=>{
  const PW=620,PH=540,ZL=58,ZB=26,AL=122,AB=27,L=42,LT=96; // Zugmaschine und Auflieger
- const STUFEN=[
-  {start:[300,330,Math.PI/2],ziel:310,wagen:[[120,64],[500,64]]},
-  {start:[320,330,Math.PI/2],ziel:230,wagen:[[180,64],[280,64],[560,64]]},
-  {start:[330,400,0],ziel:200,wagen:[[148,64],[252,64],[420,64],[480,64]]}];
- let st=0,x,y,a,b,v,lenk,zeit,rempler=0,punkte=0,blink=0,geschafft=0;
+ const STUFEN=[ // Mitte der Tore: 48 + 52 je Tor
+  {start:[300,330,Math.PI/2],ziel:308,wagen:[[100,64],[516,64]]},
+  {start:[330,335,Math.PI/2],ziel:256,wagen:[[204,64],[360,64],[568,64]]},
+  {start:[350,345,Math.PI/2],ziel:412,wagen:[[360,64],[464,64],[152,64],[100,64]]},
+  {start:[330,400,0],ziel:204,wagen:[[152,64],[256,64],[412,64],[464,64]]},
+  {start:[330,410,Math.PI],ziel:412,wagen:[[360,64],[464,64],[204,64],[152,64],[516,64]]}];
+ let st=0,x,y,a,b,v,lenk,zeit,rempler=0,punkte=0,blink=0,geschafft=0,gab=0;
  const laden=()=>{[x,y,a]=STUFEN[st].start;b=a;v=0;lenk=0;zeit=0;geschafft=0};laden();
  const eck=(cx,cy,w,vor,zur,br)=>{const c=Math.cos(w),s=Math.sin(w);return[[vor,-br/2],[vor,br/2],[-zur,br/2],[-zur,-br/2]].map(([p,q])=>[cx+p*c-q*s,cy+p*s+q*c])};
  const wagen=(px,py)=>[[px-AB/2,py],[px+AB/2,py],[px+AB/2,py+AL],[px-AB/2,py+AL]];
@@ -127,13 +129,13 @@ const parken=g=>{
  const amZiel=(X,Y,A,B)=>{const hx=X-Math.cos(B)*(AL-14),hy=Y-Math.sin(B)*(AL-14);return Math.abs(hx-STUFEN[st].ziel)<14&&hy<85&&Math.abs(Math.sin(B-Math.PI/2))<.15};
  let pt=0;return{motor:()=>[.1+Math.abs(v)/170,(g.tasten.hoch||g.tasten.runter)?.7:.05,.9],taste(k){if(k==='aktion')KLANG.hupe();if(k==='runter')KLANG.zisch()},pruef:{physik,stoss,amZiel,STUFEN,setze:i=>{st=i;laden()}},
   lage:()=>y-Math.sin(b)*(AL-14),
-  schritt(dt){blink=Math.max(0,blink-dt);if(geschafft){geschafft-=dt;if(geschafft<=0){if(++st>=STUFEN.length){st=2;g.ende('Sauber eingeparkt!',`Alle drei Rampen geschafft, mit ${rempler===1?'einem Rempler':rempler?rempler+' Remplern':'keinem einzigen Rempler'}.`,punkte)}else laden()}return}
+  schritt(dt){blink=Math.max(0,blink-dt);if(geschafft){geschafft-=dt;if(geschafft<=0){if(++st>=STUFEN.length){st=STUFEN.length-1;g.ende('Sauber eingeparkt!',`Alle fünf Rampen geschafft, mit ${rempler===1?'einem Rempler':rempler?rempler+' Remplern':'keinem einzigen Rempler'}.`,punkte)}else laden()}return}
    zeit+=dt;const t=g.tasten,zielV=t.hoch?92:t.runter?-70:0;v+=klemm(zielV-v,-230*dt,230*dt);const zl=(t.rechts?.62:0)-(t.links?.62:0);lenk+=klemm(zl-lenk,-1.9*dt,1.9*dt);
    const n=physik([x,y,a,b],v,lenk,dt);if(!n)v=0;else if(stoss(...n)){if(Math.abs(v)>14){rempler++;blink=.5;KLANG.rums();KLANG.quietsch()}v=-v*.3}else[x,y,a,b]=n;
-   if(Math.abs(v)<4&&amZiel(x,y,a,b)){const p=Math.max(200,1000-Math.floor(zeit)*8);punkte+=p;geschafft=1.3;KLANG.zisch();KLANG.stufe(7)}if(v<-6&&(pt-=dt)<0){pt=.55;KLANG.piep()}
+   if(Math.abs(v)<4&&amZiel(x,y,a,b)){const p=Math.max(200,1000-Math.floor(zeit)*8);punkte+=p;gab=p;geschafft=1.8;KLANG.zisch();KLANG.stufe(7)}if(v<-6&&(pt-=dt)<0){pt=.55;KLANG.piep()}
    g.punkte(Math.max(0,punkte-rempler*50))},
   get wert(){return punkte},stand:()=>({x,y,a,b,v,lenk,st,geschafft,blink,PW,PH,AL,STUFEN}),
-  hud(c){const {W,H}=g;if(geschafft)text(c,'Passt!',W/2,H*.3,64,'#5fe08f','center');text(c,`Rampe ${st+1} von 3`,16,40,28);text(c,`${Math.floor(zeit)} s · Rempler ${rempler}`,W-16,40,28,blink?'#ff7a6a':'#fff','right')},
+  hud(c){const {W,H}=g;if(geschafft){text(c,'Passt perfekt!',W/2,H*.3,64,'#5fe08f','center');text(c,`+${gab} Punkte`,W/2,H*.3+46,34,'#fff','center')}text(c,`Rampe ${st+1} von ${STUFEN.length}`,16,40,28);text(c,`${Math.floor(zeit)} s · Rempler ${rempler}`,W-16,40,28,blink?'#ff7a6a':'#fff','right')},
   male(c){
    const {W,H}=g;c.fillStyle='#22262d';c.fillRect(0,0,W,H);c.save();c.translate((W-PW)/2,(H-PH)/2);
    c.fillStyle='#3b4049';c.fillRect(0,0,PW,PH);c.fillStyle='#ffffff0c';for(let i=0;i<160;i++)c.fillRect((i*137)%PW,60+(i*89)%(PH-60),18,2);for(let i=0;i<6;i++){const q=c.createRadialGradient(60+i*100,70,4,60+i*100,70,210);q.addColorStop(0,'#ffe0a03a');q.addColorStop(1,'#ffe0a000');c.fillStyle=q;c.fillRect(0,58,PW,300)}c.fillStyle='#e8c040';for(let i=0;i<PW;i+=26){c.beginPath();c.moveTo(i,PH-8);c.lineTo(i+12,PH-8);c.lineTo(i+20,PH-18);c.lineTo(i+8,PH-18);c.fill()}c.strokeStyle='#f0c040';c.lineWidth=4;c.strokeRect(4,4,PW-8,PH-8);
@@ -144,7 +146,7 @@ const parken=g=>{
    for(const w of s.wagen)auflieger(c,w[0],w[1]+AL-14,Math.PI/2,'#7b8490','#a5aeb9');
    c.fillStyle='#0004';c.save();c.translate(4,6);for(const p of teile(x,y,a,b)){c.beginPath();p.forEach(q=>c.lineTo(...q));c.fill()}c.restore();
    zug(c);if(geschafft)text(c,'Passt!',PW/2,PH/2+40,64,'#5fe08f','center');c.restore();
-   text(c,`Rampe ${st+1} von 3`,16,H-18,26);text(c,`${Math.floor(zeit)} s · Rempler ${rempler}`,W-16,H-18,26,blink?'#ff7a6a':'#fff','right')}};
+   text(c,`Rampe ${st+1} von ${STUFEN.length}`,16,H-18,26);text(c,`${Math.floor(zeit)} s · Rempler ${rempler}`,W-16,H-18,26,blink?'#ff7a6a':'#fff','right')}};
  function auflieger(c,X,Y,B,f1,f2){c.save();c.translate(X,Y);c.rotate(B);c.fillStyle='#111';for(const q of [-94,-80,-66])c.fillRect(q,-AB/2-1.5,11,AB+3);c.fillStyle=f1;kasten(c,-(AL-14),-AB/2,AL,AB,2);c.fill();c.strokeStyle=f2;c.lineWidth=2;c.strokeRect(-(AL-14)+3,-AB/2+3,AL-6,AB-6);c.restore()}
  function zug(c){
   c.save();c.translate(x,y);c.rotate(a);for(const s of [-8,8]){const q=c.createLinearGradient(48,0,190,0);q.addColorStop(0,'#fff3b066');q.addColorStop(1,'#fff3b000');c.fillStyle=q;c.beginPath();c.moveTo(48,s);c.lineTo(190,s*3.4-26);c.lineTo(190,s*3.4+26);c.fill()}c.fillStyle='#0a0a0c';for(const q of [-7])c.fillRect(q,-ZB/2-1,14,ZB+2);for(const s of [-1,1]){c.save();c.translate(L-7,s*(ZB/2-2));c.rotate(lenk);c.fillRect(-7,-3,14,6);c.restore()}
@@ -208,15 +210,16 @@ const duell=g=>{
 const P=w=>`${w.toLocaleString('de-DE')} Punkte`;
 // Die Nummer hinter dem ? bei jeder Änderung an den Spielen überall erhöhen (index.html, spiele.js, spiele3d.js, simulator.js, hof3d.js),
 // sonst mischt der Browser alte und neue Dateien, und die 3D-Spiele starten nicht.
-const lade3d=async()=>({...await import('./spiele3d.js?v=20261231d'),...await import('./simulator.js?v=20261231d'),...await import('./hof3d.js?v=20261231d')});
+const lade3d=async()=>({...await import('./spiele3d.js?v=20261231e'),...await import('./simulator.js?v=20261231e'),...await import('./hof3d.js?v=20261231e'),...await import('./duell.js?v=20261231e'),...await import('./tour.js?v=20261231e')});
+if(speicher.lies('duell')>200)try{localStorage.removeItem('funk-spiel-duell')}catch{}
 const SPIELE=[
  {id:'sim',name:'Funk Truck-Simulator',drei:true,menue:true,text:'Setz dich selbst ans Steuer: Nimm Aufträge an, fahr mit Fahrersicht und V8 quer durchs Land, verdien Geld und kauf dir weitere LKWs aus unserem Fuhrpark.',hilfe:'',neu3d:'sim',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:''},wert:w=>`${w.toLocaleString('de-DE')} €`},
  {id:'nacht',name:'Nachtfahrt nach Kiel',drei:true,text:'Mit Vollgas durchs Gewitter: Überhol haarscharf, sammel Pakete und zünde den Turbo, dann fliegen die Autos nur so zur Seite.',hilfe:'<b>Links</b> und <b>rechts</b> lenken, <b>Pfeil runter</b> bremst. Knappes Überholen füllt den Turbo. Ist er voll, zündest du ihn mit <b>Pfeil hoch</b>.',neu3d:'nacht',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:'Turbo'},wert:P},
- {id:'turm',name:'Container-Turm',drei:true,text:'Stapel am Hafen Container auf unseren Auflieger. Triff genau, dann kommst du bis ins Weltall.',hilfe:'<b>Leertaste</b>, Mausklick oder Tippen lässt den Container fallen. Was übersteht, bricht ab. Drei perfekte Treffer hintereinander machen ihn wieder größer.',neu3d:'turm',tasten:['aktion'],namen:{aktion:'Fallen lassen'},wert:P},
- {id:'duell',name:'Truck-Duell',drei:true,neu3d:'duell3',text:'Ampelrennen gegen die anderen LKWs vom Hof: Starte bei Grün und schalte genau im richtigen Moment.',hilfe:'<b>Leertaste</b> oder Tippen: erst starten, wenn die Ampel grün wird, dann jedes Mal schalten, wenn die Nadel im grünen Bereich steht.',neu:duell,tasten:['aktion'],namen:{aktion:'Start / Schalten'},wahl:true,eigenerStart:true,wert:P},
- {id:'slalom',name:'Autobahn-Slalom',text:'Wechsel die Spur, weich dem Verkehr aus und sammel Pakete ein. Je länger du durchhältst, desto schneller wird es.',hilfe:'<b>Pfeil hoch</b> und <b>Pfeil runter</b> wechseln die Spur. Am Handy nimmst du die Knöpfe oder tippst auf eine Spur.',neu:slalom,tasten:['hoch','runter'],wahl:true,wert:P},
- {id:'berg',name:'Großglockner-Tour',text:'Bring 23 Tonnen Steine auf den Berg. Gibst du auf den Kuppen zu viel Gas, fliegt dir die Ladung vom Auflieger.',hilfe:'<b>Pfeil rechts</b> gibt Gas, <b>Pfeil links</b> bremst. Wird der Balken „Ruckeln“ rot, verlierst du Steine. Du hast 75 Sekunden.',neu:berg,tasten:['links','rechts'],namen:{links:'Bremse',rechts:'Gas'},wahl:true,wert:P},
- {id:'parken',drei:true,neu3d:'parken3',name:'Rückwärts einparken',text:'Setz den Auflieger mit Rückfahrkamera rückwärts an die Rampe. Drei Aufgaben, und jede ist kniffliger als die davor.',hilfe:'<b>Pfeil hoch</b> fährt vor, <b>Pfeil runter</b> zurück, <b>links</b> und <b>rechts</b> lenken. Stell den Auflieger gerade in die grüne Lücke und halt dort an.',neu:parken,tasten:['links','rechts','runter','hoch'],wert:P}];
+ {id:'turm',name:'Container-Turm',drei:true,text:'Stapel am Hafen coole Container auf unseren Tieflader. Triff genau, dann kommst du bis ins Weltall.',hilfe:'<b>Leertaste</b>, Mausklick oder Tippen lässt den Container fallen. Was übersteht, bricht ab. Drei perfekte Treffer hintereinander machen ihn wieder größer.',neu3d:'turm',tasten:['aktion'],namen:{aktion:'Fallen lassen'},wert:P},
+ {id:'duell',name:'Truck-Duell',drei:true,menue:true,neu3d:'duell3',text:'Acht Gänge, Nitro und bis zu 280 km/h: Schlag zwölf Gegner, verdien Geld und tune deinen LKW, bis dich keiner mehr einholt.',hilfe:'<b>Leertaste</b> oder Tippen: erst starten, wenn die Ampel grün wird, dann jedes Mal schalten, wenn die Nadel im grünen Bereich steht.',neu:duell,tasten:['rechts','hoch'],namen:{rechts:'Nitro',hoch:'Gas / Schalten'},eigenerStart:true,weniger:true,wert:w=>w?`${w.toFixed(2).replace('.',',')} s`:''},
+ {id:'slalom',drei:true,neu3d:'slalom3',name:'Autobahn-Slalom',text:'Wechsel die Spur, weich dem Verkehr aus und sammel Pakete ein. Je länger du durchhältst, desto schneller wird es.',hilfe:'<b>Pfeil links</b> und <b>Pfeil rechts</b> wechseln die Spur. Am Handy nimmst du die Knöpfe oder tippst links und rechts auf den Bildschirm.',neu:slalom,tasten:['links','rechts'],wahl:true,wert:P},
+ {id:'berg',drei:true,neu3d:'berg3',name:'Großglockner-Tour',text:'Bring 23 Tonnen Steine auf den Berg. Gibst du auf den Kuppen zu viel Gas, fliegt dir die Ladung vom Auflieger.',hilfe:'<b>Pfeil rechts</b> gibt Gas, <b>Pfeil links</b> bremst. Wird der Balken „Ruckeln“ rot, verlierst du Steine. Du hast 75 Sekunden.',neu:berg,tasten:['links','rechts'],namen:{links:'Bremse',rechts:'Gas'},wahl:true,wert:P},
+ {id:'parken',drei:true,neu3d:'parken3',name:'Rückwärts einparken',text:'Setz den Auflieger mit Rückfahrkamera rückwärts an die Rampe. Fünf Tore, und jedes ist kniffliger als das davor.',hilfe:'<b>Pfeil hoch</b> fährt vor, <b>Pfeil runter</b> zurück, <b>links</b> und <b>rechts</b> lenken. Die blaue Spur am Boden zeigt dir, wohin der Auflieger rollt. Stell ihn gerade in die grüne Lücke und halt dort an.',neu:parken,tasten:['links','rechts','runter','hoch'],wert:P}];
 
 // Spielfenster
 const fenster=document.getElementById('spiel'),[flaeche3d,flaeche]=fenster.querySelectorAll('canvas'),sichtKnopf=fenster.querySelector('.s-sicht'),hupKnopf=fenster.querySelector('.s-hupe'),c=flaeche.getContext('2d'),buehne=fenster.querySelector('.s-buehne'),tafel=fenster.querySelector('.s-tafel'),pult=fenster.querySelector('.s-pult'),stand=fenster.querySelector('.s-punkte'),zahl=fenster.querySelector('.s-zahl'),tonKnopf=fenster.querySelector('.s-laut');
@@ -225,18 +228,19 @@ const PFEIL={hoch:'M12 5l8 11H4z',runter:'M12 19L4 8h16z',links:'M5 12l11-8v16z'
 const stumm=()=>{if(brummt){KLANG.motorAus();brummt=false}};
 function masse(){if(!g)return;const w=buehne.clientWidth,h=buehne.clientHeight;if(!w||!h)return;const s=Math.min(h/540,w/620),d=Math.min(2,devicePixelRatio||1);g.W=w/s;g.H=h/s;g.s=s;flaeche.width=w*d;flaeche.height=h*d;c.setTransform(s*d,0,0,s*d,0,0);lauf?.groesse?.(w,h);if(lauf)lauf.male(c,0)}
 function neuesSpiel(){stumm();lauf?.weg?.();lauf=null;g={W:960,H:540,s:1,tasten:{},lkw:LKWS[spiel.wahl?gewaehlt:0],laeuft:false,zaehlt:false,vorbei:false,punkte(p){const t=spiel.wert(p);if(t!==stand.textContent)stand.textContent=t},
+  uhr(t){if(t!==stand.textContent)stand.textContent=t},merk(w){const a=speicher.lies(spiel.id);if(a===null||w<a)speicher.merk(spiel.id,w)},tafel(h){stumm();tafel.innerHTML=`<div>${h}</div>`;tafel.hidden=false;tafel.scrollTop=0;tafel.querySelector('.s-start')?.focus()},
   ende(titel,t,wert,pause=700){if(!g.laeuft)return;g.laeuft=false;g.vorbei=true;g.tasten={};stumm();const mein=g,alt=speicher.lies(spiel.id),neu=wert>0&&(alt===null||(spiel.weniger?wert<alt:wert>alt));if(neu)speicher.merk(spiel.id,wert);stand.textContent=spiel.wert(wert);karten();
-   setTimeout(()=>{if(g===mein&&fenster.open){if(neu){KLANG.sieg();KLANG.rekord()}else if(!spiel.menue||!wert)KLANG.verloren();zeigeTafel(titel,`<p>${t}</p><p class="s-ergebnis">${spiel.wert(wert)}</p><p>${neu?'Neuer Bestwert! 🎉':`Dein Bestwert: ${alt===null?'–':spiel.wert(alt)}`}</p>`,spiel.menue?'Nächster Auftrag':'Nochmal spielen')}},pause)}};
- flaeche3d.hidden=!spiel.drei;masse();lauf=null;if(spiel.drei){try{lauf=drei[spiel.neu3d](g,flaeche3d)}catch(e){if(!spiel.neu)throw e;console.error(e);flaeche3d.hidden=true}}lauf??=spiel.neu(g);if(lauf.feld)buehne.prepend(lauf.feld);flaeche.hidden=!!lauf.feld;g.punkte(0);masse();sichtKnopf.hidden=!lauf.sichtbar;hupKnopf.hidden=!lauf.taste||!!lauf.feld||spiel.tasten.includes('aktion')||!(lauf.motor||lauf.fahrt)}
-const zeigeMenue=()=>{tafel.innerHTML=`<div>${`<h2>${spiel.name}</h2>`}${lauf.menue()}</div>`;tafel.hidden=false;tafel.scrollTop=0};
+   setTimeout(()=>{if(g===mein&&fenster.open){if(neu){KLANG.sieg();KLANG.rekord()}else if(!lauf?.menue||!wert)KLANG.verloren();zeigeTafel(titel,`<p>${t}</p><p class="s-ergebnis">${spiel.wert(wert)}</p><p>${neu?'Neuer Bestwert! 🎉':`Dein Bestwert: ${alt===null?'–':spiel.wert(alt)}`}</p>`,lauf?.menue?'Nächster Auftrag':'Nochmal spielen')}},pause)}};
+ flaeche3d.hidden=!spiel.drei;masse();lauf=null;if(spiel.drei){try{lauf=drei[spiel.neu3d](g,flaeche3d)}catch(e){if(!spiel.neu)throw e;console.error(e);flaeche3d.hidden=true}}lauf??=spiel.neu(g);if(lauf.feld)buehne.prepend(lauf.feld);flaeche.hidden=!!lauf.feld;g.punkte(0);masse();sichtKnopf.hidden=!lauf.sichtbar;hupKnopf.hidden=!lauf.taste||!!lauf.feld||spiel.tasten.includes('aktion')||lauf.keineHupe||!(lauf.motor||lauf.fahrt)}
+const zeigeMenue=()=>{const oben=tafel.hidden||!tafel.querySelector('.s-kasse')?0:tafel.scrollTop;tafel.innerHTML=`<div>${`<h2>${spiel.name}</h2>`}${lauf.menue()}</div>`;tafel.hidden=false;tafel.scrollTop=oben};
 function zeigeTafel(titel,inhalt,knopf){tafel.innerHTML=`<div><h2>${titel}</h2>${inhalt}${spiel.wahl?`<div class="s-lkws" role="group" aria-label="LKW aussuchen">${LKWS.map((l,i)=>`<button type="button" data-lkw="${i}" aria-pressed="${i===gewaehlt}"><img src="${l.bild}" alt="">${l.name}</button>`).join('')}</div>`:''}${knopf?`<button type="button" class="s-start">${knopf}</button>`:''}</div>`;tafel.hidden=false;tafel.querySelector('.s-start')?.focus()}
-function starte(){KLANG.start();if(g.vorbei){neuesSpiel();if(spiel.menue){zeigeMenue();return}}tafel.hidden=true;fenster.focus();if(spiel.eigenerStart){g.laeuft=true;return}
+function starte(){KLANG.start();if(g.vorbei){neuesSpiel();if(lauf.menue){zeigeMenue();return}}tafel.hidden=true;fenster.focus();if(spiel.eigenerStart){g.laeuft=true;return}
  g.zaehlt=true;const mein=g;let n=3;const tick=()=>{if(g!==mein||!fenster.open){zahl.textContent='';return}zahl.textContent=n||'LOS!';zahl.animate([{transform:'scale(2.2)',opacity:0},{transform:'scale(1)',opacity:1,offset:.3},{transform:'scale(.8)',opacity:0}],{duration:n?620:700,fill:'forwards'});KLANG.zaehl(!n);if(!n){g.zaehlt=false;g.laeuft=true;return}n--;setTimeout(tick,620)};tick()}
 async function oeffneSpiel(id){spiel=SPIELE.find(s=>s.id===id);KLANG.start();fenster.setAttribute('aria-label',spiel.name);fenster.querySelector('.s-name').textContent=spiel.name;pult.innerHTML=spiel.tasten.map(t=>`<button type="button" data-taste="${t}" aria-label="${spiel.namen?.[t]||NAMEN[t]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PFEIL[t]}"/></svg>${spiel.namen?.[t]?`<span>${spiel.namen[t]}</span>`:''}</button>`).join('');pult.dataset.n=spiel.tasten.length;stand.textContent='';zahl.textContent='';
  lied.volume=LAUTSTAERKE*.3;fenster.showModal();wurzel.style.overflow='hidden';
  if(spiel.drei&&!drei){flaeche3d.hidden=flaeche.hidden=true;zeigeTafel(spiel.name,'<p>Der LKW wird warmgefahren …</p>','');const mein=spiel;try{drei=await lade3d()}catch(e){console.error(e)}if(!fenster.open||spiel!==mein)return;if(!drei&&!spiel.neu){zeigeTafel(spiel.name,'<p>Das Spiel konnte nicht geladen werden. Lade die Seite einmal neu, dann klappt es.</p><button type="button" class="s-start" data-neu>Seite neu laden</button>','');return}}
  try{neuesSpiel()}catch(e){console.error(e);lauf=g=null;flaeche3d.hidden=flaeche.hidden=true;zeigeTafel(spiel.name,'<p>Dein Browser hat die 3D-Grafik ausgeschaltet. Such in den Einstellungen deines Browsers nach „Grafikbeschleunigung“ oder „Hardwarebeschleunigung“, schalte sie ein und starte den Browser neu.</p>','');return}
- lauf.warm?.();if(spiel.menue)zeigeMenue();else zeigeTafel(spiel.name,`<p>${spiel.hilfe}</p>`,'Los geht’s');vor=performance.now();cancelAnimationFrame(rahmen);rahmen=requestAnimationFrame(bild)}
+ lauf.warm?.();if(lauf.menue)zeigeMenue();else zeigeTafel(spiel.name,`<p>${spiel.hilfe}</p>`,'Los geht’s');vor=performance.now();cancelAnimationFrame(rahmen);rahmen=requestAnimationFrame(bild)}
 function bild(t){if(!fenster.open||!g)return;rahmen=requestAnimationFrame(bild);const dt=Math.min(.04,Math.max(0,(t-vor)/1000));vor=t;if(lauf.feld)return;if(g.laeuft){lauf.schritt(dt);const m=g.laeuft&&lauf.motor?.(),w=g.laeuft&&lauf.fahrt?.();if(m){KLANG.motor(m[0],m[1],m[2]??1,g.lkw.name);brummt=true}if(w){KLANG.fahrt(...w);brummt=true}}if(spiel.id==='nacht')KLANG.regen(g.laeuft?.05:.02);lauf.male(c,dt)}
 new ResizeObserver(masse).observe(buehne);
 fenster.addEventListener('close',()=>{cancelAnimationFrame(rahmen);if(g)g.laeuft=false;brummt=false;KLANG.still();lauf?.weg?.();g=lauf=null;wurzel.style.overflow='';lied.volume=LAUTSTAERKE;karten()});
@@ -244,7 +248,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&g){g.taste
 fenster.querySelector('.s-zu').onclick=()=>fenster.close();addEventListener('hashchange',()=>fenster.open&&fenster.close());
 const zeigTon=()=>{tonKnopf.setAttribute('aria-pressed',KLANG.an);tonKnopf.setAttribute('aria-label',KLANG.an?'Töne ausschalten':'Töne einschalten')};zeigTon();tonKnopf.onclick=()=>{KLANG.start();KLANG.schalte();zeigTon();fenster.focus()};
 tafel.addEventListener('click',e=>{if(e.target.closest('[data-neu]')){location.reload();return}const sm=e.target.closest('[data-sim]');if(sm){KLANG.start();KLANG.klick();const w=lauf.waehle(sm.dataset.sim);if(w==='menue')zeigeMenue();else if(w==='start'){masse();starte()}return}const l=e.target.closest('[data-lkw]');if(l){gewaehlt=+l.dataset.lkw;KLANG.klick();tafel.querySelectorAll('[data-lkw]').forEach(k=>k.setAttribute('aria-pressed',k===l));neuesSpiel()}else if(e.target.closest('.s-start'))starte()});
-const TASTE={ArrowUp:'hoch',ArrowDown:'runter',ArrowLeft:'links',ArrowRight:'rechts',w:'hoch',s:'runter',a:'links',d:'rechts',W:'hoch',S:'runter',A:'links',D:'rechts',' ':'aktion',h:'aktion',H:'aktion',c:'sicht',C:'sicht',t:'tempo',T:'tempo',q:'blinkl',Q:'blinkl',e:'blinkr',E:'blinkr'};
+const TASTE={ArrowUp:'hoch',ArrowDown:'runter',ArrowLeft:'links',ArrowRight:'rechts',w:'hoch',s:'runter',a:'links',d:'rechts',W:'hoch',S:'runter',A:'links',D:'rechts',' ':'aktion',h:'aktion',H:'aktion',c:'sicht',C:'sicht',t:'tempo',T:'tempo',n:'tempo',N:'tempo',q:'blinkl',Q:'blinkl',e:'blinkr',E:'blinkr'};
 sichtKnopf.onclick=()=>{lauf?.taste?.('sicht');fenster.focus()};hupKnopf.onclick=()=>{if(g?.laeuft)lauf.taste('aktion');fenster.focus()};
 const druck=(t,an,wdh)=>{if(!g?.laeuft)return;if(an&&!wdh&&!g.tasten[t])lauf.taste?.(t);if(g)g.tasten[t]=an};
 fenster.addEventListener('keydown',e=>{const t=TASTE[e.key];if(!t||lauf?.feld)return;if(g?.laeuft||g?.zaehlt){if(t==='aktion'&&e.target.closest('button'))fenster.focus();e.preventDefault()}druck(t,true,e.repeat)});
@@ -263,5 +267,5 @@ liste.innerHTML=SPIELE.map(s=>`<button type="button" class="s-karte" data-spiel=
 function karten(){for(const s of SPIELE){const w=speicher.lies(s.id);liste.querySelector(`[data-spiel="${s.id}"] em`).textContent=w===null?'Noch nicht gespielt':`Dein Bestwert: ${s.wert(w)}`}}
 karten();liste.addEventListener('click',e=>{const k=e.target.closest('[data-spiel]');if(k)oeffneSpiel(k.dataset.spiel)});
 liste.querySelectorAll('.s-karte').forEach((k,i)=>{k.style.opacity=0;new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();k.style.opacity='';k.animate([{opacity:0,transform:ruhig?'none':'translateY(70px) rotate(2deg)'},{opacity:1,transform:'none'}],{duration:800,delay:i%3*110,fill:'backwards',easing:'cubic-bezier(.2,1.2,.4,1)'})},{threshold:.1}).observe(k)});
-window.funkSpiele={SPIELE,logik:{duell,parken,berg},hilfe:{zufall,wahl,klemm,misch,text,kasten,herzen},get lauf(){return lauf},get g(){return g}};
+window.funkSpiele={SPIELE,logik:{duell,parken,berg,slalom},hilfe:{zufall,wahl,klemm,misch,text,kasten,herzen},get lauf(){return lauf},get g(){return g}};
 })();

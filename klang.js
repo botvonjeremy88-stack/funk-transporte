@@ -70,6 +70,8 @@ return{
  turbo(){luft(1.1,{l:.45,art:'bandpass',f:300,zu:4200,q:2,ein:.2});ton(120,.9,{art:'sawtooth',l:.16,zu:720})},
  donner(){luft(2.6,{l:.75,f:260,zu:45,t:.35,ein:.08});luft(.25,{l:.3,art:'highpass',f:2500,zu:900,t:.3})},
  quietsch(){ton(1250,.28,{art:'sawtooth',l:.05,zu:820});luft(.28,{l:.12,art:'bandpass',f:1900,zu:1200,q:6})},
+ boeller(){luft(.9,{l:.22,f:520,zu:60,t:.12});luft(.5,{l:.05,art:'highpass',f:3200,zu:5200,t:.3})},
+ jubel(l=1){for(let i=0;i<4;i++)luft(1.9,{l:.13*l,art:'bandpass',f:700+i*260,zu:900+i*300,q:1.6,t:i*.28,ein:.5});for(let i=0;i<3;i++)ton(1700+Math.random()*700,.34,{art:'sine',l:.025*l,t:.4+Math.random()*1.4,zu:2500})},
  piep(){ton(1180,.24,{art:'square',l:.05})},
  schalten(){luft(.09,{l:.35,art:'bandpass',f:1500,zu:600,q:2});ton(210,.08,{art:'square',l:.12,zu:90});luft(.3,{l:.16,art:'highpass',f:3000,zu:6000,t:.07})},
  klick(){ton(520,.06,{art:'triangle',l:.18,zu:700})},
