@@ -1,6 +1,6 @@
 // Die 3D-Spiele: Nachtfahrt und Container-Turm. Wird erst geladen, wenn jemand eins davon öffnet.
-import * as T from './lib/three.js?v=20261231i';
-import{lkwFabrik}from'./lkw.js?v=20261231i';
+import * as T from './lib/three.js?v=20261231j';
+import{lkwFabrik}from'./lkw.js?v=20261231j';
 export {T};
 const {zufall,wahl,klemm,misch,text,kasten,herzen}=window.funkSpiele.hilfe,TAU=Math.PI*2;
 const lader=new T.TextureLoader(),texturen={};
@@ -81,7 +81,7 @@ function buendel(wurzel,aus=new Set(),farbig=false){
   const ein=einfach(l[0].material),vc=l[0].material.vertexColors,fa=ein||vc?new Float32Array(n*3):null,p=new Float32Array(n*3),q=new Float32Array(n*3),u=new Float32Array(n*2),ix=n>65535?new Uint32Array(m):new Uint16Array(m);let a=0,b=0;const v=new T.Vector3();
   for(const o of l){const g=o.geometry,M=inv.clone().multiply(o.matrixWorld),e=M.elements,N=M.clone().invert().transpose(),f=N.elements,P=g.attributes.position,Q=g.attributes.normal,U=g.attributes.uv,dreh=M.determinant()<0;
    for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(M);p.set([v.x,v.y,v.z],(a+i)*3);if(Q){const x=Q.getX(i),y=Q.getY(i),z=Q.getZ(i);v.set(f[0]*x+f[4]*y+f[8]*z,f[1]*x+f[5]*y+f[9]*z,f[2]*x+f[6]*y+f[10]*z).normalize();q.set([v.x,v.y,v.z],(a+i)*3)}if(U){u[(a+i)*2]=U.getX(i);u[(a+i)*2+1]=U.getY(i)}}
-   if(fa){const F=o.material.color,C=vc&&g.attributes.color;for(let i=0;i<P.count;i++)fa.set(C?[C.getX(i),C.getY(i),C.getZ(i)]:vc?[1,1,1]:[F.r,F.g,F.b],(a+i)*3)}const c=g.index?g.index.count:P.count;for(let i=0;i<c;i+=3){const w=k=>a+(g.index?g.index.getX(k):k);ix[b++]=w(i);ix[b++]=w(dreh?i+2:i+1);ix[b++]=w(dreh?i+1:i+2)}a+=P.count}
+   if(fa){const F=o.material.color,C=o.material.vertexColors&&g.attributes.color;for(let i=0;i<P.count;i++)fa.set(C?[C.getX(i),C.getY(i),C.getZ(i)]:!ein?[1,1,1]:[F.r,F.g,F.b],(a+i)*3)}const c=g.index?g.index.count:P.count;for(let i=0;i<c;i+=3){const w=k=>a+(g.index?g.index.getX(k):k);ix[b++]=w(i);ix[b++]=w(dreh?i+2:i+1);ix[b++]=w(dreh?i+1:i+2)}a+=P.count}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));g.setAttribute('uv',new T.BufferAttribute(u,2));g.setIndex(new T.BufferAttribute(ix,1));if(fa)g.setAttribute('color',new T.BufferAttribute(fa,3));const k=new T.Mesh(g,ein==='std'?mat({vertexColors:true,roughness:.34,metalness:.22,side:l.some(o=>o.material.side===T.DoubleSide)?T.DoubleSide:0}):ein?new T.MeshBasicMaterial({vertexColors:true}):l[0].material);k.castShadow=l[0].castShadow;k.receiveShadow=l[0].receiveShadow;k.renderOrder=l[0].renderOrder;neu.push(k)}
  for(const o of weg2){if(o.children.length){const e=new T.Group();e.position.copy(o.position);e.quaternion.copy(o.quaternion);e.scale.copy(o.scale);o.parent.add(e);for(const c of [...o.children])e.add(c)}o.removeFromParent()}
  for(const k of neu)wurzel.add(k);return neu}
