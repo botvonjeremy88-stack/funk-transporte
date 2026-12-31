@@ -15,6 +15,8 @@ const EVENTS=[
 // Galerie: neue Beiträge einfach oben einfügen. Ein Beitrag hat ein oder mehrere Bilder und eine Unterschrift.
 // titel und zeilen = Unterschrift, alt = Beschreibung für Blinde
 const GALERIE=[
+ {titel:'Vorbereitung fürs Neujahr',zeilen:['Flo und Jeremy stehen gerade in Hamburg und bereiten sich seelisch und moralisch zusammen mit dem ganzen Team schon aufs neue Jahr vor.','Wir wünschen euch ein frohes neues Jahr. Guten Rutsch!'],bilder:[
+  {datei:'galerie-neujahr.webp',breite:2400,hoehe:1005,alt:'Scania mit roter Unterbodenbeleuchtung und DAF von Funk Transporte nebeneinander auf einem Parkplatz in der Abenddämmerung'}]},
  {titel:'Flo on Tour',zeilen:['Flo hat heute die wunderschöne Landschaft in Richtung Honningsvåg erkundet.','Nach einigen Stunden Fahrt und vielen wunderschönen Sehenswürdigkeiten wurde der Flügel schließlich erfolgreich abgeliefert.'],bilder:[
   {datei:'galerie-nordkap.webp',breite:1920,hoehe:1080,alt:'DAF von Funk Transporte im Sonnenuntergang neben der großen Weltkugel am Nordkap'},
   {datei:'galerie-honningsvag.webp',breite:1920,hoehe:1080,alt:'DAF von Funk Transporte mit einem Windradflügel auf dem Tieflader im Abendrot'}]},
