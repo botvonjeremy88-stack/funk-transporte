@@ -15,6 +15,11 @@ const EVENTS=[
 // Galerie: neue Beiträge einfach oben einfügen. Ein Beitrag hat ein oder mehrere Bilder und eine Unterschrift.
 // titel und zeilen = Unterschrift, alt = Beschreibung für Blinde
 const GALERIE=[
+ {titel:'Neujahrs-Event von HaulMP',zeilen:['Geschäftsführer Philipp, stellvertretender Inhaber Kevin und Inhaber Jeremy waren auf diesem Event vertreten und liefern euch hiermit ein paar coole Fotos, damit auch ihr, wenn ihr nicht dabei wart, einmal alles gesehen habt.'],bilder:[
+  {datei:'galerie-haulmp-neujahr-1.webp',breite:2400,hoehe:1005,alt:'Mercedes und zwei Scania von Funk Transporte nebeneinander vor der HaulMP-Bühne, darüber goldenes Feuerwerk'},
+  {datei:'galerie-haulmp-neujahr-2.webp',breite:2400,hoehe:1005,alt:'Drei LKWs von Funk Transporte schräg von vorn, der vordere Scania mit roter Unterbodenbeleuchtung, am Himmel Feuerwerk'},
+  {datei:'galerie-haulmp-neujahr-3.webp',breite:2400,hoehe:1005,alt:'Mercedes und zwei Scania von Funk Transporte frontal aus niedriger Perspektive, dahinter Feuerwerk und ein Heißluftballon'},
+  {datei:'galerie-haulmp-neujahr-4.webp',breite:2400,hoehe:1005,alt:'Scania von Jeremy aus der Nähe mit Kipper und Stadtmotiv, dahinter die beiden anderen LKWs und Feuerwerk'}]},
  {titel:'Vorbereitung fürs Neujahr',zeilen:['Flo und Jeremy stehen gerade in Hamburg AI und bereiten sich seelisch und moralisch zusammen mit dem ganzen Team schon aufs neue Jahr vor.','Wir wünschen euch ein frohes neues Jahr. Guten Rutsch!'],bilder:[
   {datei:'galerie-neujahr.webp',breite:2400,hoehe:1005,alt:'Scania mit roter Unterbodenbeleuchtung und DAF von Funk Transporte nebeneinander auf einem Parkplatz in der Abenddämmerung'}]},
  {titel:'Flo on Tour',zeilen:['Flo hat heute die wunderschöne Landschaft in Richtung Honningsvåg erkundet.','Nach einigen Stunden Fahrt und vielen wunderschönen Sehenswürdigkeiten wurde der Flügel schließlich erfolgreich abgeliefert.'],bilder:[
