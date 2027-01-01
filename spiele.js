@@ -238,7 +238,7 @@ const P=w=>`${w.toLocaleString('de-DE')} Punkte`;
 const WACHE='funk-spiel-wache',wache=an=>{if(HANDY)try{an?localStorage.setItem(WACHE,'1'):localStorage.removeItem(WACHE)}catch{}};
 if(HANDY)try{if(localStorage.getItem(WACHE)){window.ABGESTUERZT=true;localStorage.setItem('funk-spiel-grafik','{"wahl":"auto","stufe":5}');wache()}}catch{}
 addEventListener('pagehide',()=>wache());
-const lade3d=async()=>({...await import('./spiele3d.js?v=20261231zb'),...await import('./simulator.js?v=20261231zb'),...await import('./hof3d.js?v=20261231zb'),...await import('./duell.js?v=20261231zb')});
+const lade3d=async()=>({...await import('./spiele3d.js?v=20270101a'),...await import('./simulator.js?v=20270101a'),...await import('./hof3d.js?v=20270101a'),...await import('./duell.js?v=20270101a')});
 if(speicher.lies('duell')>200)try{localStorage.removeItem('funk-spiel-duell')}catch{}
 const SPIELE=[
  {id:'sim',name:'Funk Truck-Simulator',drei:true,menue:true,text:'Setz dich selbst ans Steuer: Nimm Aufträge an, fahr mit Fahrersicht und V8 quer durchs Land, verdien Geld und kauf dir weitere LKWs aus unserem Fuhrpark.',hilfe:'',neu3d:'sim',tasten:['links','rechts','runter','hoch'],namen:{links:'',rechts:'',runter:'',hoch:''},wert:w=>`${w.toLocaleString('de-DE')} €`},
