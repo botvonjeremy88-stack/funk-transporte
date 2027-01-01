@@ -68,7 +68,7 @@ nav{background:#fff;border-bottom:3px solid #89cff0}nav a{color:#000}
 .moewe{animation:moewe 6s ease-in-out infinite alternate}@keyframes moewe{to{translate:90px -30px}}
 .hero h1 span{display:inline-block;white-space:pre;animation:fall .8s cubic-bezier(.2,1.6,.4,1) both}@keyframes fall{from{translate:0 -60vh;rotate:-30deg;opacity:0}}
 #fahren .cols{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
-#start #fahren.text h2{font-size:clamp(3.2rem,8vw,7.5rem);line-height:1;margin-bottom:clamp(1.2rem,3vw,2.5rem)}@media(min-width:900px){#fahren{max-width:1480px}#fahren .cols{grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2vw,2rem)}}
+#start #fahren.text h2{font-size:clamp(3.2rem,8vw,7.5rem);line-height:1;margin-bottom:clamp(1.2rem,3vw,2.5rem)}@media(min-width:900px){#start #fahren.text{max-width:1700px;padding-left:clamp(1.2rem,2.2vw,3rem);padding-right:clamp(1.2rem,2.2vw,3rem)}#fahren .cols{grid-template-columns:repeat(3,1fr);gap:clamp(1rem,1.5vw,1.8rem)}}
 .wanne{transform-origin:35px 104px;animation:abkipp 5s ease-in-out infinite}@keyframes abkipp{40%,70%{rotate:-24deg}}
 .sand{opacity:0;animation:rieselt 5s linear infinite}@keyframes rieselt{35%{opacity:0;translate:10px -20px}50%,70%{opacity:1;translate:0 8px}80%{opacity:0}}
 #map{background:#185482;z-index:1}.leaflet-container{font-family:Barlow,sans-serif}.leaflet-tooltip.city-label{border:0;background:none;box-shadow:none;font-weight:600;color:#101820;padding:1px 3px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,1px 1px 1px #fff,-1px -1px 1px #fff}.leaflet-tooltip.city-label::before{display:none}.map-note{position:absolute;z-index:500;bottom:2vh;left:2vw;background:#fff;padding:.45rem .8rem;border-radius:5px;font-size:.85rem;box-shadow:0 2px 12px #0003}
@@ -304,7 +304,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <div class="cols">
 <div><img class="art" src="kuehler.jpg" width="1400" height="612" alt="Kühlauflieger von Funk Transporte mit Kieler Skyline und blauen Blitzen"><h3>Kühler</h3><p>Im Kühler fahren wir hauptsächlich medizinische Impfstoffe, Lebensmittel und andere Waren, die gekühlt werden müssen, und vieles mehr.</p></div>
 <div><img class="art" src="kipper.jpg" width="1400" height="612" alt="Kippauflieger von Funk Transporte mit Kieler Skyline und blauen Blitzen"><h3>Kipper</h3><p>Mit dem Kipper fahren wir sämtliche Baustoffe, unter anderem Sand, Kies, Schotter und Erze.</p></div>
-<div><img class="art" src="gastank.jpg" width="1400" height="612" alt="Gastankauflieger von Funk Transporte mit Skyline und blauen Blitzen"><h3>Gastank</h3><p>Mit dem Gastank fahren wir sämtliche Flüssigkeiten, unter anderem Gas, von A&nbsp;nach&nbsp;B.</p></div>
+<div><img class="art" src="gastank-2.jpg" width="1400" height="612" alt="Gastankauflieger von Funk Transporte mit Skyline und blauen Blitzen"><h3>Gastank</h3><p>Mit dem Gastank fahren wir sämtliche Flüssigkeiten, unter anderem Gas, von A&nbsp;nach&nbsp;B.</p></div>
 </div></section>
 
 <section class="text" id="flotte"><h2>Unsere LKWs</h2>
@@ -495,9 +495,9 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <dialog id="gross" aria-label="Foto in groß"><img alt=""><p></p><button class="rueck" aria-label="Voriges Foto">‹</button><button class="vor" aria-label="Nächstes Foto">›</button><button class="zu" aria-label="Schließen">✕</button></dialog>
 
 <script src="lib/leaflet.js"></script>
-<script src="karte.js?v=20270101c"></script>
+<script src="karte.js?v=20270101d"></script>
 <script src="zahlen.js"></script>
-<script src="inhalte.js?v=20270101c"></script>
+<script src="inhalte.js?v=20270101d"></script>
 <script>
 
 // Die Zahlen stehen in zahlen.js und kommen von SpedHub
@@ -878,6 +878,6 @@ function ansicht(){
 }
 addEventListener('hashchange',ansicht);ansicht();
 </script>
-<script src="klang.js?v=20270101c"></script>
-<script src="spiele.js?v=20270101c"></script>
+<script src="klang.js?v=20270101d"></script>
+<script src="spiele.js?v=20270101d"></script>
 </body></html>
