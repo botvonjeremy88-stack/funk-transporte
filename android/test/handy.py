@@ -2,7 +2,7 @@
 import re, subprocess, time, os
 P = 'de.vtcfunktransporte.app'; os.makedirs('/tmp/bilder', exist_ok=True)
 def adb(*a): return subprocess.run(['adb', *a], capture_output=True, timeout=90).stdout
-def sh(c): r = adb('shell', c).decode(errors='replace'); print('$', c, '\n', r[-1500:], flush=True); return r
+def sh(c): r = adb('shell', c).decode(errors='replace'); print('$', c, '\n', r[-9000:], flush=True); return r
 def bild(n): open(f'/tmp/bilder/{n}.png', 'wb').write(adb('exec-out', 'screencap', '-p'))
 def texte(): adb('shell', 'uiautomator dump /sdcard/u.xml'); return adb('shell', 'cat /sdcard/u.xml').decode(errors='replace')
 def tipp(t, warten=30):
@@ -21,8 +21,8 @@ sh(f'monkey -p {P} -c android.intent.category.LAUNCHER 1'); time.sleep(8); bild(
 sh(f'pm get-app-links {P}'); sh('dumpsys activity activities | grep -i "ResumedActivity"')
 tipp('Meldungen'); time.sleep(3); bild('2-meldungen'); tipp('Benachrichtigungen einschalten'); time.sleep(4); bild('3-frage')
 tipp('Allow|Zulassen|Erlauben', 8); time.sleep(15); bild('4-eingeschaltet')
-for _ in range(6):
-    n = sh('dumpsys notification --noredact | grep -E "NotificationRecord|android.title|android.text"')
+for _ in range(14):
+    n = sh('dumpsys notification --noredact | grep -E "android.title|android.text="')
     if 'Benachrichtigungen sind an' in n: break
     time.sleep(6)
 print('BENACHRICHTIGUNG ANGEKOMMEN:', 'Benachrichtigungen sind an' in n, flush=True)
@@ -30,3 +30,4 @@ sh('cmd statusbar expand-notifications'); time.sleep(2); bild('5-nachricht'); sh
 tipp('Alle ausschalten'); time.sleep(4); bild('6-aus')
 tipp('Verabreden'); time.sleep(3); bild('7-verabreden')
 sh('logcat -d -b crash | tail -30')
+sh('logcat -d | grep -iE "gcm|fcm|push|TrustedWeb|notif" | grep -v SystemUI | cut -c1-260 | tail -60')
