@@ -3,7 +3,7 @@ android {
     namespace 'de.vtcfunktransporte.app'
     compileSdk 36
     defaultConfig {
-        applicationId 'de.vtcfunktransporte.app'
+        applicationId 'com.VtcFunkTransporte'
         minSdk 24
         targetSdk 36
         versionCode 1
