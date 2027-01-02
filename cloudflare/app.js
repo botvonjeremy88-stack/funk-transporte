@@ -121,14 +121,16 @@ export function machApp({ pruefName, BOESE, schlicht }) {
     async alarm() {
       const s = await this.schluessel(), jetzt = Date.now(); let spaeter = 0;
       // Cloudflare erlaubt 50 Abrufe je Durchgang, der Rest kommt gleich danach
-      await Promise.all(this.alle('SELECT nr, endpunkt, inhalt, versuch, p256dh, auth FROM post JOIN abo USING (endpunkt) ORDER BY nr LIMIT 40').map(async p => {
+      await Promise.all(this.alle('SELECT nr, endpunkt, inhalt, versuch, p256dh, auth, zeit FROM post JOIN abo USING (endpunkt) ORDER BY nr LIMIT 40').map(async p => {
         const status = await this.schicke(p, p.inhalt, s, jetzt);
-        if (status === 404 || status === 410) this.sql.exec('DELETE FROM abo WHERE endpunkt = ?', p.endpunkt); // App gelöscht oder abgeschaltet
-        if ((status === 0 || status === 429 || status >= 500) && p.versuch < 2) { this.sql.exec('UPDATE post SET versuch = versuch + 1 WHERE nr = ?', p.nr); spaeter++; }
+        // Ganz neue Anmeldungen kennt der Zustelldienst manchmal erst nach ein paar Sekunden: dann noch einmal versuchen statt löschen
+        const weg = status === 404 || status === 410, jung = jetzt - p.zeit < STD;
+        if (weg && !jung) this.sql.exec('DELETE FROM abo WHERE endpunkt = ?', p.endpunkt); // App gelöscht oder abgeschaltet
+        if ((status === 0 || status === 429 || status >= 500 || (weg && jung)) && p.versuch < 5) { this.sql.exec('UPDATE post SET versuch = versuch + 1 WHERE nr = ?', p.nr); spaeter++; }
         else this.sql.exec('DELETE FROM post WHERE nr = ?', p.nr);
       }));
       this.sql.exec('DELETE FROM post WHERE endpunkt NOT IN (SELECT endpunkt FROM abo)');
-      if (this.alle('SELECT 1 FROM post LIMIT 1').length) await this.ctx.storage.setAlarm(Date.now() + (spaeter ? MIN : 0));
+      if (this.alle('SELECT 1 FROM post LIMIT 1').length) await this.ctx.storage.setAlarm(Date.now() + (spaeter ? 15000 : 0));
     }
     // Läuft alle 2 Minuten
     async takt() {
@@ -183,8 +185,9 @@ export function machApp({ pruefName, BOESE, schlicht }) {
         const an = x => (d.an?.[x] === false ? 0 : 1);
         this.sql.exec('INSERT OR REPLACE INTO abo VALUES (?, ?, ?, ?, ?, ?, ?, ?)', u.href, p, a, d.geraet, an('online'), an('tour'), an('treffen'), Date.now());
         if (d.probe) {
-          const status = await this.schicke({ endpunkt: u.href, p256dh: p, auth: a }, JSON.stringify({ titel: 'Benachrichtigungen sind an', text: 'So sieht es aus, wenn bei Funk Transporte etwas los ist.', art: 'probe', zeit: Date.now() }), await this.schluessel(), Date.now());
-          return Response.json({ ok: true, zugestellt: status >= 200 && status < 300, status });
+          const inhalt = JSON.stringify({ titel: 'Benachrichtigungen sind an', text: 'So sieht es aus, wenn bei Funk Transporte etwas los ist.', art: 'probe', zeit: Date.now() });
+          this.sql.exec('INSERT INTO post (endpunkt, inhalt) VALUES (?, ?)', u.href, inhalt);
+          if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 5000);
         }
         return Response.json({ ok: true });
       }

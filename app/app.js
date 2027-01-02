@@ -106,8 +106,8 @@ async function einschalten() {
   const r = await dienst; if (!r) throw new Error('Das geht auf diesem Gerät leider nicht.');
   const k = (await daten('schluessel')).schluessel, roh = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
   const a = await r.pushManager.getSubscription() || await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: roh }).catch(() => { throw new Error('Das Einschalten hat nicht geklappt. Versuch es gleich noch einmal.'); });
-  const p = await daten('abo', { abo: a.toJSON(), an: an(), probe: true }); merk('zuletzt', Date.now());
-  return p.zugestellt ? 'Eingeschaltet. Gleich kommt eine Probe-Nachricht.' : 'Eingeschaltet, aber die Probe-Nachricht ging nicht raus (Code ' + p.status + ').';
+  await daten('abo', { abo: a.toJSON(), an: an(), probe: true }); merk('zuletzt', Date.now());
+  return 'Eingeschaltet. In der nächsten Minute kommt eine Probe-Nachricht.';
 }
 async function meldungen() {
   const link = el('p', {}, el('a', { href: 'app/datenschutz.html' }, 'Datenschutz der App')), kopf = [el('h1', {}, 'Meldungen')];
