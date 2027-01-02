@@ -3,7 +3,8 @@
 const WEB = 'https://botvonjeremy88-stack.github.io/funk-transporte/';
 const MIN = 60000, STD = 60 * MIN, TAG = 24 * STD;
 // Diese Android-Apps gehören uns (Fingerabdruck der Unterschrift). Nach dem Hochladen im Play Store kommt der von Google dazu.
-const ANDROID = { paket: 'de.vtcfunktransporte.app', fingerabdruecke: ['EB:00:CF:33:9A:B5:FA:C5:70:5E:53:D3:5F:0C:EE:7C:15:25:27:D4:21:FC:79:0B:5A:AB:A0:3D:76:84:85:1E'] };
+// com.VtcFunkTransporte ist die App im Play Store, der andere Name die Testfassung zum direkten Installieren.
+const ANDROID = { pakete: ['com.VtcFunkTransporte', 'de.vtcfunktransporte.app'], fingerabdruecke: ['EB:00:CF:33:9A:B5:FA:C5:70:5E:53:D3:5F:0C:EE:7C:15:25:27:D4:21:FC:79:0B:5A:AB:A0:3D:76:84:85:1E'] };
 // Nur an diese Dienste werden Benachrichtigungen geschickt (Google, Apple, Mozilla, Microsoft)
 const DIENSTE = /^(fcm\.googleapis\.com|web\.push\.apple\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)+notify\.windows\.com)$/;
 
@@ -239,8 +240,8 @@ export const appTakt = env => frag(env, { was: 'takt' }).then(r => r.body?.cance
 // Gibt eine Antwort zurück oder null, wenn die Adresse nicht zur App gehört
 export async function appAdresse(anfrage, env) {
   const url = new URL(anfrage.url), pfad = url.pathname;
-  if (pfad === '/.well-known/assetlinks.json') return Response.json([{ relation: ['delegate_permission/common.handle_all_urls'],
-    target: { namespace: 'android_app', package_name: ANDROID.paket, sha256_cert_fingerprints: ANDROID.fingerabdruecke } }]);
+  if (pfad === '/.well-known/assetlinks.json') return Response.json(ANDROID.pakete.map(paket => ({ relation: ['delegate_permission/common.handle_all_urls'],
+    target: { namespace: 'android_app', package_name: paket, sha256_cert_fingerprints: ANDROID.fingerabdruecke } })));
   if (pfad.startsWith('/app-daten/')) {
     const was = pfad.slice(11), kein = { headers: { 'Cache-Control': 'no-store' } };
     if (was === 'schluessel' && anfrage.method === 'GET') return new Response((await frag(env, { was })).body, { ...kein, headers: { ...kein.headers, 'Content-Type': 'application/json' } });
