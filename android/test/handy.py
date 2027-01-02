@@ -17,13 +17,12 @@ sh('dumpsys package com.android.chrome | grep versionName')
 sh('echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'); sh('am set-debug-app --persistent com.android.chrome')
 print(subprocess.run(['adb', 'install', '-r', 'android/test/app.apk'], capture_output=True, text=True))
 sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('pm grant com.android.chrome android.permission.POST_NOTIFICATIONS')
+sh('logcat -G 16M')
 sh('ping -c 2 -W 5 www.google.com | tail -2')
 def start(): sh(f'am start -n {P}/com.google.androidbrowserhelper.trusted.LauncherActivity')
 start(); time.sleep(5); bild('0-start'); time.sleep(20); bild('1-erster-start')
-for _ in range(2):
-    if 'funk-transporte.botvonjeremy88' not in texte().split('WebView')[0]: break
-    print('Adresszeile noch da, noch einmal öffnen', flush=True)
-    sh(f'am force-stop {P}'); sh('am force-stop com.android.chrome'); time.sleep(2); start(); time.sleep(22)
+for n in (1, 2):
+    sh(f'am force-stop {P}'); sh('am force-stop com.android.chrome'); time.sleep(2); start(); time.sleep(20); bild(f'1-start-{n + 1}')
 bild('1-app')
 sh(f'pm get-app-links {P}'); sh('dumpsys activity activities | grep -i "ResumedActivity"')
 tipp('Meldungen'); time.sleep(3); bild('2-meldungen'); tipp('Benachrichtigungen einschalten'); time.sleep(4); bild('3-frage')
@@ -37,5 +36,4 @@ sh('cmd statusbar expand-notifications'); time.sleep(2); bild('5-nachricht'); sh
 tipp('Alle ausschalten'); time.sleep(4); bild('6-aus')
 tipp('Verabreden'); time.sleep(3); bild('7-verabreden')
 sh('logcat -d -b crash | tail -30')
-sh('logcat -d | grep -E "cr_|vtcfunk|GCM|Notification.*(chrome|funk)" | cut -c1-240 | tail -70')
-sh(f'dumpsys notification | grep -A12 "{P}" | head -30')
+sh('logcat -d | grep -iE "OriginVer|assetlink|TrustedWeb|TWA|digital|cr_.*(push|notif|gcm)|GCM" | cut -c1-260 | tail -60')
