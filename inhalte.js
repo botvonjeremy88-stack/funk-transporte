@@ -12,9 +12,9 @@ const NEWS=[
 // text darf auch eine Liste mit mehreren Absätzen sein, punkte sind Zeilen wie ['Treffpunkt','Berlin'].
 // Mit Bild: bild, breite, hoehe und alt (Beschreibung für Blinde) dazuschreiben.
 const EVENTS=[
- {datum:'2027-01-08',zeit:'19:00',titel:'Truckertreffen in Berlin',
-  text:['Wir veranstalten ein gemeinsames Truckertreffen mit verschiedenen LKWs. Nach dem Treffen besteht die Möglichkeit, gemeinsam eine kleine Route von Berlin bis zum Hamburg Container Port zu fahren.','Jeder Fahrer von HaulMP darf kommen. Du brauchst keine Anmeldung.','Wir freuen uns auf zahlreiche Teilnehmer, schöne LKWs und ein entspanntes gemeinsames Treffen!'],
-  punkte:[['Treffpunkt','Berlin Parkplatz'],['Ziel','Hamburg Container Port'],['Gemeinsame Fahrt','Freiwillig, jeder kann selbst entscheiden, ob er mitfahren möchte.']],
+ {datum:'2027-01-08',zeit:'19:00',titel:'🚛 Truckertreffen in Berlin',
+  text:['Wir veranstalten ein gemeinsames Truckertreffen mit verschiedenen LKWs. Nach dem Treffen besteht die Möglichkeit, gemeinsam eine kleine Route von Berlin bis zum Hamburg Container Port zu fahren.','Jeder Fahrer von HaulMP darf kommen. Du brauchst keine Anmeldung.','Wir freuen uns auf zahlreiche Teilnehmer, schöne LKWs und ein entspanntes gemeinsames Treffen! 🔥'],
+  punkte:[['📍 Treffpunkt','Berlin Parkplatz'],['🏁 Ziel','Hamburg Container Port'],['🚛 Gemeinsame Fahrt','Freiwillig, jeder kann selbst entscheiden, ob er mitfahren möchte.']],
   bild:'event-truckertreffen-2027-01-08.webp',breite:1672,hoehe:941,alt:'Plakat zum Truckertreffen am 8. Januar 2027 um 19 Uhr, Treffpunkt Berlin Parkplatz: Auflieger von Funk Transporte auf einer nassen Brücke im Sonnenuntergang'}
 ];
 

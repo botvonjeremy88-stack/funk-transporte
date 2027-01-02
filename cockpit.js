@@ -1,6 +1,6 @@
 // Fahrerhaus von innen: Armaturenbrett, Kombiinstrument, Navi, Lenkrad mit Hebeln, Türen, Spiegel, Ablagen, Beifahrersitz und Liege.
 // Alles hängt an der Zugmaschine. d = Abstand hinter der Front in Metern, x = quer (Fahrer links), y = Höhe.
-import {T,leinwand,mat,leucht,bau,kiste,buendel,netz} from './spiele3d.js?v=20270102b';
+import {T,leinwand,mat,leucht,bau,kiste,buendel,netz} from './spiele3d.js?v=20270102c';
 const {zufall,klemm,misch,text,kasten}=window.funkSpiele.hilfe,TAU=Math.PI*2,bilder={},bild=(n,...a)=>bilder[n]??=leinwand(...a);
 const narbe=(farbe,st)=>(c,B,H)=>{c.fillStyle=farbe;c.fillRect(0,0,B,H);for(let i=0;i<9000;i++){c.fillStyle=`rgba(${Math.random()<.55?'0,0,0':'255,255,255'},${Math.random()*st})`;c.beginPath();c.arc(Math.random()*B,Math.random()*H,Math.random()*1.7,0,TAU);c.fill()}};
 export function cockpit(nase,dunkel,marke){
