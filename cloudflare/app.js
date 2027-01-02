@@ -110,16 +110,19 @@ export function machApp({ pruefName, BOESE, schlicht }) {
         if (a.geraet !== ohne && (!nur || nur.includes(a.geraet))) { this.sql.exec('INSERT INTO post (endpunkt, inhalt) VALUES (?, ?)', a.endpunkt, inhalt); n++; }
       if (n && !(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now());
     }
+    // Gibt die Antwort des Zustelldienstes zurück (201 = angenommen), 0 = nicht erreichbar
+    async schicke(abo, inhalt, schluessel, jetzt) {
+      try {
+        const r = await fetch(abo.endpunkt, { method: 'POST', body: await verschluesseln(inhalt, abo.p256dh, abo.auth), signal: AbortSignal.timeout(10000),
+          headers: { Authorization: await ausweis(abo.endpunkt, schluessel, jetzt), 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '3600', Urgency: 'high' } });
+        await r.body?.cancel(); return r.status;
+      } catch { return 0; }
+    }
     async alarm() {
       const s = await this.schluessel(), jetzt = Date.now(); let spaeter = 0;
       // Cloudflare erlaubt 50 Abrufe je Durchgang, der Rest kommt gleich danach
       await Promise.all(this.alle('SELECT nr, endpunkt, inhalt, versuch, p256dh, auth FROM post JOIN abo USING (endpunkt) ORDER BY nr LIMIT 40').map(async p => {
-        let status = 0;
-        try {
-          const r = await fetch(p.endpunkt, { method: 'POST', body: await verschluesseln(p.inhalt, p.p256dh, p.auth), signal: AbortSignal.timeout(10000),
-            headers: { Authorization: await ausweis(p.endpunkt, s, jetzt), 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '3600', Urgency: 'high' } });
-          status = r.status; await r.body?.cancel();
-        } catch {}
+        const status = await this.schicke(p, p.inhalt, s, jetzt);
         if (status === 404 || status === 410) this.sql.exec('DELETE FROM abo WHERE endpunkt = ?', p.endpunkt); // App gelöscht oder abgeschaltet
         if ((status === 0 || status === 429 || status >= 500) && p.versuch < 2) { this.sql.exec('UPDATE post SET versuch = versuch + 1 WHERE nr = ?', p.nr); spaeter++; }
         else this.sql.exec('DELETE FROM post WHERE nr = ?', p.nr);
@@ -180,8 +183,8 @@ export function machApp({ pruefName, BOESE, schlicht }) {
         const an = x => (d.an?.[x] === false ? 0 : 1);
         this.sql.exec('INSERT OR REPLACE INTO abo VALUES (?, ?, ?, ?, ?, ?, ?, ?)', u.href, p, a, d.geraet, an('online'), an('tour'), an('treffen'), Date.now());
         if (d.probe) {
-          this.sql.exec('INSERT INTO post (endpunkt, inhalt) VALUES (?, ?)', u.href, JSON.stringify({ titel: 'Benachrichtigungen sind an', text: 'So sieht es aus, wenn bei Funk Transporte etwas los ist.', art: 'probe', zeit: Date.now() }));
-          if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now());
+          const status = await this.schicke({ endpunkt: u.href, p256dh: p, auth: a }, JSON.stringify({ titel: 'Benachrichtigungen sind an', text: 'So sieht es aus, wenn bei Funk Transporte etwas los ist.', art: 'probe', zeit: Date.now() }), await this.schluessel(), Date.now());
+          return Response.json({ ok: true, zugestellt: status >= 200 && status < 300, status });
         }
         return Response.json({ ok: true });
       }
