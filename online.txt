@@ -1,0 +1,19 @@
+[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.VtcFunkTransporte","sha256_cert_fingerprints":["EB:00:CF:33:9A:B5:FA:C5:70:5E:53:D3:5F:0C:EE:7C:15:25:27:D4:21:FC:79:0B:5A:AB:A0:3D:76:84:85:1E"]}},{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"de.vtcfunktransporte.app","sha256_cert_fingerprints":["EB:00:CF:33:9A:B5:FA:C5:70:5E:53:D3:5F:0C:EE:7C:15:25:27:D4:21:FC:79:0B:5A:AB:A0:3D:76:84:85:1E"]}}]
+{"schluessel":"BLME2RiL9zE-KYuVJKlgWJwyjnKnUKwwB4UAH0jhAYD0irjfzOWQ59djAtKh41_MDo1uY8xGbLabKH0yAkmV4hs"}
+HTTP/2 200 
+date: Sat, 02 Jan 2027 03:31:46 GMT
+content-type: application/javascript; charset=utf-8
+cache-control: no-cache
+etag: W/"6b386f40-6bb"
+last-modified: Sat, 02 Jan 2027 03:30:08 GMT
+service-worker-allowed: /app/
+x-content-type-options: nosniff
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=SISEp5jH4rPaht723K3qMJTn0rW9xlExrsLV3OWHyUtbqDmiJFqdAvbOW5eI2HZfbO%2F3OqsozvHrD2r6dxav7I%2FTaU35BfPHBs%2FDeSUdnIds0chLhcZlKcngfucE2AyOdUj%2FcopxGtAC%2F9H%2B8TtQUiLKIMlEkEHINcDWLfg%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a736b1592d588c20-DFW
+alt-svc: h3=":443"; ma=86400
+
+1
+{"stand":"2027-01-02T03:31:48.535Z","zahlen":{"km":189372,"touren":181,"mitarbeiter":12},"auszeichnungen":{"anzahl":34,"gesamt":103,"punkte":715,"liste":[{"id":"s_balance_10000000","name":"Goldreserve","datum":"2027-01-02T03:26:00.304Z","n":10000000,"aufgabe":"Erreicht einen Kontostand von 10.000.00
+{"top":[{"name":"Jeremy","wert":250},{"name":"Tanja","wert":155},{"name":"Philipp_30","wert":30},{"name":"Hallo","wert":10}],"anzahl":4,"ich":null}

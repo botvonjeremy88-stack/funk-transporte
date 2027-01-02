@@ -1,0 +1,91 @@
+$ dumpsys package com.android.chrome | grep versionName 
+     versionName=124.0.6367.219
+    versionName=124.0.6367.219
+
+$ echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line 
+ 
+$ am set-debug-app --persistent com.android.chrome 
+ 
+CompletedProcess(args=['adb', 'install', '-r', 'android/test/app.apk'], returncode=0, stdout='Performing Streamed Install\nSuccess\n', stderr='')
+$ pm grant com.VtcFunkTransporte android.permission.POST_NOTIFICATIONS 
+ 
+$ pm grant com.android.chrome android.permission.POST_NOTIFICATIONS 
+ 
+$ logcat -G 16M 
+ 
+$ ping -c 2 -W 5 www.google.com | tail -2 
+ 
+$ am start -n com.VtcFunkTransporte/com.google.androidbrowserhelper.trusted.LauncherActivity 
+ Starting: Intent { cmp=com.VtcFunkTransporte/com.google.androidbrowserhelper.trusted.LauncherActivity }
+
+$ am force-stop com.VtcFunkTransporte 
+ 
+$ am force-stop com.android.chrome 
+ 
+$ am start -n com.VtcFunkTransporte/com.google.androidbrowserhelper.trusted.LauncherActivity 
+ Starting: Intent { cmp=com.VtcFunkTransporte/com.google.androidbrowserhelper.trusted.LauncherActivity }
+
+$ am force-stop com.VtcFunkTransporte 
+ 
+$ am force-stop com.android.chrome 
+ 
+$ am start -n com.VtcFunkTransporte/com.google.androidbrowserhelper.trusted.LauncherActivity 
+ Starting: Intent { cmp=com.VtcFunkTransporte/com.google.androidbrowserhelper.trusted.LauncherActivity }
+
+$ pm get-app-links com.VtcFunkTransporte 
+   com.VtcFunkTransporte:
+    ID: 9be4b9ca-ca54-4b29-8552-f9841d710ed4
+    Signatures: [EB:00:CF:33:9A:B5:FA:C5:70:5E:53:D3:5F:0C:EE:7C:15:25:27:D4:21:FC:79:0B:5A:AB:A0:3D:76:84:85:1E]
+    Domain verification state:
+      funk-transporte.botvonjeremy88.workers.dev: legacy_failure
+
+$ dumpsys activity activities | grep -i "ResumedActivity" 
+     topResumedActivity=ActivityRecord{932c7cc u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity t10}
+  ResumedActivity: ActivityRecord{932c7cc u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity t10}
+
+getippt: Meldungen
+getippt: Benachrichtigungen einschalten
+getippt: Allow|Zulassen|Erlauben
+$ dumpsys notification --noredact | grep -E "android.title|android.text=" 
+                 android.title=String (Funk Transporte – virtuelle Spedition aus Kiel)
+                android.text=String ()
+                android.title=String (AT Translated Set 2 keyboard configured)
+                android.text=String (Keyboard layout set to English (US). Tap to change.)
+                android.title=String (Serial console enabled)
+                android.text=String (Performance is impacted. To disable, check bootloader.)
+                android.title=String (Running in Chrome)
+                android.text=String (You'll see your funk-transporte.botvonjeremy88.workers.dev sign-in status, browsing data, and site data in Chrome)
+
+$ dumpsys notification --noredact | grep -E "android.title|android.text=" 
+                 android.title=String (Funk Transporte – virtuelle Spedition aus Kiel)
+                android.text=String ()
+                android.title=String (AT Translated Set 2 keyboard configured)
+                android.text=String (Keyboard layout set to English (US). Tap to change.)
+                android.title=String (Serial console enabled)
+                android.text=String (Performance is impacted. To disable, check bootloader.)
+                android.title=String (Running in Chrome)
+                android.text=String (You'll see your funk-transporte.botvonjeremy88.workers.dev sign-in status, browsing data, and site data in Chrome)
+
+$ dumpsys notification --noredact | grep -E "android.title|android.text=" 
+                 android.title=String (Benachrichtigungen sind an)
+                android.text=String (So sieht es aus, wenn bei Funk Transporte etwas los ist.)
+                android.title=null
+                android.text=String (Contents hidden)
+                android.title=String (Funk Transporte – virtuelle Spedition aus Kiel)
+                android.text=String ()
+                android.title=String (AT Translated Set 2 keyboard configured)
+                android.text=String (Keyboard layout set to English (US). Tap to change.)
+                android.title=String (Serial console enabled)
+                android.text=String (Performance is impacted. To disable, check bootloader.)
+                android.title=String (Running in Chrome)
+                android.text=String (You'll see your funk-transporte.botvonjeremy88.workers.dev sign-in status, browsing data, and site data in Chrome)
+
+BENACHRICHTIGUNG ANGEKOMMEN: True
+$ cmd statusbar expand-notifications 
+ 
+$ cmd statusbar collapse 
+ 
+getippt: Alle ausschalten
+getippt: Verabreden
+$ logcat -d -b crash | tail -30 
+ 
