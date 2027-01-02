@@ -9,7 +9,9 @@ const NEWS=[
 
 // Konvois und Events. Vergangene Termine verschwinden von allein. Beispiel für einen Eintrag:
 // {datum:'2027-01-15',zeit:'20:00',titel:'Neujahrskonvoi',start:'Kiel',ziel:'Hamburg',text:'Treffpunkt ist um 19:45 Uhr auf Discord.'},
+// Mit Bild: bild, breite, hoehe und alt (Beschreibung für Blinde) dazuschreiben.
 const EVENTS=[
+ {datum:'2027-01-08',zeit:'19:00',titel:'Truckertreffen auf HaulMP',ort:'Treffpunkt: Berlin Parkplatz',text:'Jeder Fahrer von HaulMP darf kommen. Du brauchst keine Anmeldung.',bild:'event-truckertreffen-2027-01-08.webp',breite:1672,hoehe:941,alt:'Plakat zum Truckertreffen am 8. Januar 2027 um 19 Uhr, Treffpunkt Berlin Parkplatz: Auflieger von Funk Transporte auf einer nassen Brücke im Sonnenuntergang'}
 ];
 
 // Galerie: neue Beiträge einfach oben einfügen. Ein Beitrag hat ein oder mehrere Bilder und eine Unterschrift.

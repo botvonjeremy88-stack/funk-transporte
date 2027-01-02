@@ -260,6 +260,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 #team{max-width:1140px}#team h2{font-size:clamp(2.25rem,6vw,4.1rem)}#team p{font-size:1.13rem;line-height:1.55}#team .gross{font-size:1.38rem}#team h3{font-size:1.65rem}
 #stolz{max-width:1020px}#stolz h2{font-size:clamp(2.1rem,5.6vw,3.7rem)}#stolz p{font-size:.95em}
 @media(max-width:700px){#fahren p,#chefs p{font-size:1.1rem}#team p{font-size:1.08rem}#team .gross{font-size:1.3rem}#flotte .tabs button{font-size:1.05rem;padding:.6rem 1rem}}
+.termin.mit-bild>img{grid-column:1/-1;width:100%;height:auto;display:block}@media(min-width:820px){.termin.mit-bild{grid-template-columns:1fr 2fr}}
 </style></head><body>
 
 <nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a><a href="#bildergalerie">Galerie</a></div></div><a href="#games">Games</a><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div></div></nav>
@@ -495,9 +496,9 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <dialog id="gross" aria-label="Foto in groß"><img alt=""><p></p><button class="rueck" aria-label="Voriges Foto">‹</button><button class="vor" aria-label="Nächstes Foto">›</button><button class="zu" aria-label="Schließen">✕</button></dialog>
 
 <script src="lib/leaflet.js"></script>
-<script src="karte.js?v=20270101d"></script>
+<script src="karte.js?v=20270102a"></script>
 <script src="zahlen.js"></script>
-<script src="inhalte.js?v=20270101d"></script>
+<script src="inhalte.js?v=20270102a"></script>
 <script>
 
 // Die Zahlen stehen in zahlen.js und kommen von SpedHub
@@ -782,7 +783,7 @@ const tag=(d,o)=>new Date(d+'T12:00').toLocaleDateString('de-DE',o||{day:'numeri
 const newsZeigen=()=>document.getElementById('news-liste').innerHTML=NEWS.map(n=>`<article class="meldung"><div><time datetime="${sauber(n.datum)}">${tag(n.datum)}</time><h2>${sauber(n.titel)}</h2><p>${sauber(n.text)}</p></div>${n.bild?`<img src="${sauber(n.bild)}" alt="${sauber(n.alt)}">`:''}</article>`).join('');
 newsZeigen();
 const heute=new Date().toLocaleDateString('sv-SE'),termine=EVENTS.filter(e=>e.datum>=heute).sort((a,b)=>a.datum<b.datum?-1:1);
-document.getElementById('event-liste').innerHTML=termine.map(e=>`<article class="termin"><div><b>${tag(e.datum,{weekday:'short',day:'numeric',month:'long'})}</b>${e.zeit?sauber(e.zeit)+' Uhr':''}</div><div><b>${sauber(e.titel)}</b>${e.start?`<strong>${sauber(e.start)} → ${sauber(e.ziel)}</strong>`:''}<p>${sauber(e.text)}</p></div></article>`).join('')||'<div class="leer"><b>Gerade steht kein Termin fest</b><p>Sobald der nächste Konvoi geplant ist, findest du ihn hier. Am schnellsten erfährst du es auf unserem Discord.</p></div>';
+document.getElementById('event-liste').innerHTML=termine.map(e=>`<article class="termin${e.bild?' mit-bild':''}">${e.bild?`<img src="${sauber(e.bild)}" alt="${sauber(e.alt)}" width="${+e.breite}" height="${+e.hoehe}">`:''}<div><b>${tag(e.datum,{weekday:'short',day:'numeric',month:'long'})}</b>${e.zeit?sauber(e.zeit)+' Uhr':''}</div><div><b>${sauber(e.titel)}</b>${e.start?`<strong>${sauber(e.start)} → ${sauber(e.ziel)}</strong>`:e.ort?`<strong>${sauber(e.ort)}</strong>`:''}<p>${sauber(e.text)}</p></div></article>`).join('')||'<div class="leer"><b>Gerade steht kein Termin fest</b><p>Sobald der nächste Konvoi geplant ist, findest du ihn hier. Am schnellsten erfährst du es auf unserem Discord.</p></div>';
 const preiseZeigen=()=>{document.getElementById('a-anzahl').textContent=AUSZEICHNUNGEN.anzahl;document.getElementById('a-punkte').textContent=AUSZEICHNUNGEN.punkte;
 document.getElementById('a-stand').textContent='Auszeichnungen von SpedHub, Stand '+tag(AUSZEICHNUNGEN.stand);
 document.getElementById('a-liste').innerHTML=AUSZEICHNUNGEN.liste.map(([t,x,d])=>`<div><h3>${sauber(t)}</h3><p>${sauber(x)}</p><time datetime="${d}">${tag(d)}</time></div>`).join('');};
@@ -878,6 +879,6 @@ function ansicht(){
 }
 addEventListener('hashchange',ansicht);ansicht();
 </script>
-<script src="klang.js?v=20270101d"></script>
-<script src="spiele.js?v=20270101d"></script>
+<script src="klang.js?v=20270102a"></script>
+<script src="spiele.js?v=20270102a"></script>
 </body></html>
