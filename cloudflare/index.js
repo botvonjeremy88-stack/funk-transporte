@@ -1,5 +1,7 @@
 // Funk Transporte: Live-Daten von SpedHub für die Website.
 // Der Schlüssel steht NICHT hier, sondern als Secret "SPEDHUB_KEY" in den Einstellungen.
+import { appAdresse, appTakt, machApp } from './app.js';
+
 const API = 'https://sped-hub.com/api/';
 const FRISCH = 18;             // Live-Fahrer höchstens etwa alle 20 Sekunden neu holen
 const FRISCH_ZAHLEN = 170;     // Kilometer, Touren und Mitarbeiter höchstens alle 3 Minuten
@@ -86,6 +88,9 @@ export class Rangliste {
   }
 }
 
+// Benachrichtigungen und Verabredungen der App, siehe app.js
+export const App = machApp({ pruefName, BOESE, schlicht });
+
 async function rang(anfrage, env, antwort) {
   const url = new URL(anfrage.url), frag = async d => {
     const r = await env.RANG.get(env.RANG.idFromName('alle')).fetch('https://rang.intern/', { method: 'POST', body: JSON.stringify(d) });
@@ -98,7 +103,7 @@ async function rang(anfrage, env, antwort) {
     return frag({ spiel, name: (url.searchParams.get('name') || '').slice(0, 40) });
   }
   if (anfrage.method !== 'POST') return antwort({ fehler: 'Das geht hier nicht.' }, 405);
-  if (anfrage.headers.get('Origin') !== SEITE) return antwort({ fehler: 'Einträge gehen nur über die Website.' }, 403);
+  if (![SEITE, url.origin].includes(anfrage.headers.get('Origin'))) return antwort({ fehler: 'Einträge gehen nur über die Website.' }, 403);
   const roh = await anfrage.text();
   let d = null;
   try { if (roh.length < 500) d = JSON.parse(roh); } catch {}
@@ -113,7 +118,13 @@ async function rang(anfrage, env, antwort) {
 }
 
 export default {
+  // Alle 2 Minuten: schauen, ob es etwas zu melden gibt
+  async scheduled(ereignis, env) { if (env.APP) await appTakt(env); },
   async fetch(anfrage, env) {
+    if (env.APP) {
+      const a = await appAdresse(anfrage, env).catch(() => Response.json({ fehler: 'Das hat gerade nicht geklappt. Versuch es gleich noch einmal.' }, { status: 502 }));
+      if (a) return a;
+    }
     const antwort = (daten, status = 200) => new Response(JSON.stringify(daten), { status, headers: {
       'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': SEITE, 'Cache-Control': 'no-store' } });
     if (new URL(anfrage.url).pathname === '/rang') return rang(anfrage, env, antwort).catch(() => antwort({ fehler: 'Die Rangliste macht kurz Pause.' }, 500));

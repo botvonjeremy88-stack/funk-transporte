@@ -1,0 +1,34 @@
+/* Gilt nur in der App, nicht auf der normalen Website */
+:root{--leiste:60px}
+body{padding-bottom:var(--leiste)}
+.hero{height:calc(100svh - 3.36rem - var(--leiste) - env(safe-area-inset-bottom,0px))!important;min-height:min(500px,calc(100svh - 3.36rem - var(--leiste)))!important}
+.fort{bottom:calc(var(--leiste) + env(safe-area-inset-bottom,0px))}
+#musik{bottom:calc(var(--leiste) + 24px + env(safe-area-inset-bottom,0px))}
+html:has(.a-fenster:not([hidden])){overflow:hidden}html:has(.a-fenster:not([hidden])) #musik{display:none}
+.a-leiste{position:fixed;left:0;right:0;bottom:0;z-index:1200;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:3px solid #89cff0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.a-leiste button{position:relative;height:calc(var(--leiste) - 3px);border:0;background:none;color:#000;font:600 .9rem/1.1 Barlow,sans-serif;display:grid;justify-items:center;align-content:center;gap:.2rem;touch-action:manipulation;cursor:pointer}
+.a-leiste svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.a-leiste button[aria-current=page]{background:#89cff0}
+.a-leiste i{position:absolute;top:7px;left:calc(50% + 8px);min-width:1.15rem;height:1.15rem;padding:0 .25rem;border-radius:1rem;background:#d4001a;color:#fff;font:700 .75rem/1.15rem Barlow,sans-serif}
+.a-fenster{position:fixed;inset:0 0 calc(var(--leiste) + env(safe-area-inset-bottom,0px));z-index:1100;overflow:auto;overscroll-behavior:contain;background:#f2faff;color:#000;padding:calc(1.4rem + env(safe-area-inset-top,0px)) 5vw 2rem}
+.a-fenster[hidden]{display:none}.a-fenster>*{max-width:640px;margin-inline:auto}
+.a-fenster h1{font-size:2.9rem;margin-bottom:.5rem}.a-fenster h2{font-size:1.8rem;margin:1.8rem auto .7rem}.a-fenster p{margin-bottom:.8rem}
+.a-knopf{display:inline-block;min-height:48px;padding:.6rem 1.2rem;border:2px solid #000;background:#000;color:#fff;font:600 1.05rem Barlow,sans-serif;cursor:pointer;touch-action:manipulation}
+.a-knopf.hell{background:#fff;color:#000}.a-knopf.an{background:#89cff0;color:#000}.a-knopf:disabled{opacity:.5}.a-knopf.breit{display:block;width:100%}
+.a-knopf:focus-visible,.a-fenster :is(input,textarea):focus-visible,.a-leiste button:focus-visible{outline:3px solid #0a6ea8;outline-offset:2px}
+.a-karte{background:#fff;border-top:4px solid #89cff0;padding:1rem;margin-bottom:1rem}
+.a-karte h3{font-size:1.7rem;margin:.1rem 0 .3rem;overflow-wrap:anywhere}.a-karte p{margin-bottom:.5rem;overflow-wrap:anywhere}.a-karte .zeit{font-weight:600;color:#0a5a8a}
+.a-reihe{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.8rem}
+.a-text{border:0;background:none;color:#333;font:600 1rem Barlow,sans-serif;text-decoration:underline;min-height:44px;padding:0 .4rem;cursor:pointer}
+.a-form label,.a-form legend{display:block;font-weight:600;margin:.9rem 0 .25rem}.a-form label small{font-weight:400}
+.a-form input:not([type=radio]),.a-form textarea{width:100%;min-height:48px;padding:.6rem .8rem;border:2px solid #000;border-radius:0;background:#fff;color:#000;font:1.05rem Barlow,sans-serif}
+.a-form fieldset{border:0;padding:0;min-width:0}.a-wahl{display:flex;flex-wrap:wrap;gap:.5rem}.a-wahl label{margin:0;position:relative}.a-wahl input{position:absolute;opacity:0}
+.a-wahl span{display:block;padding:.6rem 1rem;border:2px solid #000;background:#fff}.a-wahl input:checked+span{background:#89cff0}.a-wahl input:focus-visible+span{outline:3px solid #0a6ea8;outline-offset:2px}
+.a-form .a-knopf{margin-top:1.1rem}
+.a-schalter{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px;padding:.7rem 1rem;background:#fff;border-bottom:1px solid #b5d9ee;cursor:pointer}
+.a-schalter small{display:block;font-size:.95rem;color:#333;line-height:1.35}.a-schalter b{font-weight:600}
+.a-schalter input{appearance:none;flex:none;width:54px;height:32px;border:2px solid #000;border-radius:32px;background:#fff;position:relative;cursor:pointer;transition:background .15s}
+.a-schalter input::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:#000;transition:translate .15s}
+.a-schalter input:checked{background:#89cff0}.a-schalter input:checked::after{translate:22px 0}.a-schalter input:focus-visible{outline:3px solid #0a6ea8;outline-offset:2px}
+.a-info{min-height:1.6em;font-weight:600}.a-info.schlecht{color:#a80014}
+.a-knopf[hidden],.a-form[hidden]{display:none}

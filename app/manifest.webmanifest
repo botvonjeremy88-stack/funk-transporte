@@ -1,0 +1,17 @@
+{
+  "id": "/app/",
+  "name": "Funk Transporte",
+  "short_name": "Funk Transporte",
+  "description": "Die App der virtuellen Spedition Funk Transporte: Webseite, Spiele, Benachrichtigungen und Verabredungen.",
+  "lang": "de",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -14,3 +14,15 @@ class_name = "Rangliste"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Rangliste"]
+
+# App: Benachrichtigungen und Verabredungen (siehe cloudflare/app.js)
+[[durable_objects.bindings]]
+name = "APP"
+class_name = "App"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["App"]
+
+[triggers]
+crons = ["*/2 * * * *"]
