@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="name">Funk Transporte</string>
+    <string name="adresse">https://funk-transporte.botvonjeremy88.workers.dev/app/</string>
+    <string name="webseite">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://funk-transporte.botvonjeremy88.workers.dev\"}}]</string>
+    <color name="weiss">#FFFFFF</color>
+    <color name="blau">#89CFF0</color>
+    <style name="Start" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/blau</item>
+    </style>
+</resources>

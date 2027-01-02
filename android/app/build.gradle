@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' version '8.13.0' }
+android {
+    namespace 'de.vtcfunktransporte.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'de.vtcfunktransporte.app'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '0.1'
+    }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }
