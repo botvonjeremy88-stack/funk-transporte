@@ -80,7 +80,7 @@ nav{background:#fff;border-bottom:3px solid #89cff0}nav a{color:#000}
 .cols>.lesen{border-top-color:transparent}
 .werte{margin-top:3rem}.werte h3,#touren h3{font-size:1.6rem;margin-bottom:.35rem}#touren .cols{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
 .werte{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}@media(max-width:700px){.sonne,.wolke{display:none}}
-.motto{background:#000;color:#fff;padding:9vh 6vw;text-align:center}.motto p{font:800 clamp(2.2rem,6vw,4.5rem)/1.08 'Barlow Condensed',sans-serif;max-width:18ch;margin:auto;text-wrap:balance}
+.motto{background:#000;color:#fff;padding:9vh 6vw;text-align:center}.motto p{font:800 clamp(2.2rem,6vw,4.5rem)/1.08 'Barlow Condensed',sans-serif;max-width:30ch;margin:auto;text-wrap:balance}
 .einladung{background:#89cff0;color:#000;padding:10vh 6vw;text-align:center}.einladung p{max-width:60ch;margin:0 auto 1rem;font-size:1.2rem}.einladung .btn{margin:1rem .5rem 0}a.btn.hell{background:#fff;color:#000;animation:none}
 /* Echter LKW: lkw.webp, darüber liegen die Räder als eigene Bilder */
 .truck img{position:absolute;height:auto}.truck>img:first-child{position:static;width:100%;display:block}
@@ -262,6 +262,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 @media(max-width:700px){#fahren p,#chefs p{font-size:1.1rem}#team p{font-size:1.08rem}#team .gross{font-size:1.3rem}#flotte .tabs button{font-size:1.05rem;padding:.6rem 1rem}}
 .termin.mit-bild>img{grid-column:1/-1;width:100%;height:auto;display:block}@media(min-width:820px){.termin.mit-bild{grid-template-columns:1fr 2fr}}
 .termin p+p{margin-top:.8rem}.termin dl{margin:1.3rem 0 0}.termin dl div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:0 1rem;padding:.6rem 0;border-top:1px solid #89cff0}.termin dt{font-weight:700}.termin dd{margin:0}@media(min-width:500px){.termin dl div{grid-template-columns:190px 1fr}}
+.motto .herz{height:.78em;width:auto;display:inline-block;vertical-align:-.06em;fill:#89cff0}
 </style></head><body>
 
 <nav aria-label="Hauptmenü"><a class="marke" href="#start">Funk Transporte</a><button type="button" class="auf" aria-expanded="false" aria-controls="liste">Menü<i></i></button><div class="liste" id="liste"><a href="#start">Start</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m1">Über uns</button><div class="unter" id="m1" hidden><a href="#team">Team</a><a href="#fahren">Was wir fahren</a><a href="#fragen">Häufige Fragen</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m2">Fuhrpark</button><div class="unter" id="m2" hidden><a href="#flotte">LKWs</a><a href="#chefs">Chefs</a></div></div><div class="menue"><button type="button" aria-expanded="false" aria-controls="m3">Medien</button><div class="unter" id="m3" hidden><a href="#news">News</a><a href="#events">Konvois und Events</a><a href="#auszeichnungen">Auszeichnungen</a><a href="#bildergalerie">Galerie</a></div></div><a href="#games">Games</a><a href="#verantwortung">Verantwortung</a><div class="menue"><button type="button" aria-expanded="false" aria-controls="m4">Kontakt</button><div class="unter" id="m4" hidden><a href="#kontakt">Kontakt</a><a href="https://discord.gg/hbgTc9BNfx" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@jerxmy.ph" target="_blank" rel="noopener">TikTok</a><a href="https://vtc.haulmp.com/Funk?view=public" target="_blank" rel="noopener">HaulMP</a></div></div></div></nav>
@@ -300,7 +301,7 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <div><h3>Immer jemand zum Reden</h3><p>Allein im Fahrerhaus, aber nie allein unterwegs. Irgendwer ist fast immer da und freut sich über einen Schnack.</p></div>
 </div></section>
 
-<div class="motto"><p>Jeder Kilometer ist für uns eine Meile nach vorn.</p></div>
+<div class="motto"><p>Jeder Kilometer führt uns in die richtige Richtung – weg von der Vergangenheit, hin zu einer besseren&nbsp;Zukunft&nbsp;<svg class="herz" viewBox="0 0 24 22" role="img" aria-label="blaues Herz"><path d="M12 21.5C5.4 16.3.8 12.3.8 7.2.8 3.6 3.5.9 6.9.9c2 0 3.9 1 5.1 2.6C13.2 1.9 15.1.9 17.1.9c3.4 0 6.1 2.7 6.1 6.3 0 5.1-4.6 9.1-11.2 14.3z"/></svg></p></div>
 
 <section class="text" id="fahren"><h2>Was wir fahren</h2>
 <div class="cols">
@@ -497,9 +498,9 @@ img[data-gross]{cursor:zoom-in}img[data-gross]:focus-visible,#gross button:focus
 <dialog id="gross" aria-label="Foto in groß"><img alt=""><p></p><button class="rueck" aria-label="Voriges Foto">‹</button><button class="vor" aria-label="Nächstes Foto">›</button><button class="zu" aria-label="Schließen">✕</button></dialog>
 
 <script src="lib/leaflet.js"></script>
-<script src="karte.js?v=20270102c"></script>
+<script src="karte.js?v=20270102d"></script>
 <script src="zahlen.js"></script>
-<script src="inhalte.js?v=20270102c"></script>
+<script src="inhalte.js?v=20270102d"></script>
 <script>
 
 // Die Zahlen stehen in zahlen.js und kommen von SpedHub
@@ -880,6 +881,6 @@ function ansicht(){
 }
 addEventListener('hashchange',ansicht);ansicht();
 </script>
-<script src="klang.js?v=20270102c"></script>
-<script src="spiele.js?v=20270102c"></script>
+<script src="klang.js?v=20270102d"></script>
+<script src="spiele.js?v=20270102d"></script>
 </body></html>
