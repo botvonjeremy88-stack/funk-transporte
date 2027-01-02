@@ -1,6 +1,6 @@
 # Probiert die App auf einem nachgebauten Android-Handy aus: öffnen, Benachrichtigungen einschalten, nachsehen ob eine ankommt
 import re, subprocess, time, os
-P = 'de.vtcfunktransporte.app'; os.makedirs('/tmp/bilder', exist_ok=True)
+P = 'com.VtcFunkTransporte'; os.makedirs('/tmp/bilder', exist_ok=True)
 def adb(*a): return subprocess.run(['adb', *a], capture_output=True, timeout=90).stdout
 def sh(c): r = adb('shell', c).decode(errors='replace'); print('$', c, '\n', r[-9000:], flush=True); return r
 def bild(n): open(f'/tmp/bilder/{n}.png', 'wb').write(adb('exec-out', 'screencap', '-p'))
@@ -36,4 +36,3 @@ sh('cmd statusbar expand-notifications'); time.sleep(2); bild('5-nachricht'); sh
 tipp('Alle ausschalten'); time.sleep(4); bild('6-aus')
 tipp('Verabreden'); time.sleep(3); bild('7-verabreden')
 sh('logcat -d -b crash | tail -30')
-sh('logcat -d | grep -iE "OriginVer|assetlink|TrustedWeb|TWA|digital|cr_.*(push|notif|gcm)|GCM" | cut -c1-260 | tail -60')
